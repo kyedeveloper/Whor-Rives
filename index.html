@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whor'Rives — Toolbox</title>
+<meta name="description" content="Whor'Rives — downloader, editor gambar, AI, dan injector Alight Motion Premium dalam satu halaman. Tanpa akun, tanpa iklan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --fg:#f2f1ee; --muted:#8b8b8b; --line:#26262a; --line2:#3a3a40;
+    --panel:#111113; --inv:#f2f1ee; --inv-fg:#0b0b0c; --shade:rgba(255,255,255,.045);
+    --err:#ff5c5c; --ok:#5be08a;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --serif:'Instrument Serif',Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'Inter',system-ui,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eeede9; --fg:#0c0c0d; --muted:#6d6c68; --line:#d2d0ca; --line2:#b8b6af;
+    --panel:#f7f6f3; --inv:#0c0c0d; --inv-fg:#eeede9; --shade:rgba(0,0,0,.04);
+    --err:#c81e1e; --ok:#0f7a3c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased;
+    line-height:1.45; transition:background .5s var(--ease), color .5s var(--ease); overflow-x:hidden}
+  ::selection{background:var(--fg); color:var(--bg)}
+  .wrap{position:relative; max-width:700px; margin:0 auto; padding:0 22px 70px}
+  .grain{position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay}
+  .wrap > *{position:relative; z-index:1}
+
+  header{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 0 18px; border-bottom:1px solid var(--line)}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg)}
+  .mark{width:26px; height:26px; border:1px solid var(--fg); display:grid; place-items:center;
+    font-family:var(--mono); font-size:12px; font-weight:700; transition:.4s var(--ease); position:relative; overflow:hidden}
+  .mark::after{content:""; position:absolute; inset:0; background:var(--fg); transform:translateY(101%); transition:transform .35s var(--ease)}
+  .brand:hover .mark::after{transform:translateY(0)}
+  .mark span{position:relative; z-index:1; transition:color .35s var(--ease)}
+  .brand:hover .mark span{color:var(--bg)}
+  .brand b{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700}
+  .brand small{display:block; font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.2em}
+  .tools-top{display:flex; align-items:center; gap:8px}
+  .pill{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); border:1px solid var(--line); padding:6px 9px; display:flex; align-items:center; gap:6px}
+  .dot{width:5px; height:5px; border-radius:50%; background:var(--fg); animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  .ibtn{width:34px; height:34px; border:1px solid var(--line); background:transparent; color:var(--fg); display:grid; place-items:center; cursor:pointer; transition:.3s var(--ease)}
+  .ibtn:hover{border-color:var(--fg); background:var(--fg); color:var(--bg)}
+  .ibtn:active{transform:scale(.93)}
+  .ibtn svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+  html[data-theme="light"] .sun{display:none}
+  html[data-theme="dark"] .moon{display:none}
+
+  .hero{padding:44px 0 26px}
+  .kicker{font-family:var(--mono); font-size:10px; letter-spacing:.22em; color:var(--muted); display:flex; align-items:center; gap:9px; margin-bottom:20px}
+  .kicker::after{content:""; flex:1; height:1px; background:var(--line)}
+  h1{font-family:var(--serif); font-weight:400; font-size:clamp(40px,10vw,68px); line-height:.94; letter-spacing:-.025em; margin-bottom:16px}
+  h1 em{font-style:italic; position:relative; display:inline-block}
+  h1 em::after{content:""; position:absolute; left:0; right:0; bottom:.09em; height:1px; background:var(--fg);
+    transform:scaleX(0); transform-origin:left; animation:draw 1.1s var(--ease) .5s forwards}
+  @keyframes draw{to{transform:scaleX(1)}}
+  .lede{font-size:14px; color:var(--muted); max-width:46ch}
+  .lede b{color:var(--fg); font-weight:500}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); margin-top:24px}
+  .stat{padding:11px 10px; border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block; font-family:var(--serif); font-size:22px; line-height:1}
+  .stat span{font-family:var(--mono); font-size:8.5px; letter-spacing:.13em; color:var(--muted); text-transform:uppercase}
+
+  .ticker{overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:11px 0; margin:24px 0 22px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .ticker-in{display:flex; gap:22px; width:max-content; animation:slide 34s linear infinite}
+  .ticker:hover .ticker-in{animation-play-state:paused}
+  .ticker span{font-family:var(--mono); font-size:10px; letter-spacing:.18em; color:var(--muted); display:flex; align-items:center; gap:22px; white-space:nowrap}
+  .ticker span::after{content:"/"; font-size:10px; color:var(--line2)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  .tabs{display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--line); margin-bottom:12px}
+  .tab{flex:1 1 auto; background:transparent; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+    color:var(--muted); font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; padding:11px 8px;
+    cursor:pointer; transition:.3s var(--ease); display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap}
+  .tab:hover{color:var(--fg); background:var(--shade)}
+  .tab[aria-selected="true"]{background:var(--fg); color:var(--bg)}
+  .tab i{font-style:normal; font-size:9px; opacity:.55}
+
+  .controls{display:flex; gap:8px; margin-bottom:16px}
+  .search{flex:1; position:relative}
+  .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:14px; height:14px; stroke:var(--muted); fill:none; stroke-width:1.7}
+  .search input{width:100%; background:transparent; border:1px solid var(--line); color:var(--fg); font-family:var(--mono);
+    font-size:11px; letter-spacing:.06em; padding:11px 11px 11px 33px; outline:none; transition:.3s var(--ease)}
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus{border-color:var(--fg); background:var(--shade)}
+  .count{font-family:var(--mono); font-size:10px; color:var(--muted); border:1px solid var(--line); display:grid; place-items:center; padding:0 12px; letter-spacing:.08em}
+  .scope{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.12em; margin:-8px 0 14px; display:none}
+  .scope.on{display:block}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px}
+  .card{position:relative; border:1px solid var(--line); background:transparent; text-align:left; padding:15px 14px 12px;
+    cursor:pointer; overflow:hidden; font-family:inherit; color:var(--fg); transition:border-color .35s var(--ease), background .35s var(--ease), transform .35s var(--ease);
+    opacity:0; transform:translateY(14px)}
+  .card.in{opacity:1; transform:none; transition:opacity .5s var(--ease), transform .5s var(--ease), border-color .35s var(--ease), background .35s var(--ease)}
+  .card::before{content:""; position:absolute; inset:0; opacity:0; transition:opacity .4s var(--ease);
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), var(--shade), transparent 70%)}
+  .card:hover::before{opacity:1}
+  .card:hover{border-color:var(--line2); transform:translateY(-3px)}
+  .card:active{transform:translateY(-1px) scale(.995)}
+  .card[aria-expanded="true"]{border-color:var(--fg); background:var(--panel)}
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px}
+  .card-ico{width:28px; height:28px; border:1px solid var(--line); display:grid; place-items:center; transition:.4s var(--ease)}
+  .card:hover .card-ico{border-color:var(--fg); background:var(--fg); color:var(--bg); transform:rotate(-6deg)}
+  .card-ico svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+  .idx{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.1em}
+  .card h3{font-family:var(--serif); font-size:19px; font-weight:400; letter-spacing:-.01em; margin-bottom:4px}
+  .card p{font-size:11px; color:var(--muted); line-height:1.5; min-height:32px}
+  .card-foot{display:flex; justify-content:space-between; align-items:center; margin-top:11px; padding-top:9px; border-top:1px solid var(--line)}
+  .tag{font-family:var(--mono); font-size:8.5px; letter-spacing:.13em; color:var(--muted); text-transform:uppercase}
+  .tag.cat{color:var(--fg); opacity:.6}
+  .arrow{font-family:var(--mono); font-size:12px; transition:transform .35s var(--ease)}
+  .card:hover .arrow{transform:translateX(4px)}
+
+  .panel{grid-column:1/-1; border:1px solid var(--fg); background:var(--panel); padding:18px; margin-top:2px; animation:pop .4s var(--ease)}
+  @keyframes pop{from{opacity:0; transform:translateY(-8px)}to{opacity:1; transform:none}}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+  .panel-head b{font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase}
+  .panel-head b span{color:var(--muted); font-weight:400}
+  .close{width:26px; height:26px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; display:grid; place-items:center; transition:.3s var(--ease); flex:none}
+  .close:hover{background:var(--fg); color:var(--bg)}
+  .close svg{width:12px; height:12px; stroke:currentColor; stroke-width:1.8; fill:none}
+  .field{display:flex; gap:6px}
+  .field input,.field textarea{flex:1; background:transparent; border:1px solid var(--line); color:var(--fg); font-family:var(--mono);
+    font-size:11.5px; padding:12px; outline:none; transition:.3s var(--ease); min-width:0; resize:vertical}
+  .field textarea{line-height:1.6}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+  .field input:focus,.field textarea:focus{border-color:var(--fg); background:var(--shade)}
+  .btn{font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; border:1px solid var(--fg);
+    background:var(--fg); color:var(--bg); padding:0 15px; cursor:pointer; display:flex; align-items:center; gap:7px;
+    transition:.3s var(--ease); white-space:nowrap; text-decoration:none; justify-content:center}
+  .btn:hover{background:transparent; color:var(--fg)}
+  .btn:active{transform:scale(.96)}
+  .btn[disabled]{opacity:.5; pointer-events:none}
+  .btn.ghost{background:transparent; color:var(--fg); border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--fg); background:var(--fg); color:var(--bg)}
+  .btn svg{width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round}
+  .hint{font-family:var(--mono); font-size:9.5px; color:var(--muted); letter-spacing:.06em; margin-top:9px; line-height:1.7}
+  .hint a{color:var(--fg); text-decoration:none; border-bottom:1px solid var(--line2); cursor:pointer}
+
+  .drop{border:1px dashed var(--line2); padding:22px 14px; text-align:center; cursor:pointer; transition:.3s var(--ease); position:relative}
+  .drop:hover,.drop.hot{border-color:var(--fg); background:var(--shade)}
+  .drop svg{width:20px; height:20px; stroke:var(--muted); fill:none; stroke-width:1.5; margin-bottom:8px}
+  .drop b{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase}
+  .drop span{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.06em}
+  .drop input{display:none}
+  .thumb-prev{width:100%; max-height:180px; object-fit:contain; border:1px solid var(--line); background:var(--bg); display:block}
+
+  .out{margin-top:16px}
+  .skel{display:flex; gap:12px; align-items:center}
+  .skel .box{width:62px; height:62px; border:1px solid var(--line); background:linear-gradient(100deg,transparent 30%,var(--shade) 50%,transparent 70%); background-size:220% 100%; animation:shimmer 1.2s infinite linear}
+  .skel .lines{flex:1; display:grid; gap:7px}
+  .skel .l{height:9px; border:1px solid var(--line); background:linear-gradient(100deg,transparent 30%,var(--shade) 50%,transparent 70%); background-size:220% 100%; animation:shimmer 1.2s infinite linear}
+  .skel .l:nth-child(2){width:70%}
+  @keyframes shimmer{to{background-position:-120% 0}}
+
+  .res{display:flex; gap:13px; animation:pop .45s var(--ease)}
+  .res img{width:62px; height:62px; object-fit:cover; border:1px solid var(--line); background:var(--bg); flex:none}
+  .res .meta{min-width:0; flex:1}
+  .res h4{font-size:13px; font-weight:500; line-height:1.35; margin-bottom:3px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+  .res .sub{font-family:var(--mono); font-size:9.5px; color:var(--muted); letter-spacing:.05em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .rows{display:grid; gap:5px; margin-top:12px}
+  .row{display:flex; gap:10px; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; border-top:1px dashed var(--line); padding-top:5px}
+  .row span:first-child{color:var(--muted); min-width:74px; text-transform:uppercase}
+  .row span:last-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+  audio{width:100%; height:32px; margin-top:12px; filter:grayscale(1)}
+  .dl{display:flex; flex-wrap:wrap; gap:6px; margin-top:13px}
+  .dl .btn{padding:10px 12px}
+  .thumbs{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+  .thumbs a{width:58px; height:58px; border:1px solid var(--line); display:block; overflow:hidden; position:relative}
+  .thumbs img{width:100%; height:100%; object-fit:cover; transition:transform .4s var(--ease)}
+  .thumbs a:hover img{transform:scale(1.1)}
+  .bigimg{width:100%; max-height:360px; object-fit:contain; border:1px solid var(--line); background:var(--bg); margin-top:12px; display:block}
+  video.bigimg{object-fit:cover}
+  pre.txt{font-family:var(--mono); font-size:11px; line-height:1.7; white-space:pre-wrap; word-break:break-word;
+    border:1px solid var(--line); background:var(--bg); padding:12px; max-height:340px; overflow:auto}
+  .err{font-family:var(--mono); font-size:10.5px; color:var(--err); border:1px solid var(--err); padding:11px; line-height:1.6}
+
+  .chat{display:grid; gap:8px; max-height:320px; overflow:auto; padding-right:4px}
+  .msg{border:1px solid var(--line); padding:9px 11px; font-size:12px; line-height:1.6; animation:pop .3s var(--ease)}
+  .msg.me{background:var(--fg); color:var(--bg); border-color:var(--fg); justify-self:end; max-width:85%; font-family:var(--mono); font-size:11px}
+  .msg.ai{max-width:95%; white-space:pre-wrap}
+
+  .hist{border:1px solid var(--line); margin-top:14px}
+  .hist-head{display:flex; justify-content:space-between; align-items:center; padding:9px 11px; border-bottom:1px solid var(--line)}
+  .hist-head b{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase}
+  .hist-head button{background:transparent; border:0; color:var(--muted); font-family:var(--mono); font-size:9px; letter-spacing:.1em; cursor:pointer; text-transform:uppercase}
+  .hist-head button:hover{color:var(--fg)}
+  .hist-list{display:grid}
+  .hist-item{display:flex; gap:10px; align-items:center; padding:8px 11px; border-bottom:1px solid var(--line);
+    background:transparent; border-left:0; border-right:0; border-top:0; width:100%; text-align:left; cursor:pointer;
+    color:var(--fg); font-family:inherit; transition:.25s var(--ease)}
+  .hist-item:last-child{border-bottom:0}
+  .hist-item:hover{background:var(--shade)}
+  .hist-item img{width:26px; height:26px; object-fit:cover; border:1px solid var(--line); flex:none}
+  .hist-item .ph{width:26px; height:26px; border:1px solid var(--line); display:grid; place-items:center; flex:none; font-family:var(--mono); font-size:8px; color:var(--muted)}
+  .hist-item .ht{min-width:0; flex:1}
+  .hist-item .ht b{display:block; font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .hist-item .ht span{display:block; font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .hist-item .ago{font-family:var(--mono); font-size:8.5px; color:var(--muted); flex:none}
+
+  .steps-list{display:grid; gap:0; border-top:1px solid var(--line)}
+  .step-row{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); align-items:flex-start}
+  .step-n{font-family:var(--mono); font-size:10px; color:var(--muted); padding-top:3px}
+  .step-row h4{font-family:var(--serif); font-size:19px; font-weight:400; margin-bottom:3px}
+  .step-row p{font-size:12px; color:var(--muted); line-height:1.6}
+  .sec-title{font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin:46px 0 4px}
+  .sec-title::after{content:""; flex:1; height:1px; background:var(--line)}
+  .sec-big{font-family:var(--serif); font-size:clamp(26px,6vw,36px); line-height:1.05; letter-spacing:-.02em; margin-bottom:16px}
+  .sec-big em{font-style:italic}
+
+  details{border-bottom:1px solid var(--line)}
+  summary{padding:14px 0; cursor:pointer; font-size:13px; list-style:none; display:flex; justify-content:space-between; gap:14px; align-items:center; transition:color .3s}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{color:var(--muted)}
+  summary::after{content:"+"; font-family:var(--mono); font-size:14px; color:var(--muted); transition:transform .3s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{font-size:12px; color:var(--muted); line-height:1.7; padding:0 0 14px; max-width:56ch}
+
+  .amwrap{border:1px solid var(--fg); background:var(--panel); padding:18px; margin-top:12px}
+  .steps{display:flex; gap:6px; margin-bottom:14px}
+  .step-dot{flex:1; height:2px; background:var(--line); transition:.4s var(--ease)}
+  .step-dot.on{background:var(--fg)}
+  .amgrid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .col-lbl{font-family:var(--mono); font-size:9px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; margin-bottom:8px; display:flex; gap:6px; align-items:center}
+  .col-lbl b{color:var(--fg); font-weight:500}
+  .benefits{display:grid; gap:6px}
+  .benefit{display:flex; gap:8px; font-size:11px; color:var(--muted); align-items:flex-start; line-height:1.5}
+  .benefit svg{width:11px; height:11px; flex:none; margin-top:4px; stroke:var(--fg); fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .log{font-family:var(--mono); font-size:10px; line-height:1.7; border:1px solid var(--line); padding:10px;
+    background:var(--bg); white-space:pre-wrap; word-break:break-word; color:var(--muted); display:none}
+  .log.show{display:block; animation:pop .3s var(--ease)}
+  .log.warn{color:var(--fg); border-color:var(--line2)}
+  .log.bad{color:var(--err); border-color:var(--err)}
+  .log.good{color:var(--ok); border-color:var(--ok)}
+  .am-note{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.05em; border-top:1px dashed var(--line); padding-top:10px; margin-top:14px; line-height:1.8}
+
+  .toast-zone{display:grid; gap:6px; margin-top:16px}
+  .toast{font-family:var(--mono); font-size:10px; letter-spacing:.1em; border:1px solid var(--fg); background:var(--fg); color:var(--bg); padding:9px 12px; animation:pop .3s var(--ease); display:flex; justify-content:space-between}
+  .toast.out{animation:fade .3s forwards}
+  @keyframes fade{to{opacity:0; transform:translateY(-6px)}}
+
+  footer{margin-top:54px; border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--muted); line-height:1.9}
+  footer b{color:var(--fg); font-weight:500}
+  .foot-r{text-align:right}
+  .empty{grid-column:1/-1; border:1px dashed var(--line); padding:34px 16px; text-align:center; font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.1em}
+  :focus-visible{outline:1px solid var(--fg); outline-offset:2px}
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr 1fr}
+    .card p{min-height:0}
+    .card h3{font-size:16px}
+    .field{flex-wrap:wrap}
+    .field input,.field textarea{flex:1 1 100%}
+    .btn{padding:11px 15px; flex:1}
+    .amgrid{grid-template-columns:1fr}
+    .tab{font-size:8.5px; letter-spacing:.06em; padding:10px 4px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important; transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grain"></div>
+
+  <header>
+    <a class="brand" href="#top"><span class="mark"><span>W</span></span><span><b>Whor'Rives</b><small>Toolbox</small></span></a>
+    <div class="tools-top">
+      <span class="pill"><i class="dot"></i>Proxy auto</span>
+      <button class="ibtn" id="theme" aria-label="Ganti tema">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="kicker">W—01 / Toolbox</div>
+    <h1>Taruh tautan,<br>bawa <em>pulang.</em></h1>
+    <p class="lede">Downloader, editor gambar, AI, sampai injector Alight Motion Premium. Semua jalan di browser lu — <b>tanpa akun, tanpa iklan</b>.</p>
+    <div class="stats">
+      <div class="stat"><b id="st-tool">—</b><span>Tool</span></div>
+      <div class="stat"><b>0</b><span>Login</span></div>
+      <div class="stat"><b>0</b><span>Iklan</span></div>
+      <div class="stat"><b>∞</b><span>Pemakaian</span></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-in">
+      <span>Apple Music</span><span>Spotify</span><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Twitter</span><span>Terabox</span><span>Remove BG</span><span>Upscale</span><span>Autotrace</span><span>AI Chat</span><span>Alight Motion</span>
+      <span>Apple Music</span><span>Spotify</span><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Twitter</span><span>Terabox</span><span>Remove BG</span><span>Upscale</span><span>Autotrace</span><span>AI Chat</span><span>Alight Motion</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" aria-selected="true" data-cat="downloader">Downloader <i data-c="downloader">0</i></button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="ai">AI <i data-c="ai">0</i></button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="gambar">Gambar <i data-c="gambar">0</i></button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="tools">Tools <i data-c="tools">0</i></button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="seru">Seru <i data-c="seru">0</i></button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="am">Alight Motion <i data-c="am">1</i></button>
+  </div>
+
+  <div class="controls">
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="cari semua tool… (tekan /)" autocomplete="off">
+    </label>
+    <span class="count" id="count">0</span>
+  </div>
+  <p class="scope" id="scope">Mode cari global — hasil dari semua kategori</p>
+
+  <div class="grid" id="grid"></div>
+  <div id="amHost" hidden></div>
+  <div id="histWrap" hidden></div>
+  <div class="toast-zone" id="toasts"></div>
+
+  <h2 class="sec-title">W—02 / Panduan</h2>
+  <p class="sec-big">Tiga langkah, <em>selesai.</em></p>
+  <div class="steps-list">
+    <div class="step-row"><span class="step-n">01</span><div><h4>Pilih tool</h4><p>Buka tab kategori, atau ketik di kolom cari untuk menyisir semua tool sekaligus.</p></div></div>
+    <div class="step-row"><span class="step-n">02</span><div><h4>Kasih input</h4><p>Tempel tautan, atau tarik file gambar dari galeri. Gambar dikompres dulu di perangkat lu.</p></div></div>
+    <div class="step-row"><span class="step-n">03</span><div><h4>Ambil hasil</h4><p>Tekan tombol unduh. Hasil terakhir tersimpan di riwayat, jadi bisa dibuka lagi kapan saja.</p></div></div>
+  </div>
+
+  <h2 class="sec-title">W—03 / FAQ</h2>
+  <p class="sec-big">Yang sering <em>ditanya.</em></p>
+  <div>
+    <details><summary>Aman nggak, filenya?</summary><p>Semua proses jalan di browser lu. Nggak ada database, nggak ada log permintaan. Tautan yang lu tempel cuma dikirim ke API sumber.</p></details>
+    <details><summary>Kenapa hasil kadang gagal?</summary><p>Kalau platform sumber lagi batasi akses, API balikin error. Coba lagi beberapa saat, atau pakai tautan yang lebih bersih tanpa parameter tambahan.</p></details>
+    <details><summary>Upload gambar gimana caranya?</summary><p>Klik area putus-putus di panel, pilih file dari galeri. Gambar dikompres dulu di perangkat lu sebelum dikirim, jadi cepat dan hemat kuota.</p></details>
+    <details><summary>Riwayatnya disimpan di mana?</summary><p>Di localStorage browser lu, maksimal 12 entri terakhir. Nggak dikirim ke server. Bisa lu hapus kapan saja lewat tombol di panel riwayat.</p></details>
+    <details><summary>Alight Motion premium-nya legal?</summary><p>Injektornya nembak verifyPurchase resmi Alight Creative pakai token pembelian, jadi akun buyer tercatat premium di server mereka. Order ID dibuat acak biar nggak bentrok.</p></details>
+  </div>
+
+  <footer>
+    <div>Whor'Rives / v2.0<br>Dibuat oleh <b>Ryoha</b><br>API oleh <b>NexaDev</b> &amp; <b>Ikyy</b></div>
+    <div class="foot-r">Hak konten milik platform asal.<br>Untuk pemakaian pribadi.<br>Tanpa database, tanpa tracking.</div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const enc = encodeURIComponent;
+
+  const root = document.documentElement;
+  root.dataset.theme = localStorage.getItem('whor-theme') || 'dark';
+  $('#theme').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('whor-theme', root.dataset.theme);
+  });
+
+  const N = 'https://api.nexadev.my.id/';
+  const K = 'https://api.ikyyxd.my.id/';
+
+  const ic = {
+    apple:'<path d="M12 8c1.6-2 3.6-2.4 4.6-2.2.2 1.3-.4 2.6-1.2 3.4"/><path d="M12 8c-1-1-2.6-1.6-4-1.2C6.6 7.4 5.6 9.2 5.6 11.6c0 3.4 2.6 7.6 4.4 7.6 1 0 1.3-.6 2-.6s1 .6 2 .6c1.8 0 4.4-4.2 4.4-7.6 0-1.4-.3-2.4-.8-3.1"/>',
+    spotify:'<circle cx="12" cy="12" r="8.6"/><path d="M7.6 9.4c3-1 6.4-.6 8.6 1M8.2 12.3c2.4-.7 5-.4 6.9.8M8.8 15.1c1.9-.5 3.8-.3 5.3.6"/>',
+    soundcloud:'<path d="M4 16.5V12M7 16.5V9.5M10 16.5V6.5"/><path d="M13 16.5h5.2a2.6 2.6 0 0 0 0-5.2c-.6 0-1.1.2-1.6.5A4.4 4.4 0 0 0 13 8.2"/>',
+    instagram:'<rect x="4" y="4" width="16" height="16" rx="4.4"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor" stroke="none"/>',
+    tiktok:'<path d="M13.6 4v9.6a3.2 3.2 0 1 1-2.6-3.1"/><path d="M13.6 5.6c.6 1.8 2 2.8 3.8 2.9"/>',
+    youtube:'<rect x="3" y="6" width="18" height="12" rx="3.4"/><path d="m11 9.6 4 2.4-4 2.4z"/>',
+    facebook:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M14 9h-1.4A1.6 1.6 0 0 0 11 10.6V20M10 13h4"/>',
+    twitter:'<path d="m5 5 14 14M19 5 5 19"/>',
+    terabox:'<rect x="4" y="7" width="16" height="10" rx="2"/><path d="M4 12h16M9 7V5M15 7V5"/>',
+    drive:'<path d="m8 5 8 0 4 7-8 0z"/><path d="m8 5-4 7 4 7 4-7z"/><path d="M16 19H8l4-7"/>',
+    douyin:'<path d="M13.6 4v9.6a3.2 3.2 0 1 1-2.6-3.1"/><path d="M13.6 5.6c.6 1.8 2 2.8 3.8 2.9"/>',
+    capcut:'<rect x="4" y="6" width="16" height="12" rx="1.6"/><path d="M4 10h16M9.5 6v4M14.5 6v4"/><path d="m10 13 4 2.5-4 2.5z"/>',
+    pinterest:'<circle cx="12" cy="12" r="8.6"/><path d="M10.4 17.6 12 10.4"/><path d="M9.4 12.4c-.5-1.6.4-3.2 2.2-3.4 1.7-.2 2.9.7 2.9 2.2 0 1.7-1 3-2.4 3-1 0-1.7-.7-1.5-1.7"/>',
+    mediafire:'<path d="M12 4v9"/><path d="m8.4 9.6 3.6 3.6 3.6-3.6"/><path d="M4.5 15.5v2.6c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-2.6"/>',
+    aio:'<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c4.4 4.6 4.4 12.6 0 17.2M12 3.4c-4.4 4.6-4.4 12.6 0 17.2"/>',
+    remove:'<path d="M4 4h6M4 4v6M20 20h-6M20 20v-6"/><path d="m14 10 6-6M10 14l-6 6"/>',
+    hd:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7 15V9l3 3 3-3v6M16 15h1.6a2 2 0 0 0 0-6H16z"/>',
+    jpg:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m4 17 5-5 4 4 2.5-2.5L20 17"/>',
+    trace:'<path d="M4 18 9 6l5 12 3-7 3 7"/><circle cx="4" cy="18" r="1.4"/><circle cx="20" cy="18" r="1.4"/>',
+    live:'<rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="m15.5 12 5-3v9l-5-3z"/>',
+    anime:'<circle cx="12" cy="12" r="8.6"/><path d="M9 10h.01M15 10h.01M9 14.5c1.6 1.4 4.4 1.4 6 0"/>',
+    botak:'<path d="M5 14a7 7 0 0 1 14 0"/><path d="M5 14v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>',
+    gta:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7 15v-3h3v3M14 15v-3h3v3"/>',
+    hijab:'<path d="M12 4c-4 0-6 3-6 6 0 4 2 8 6 10 4-2 6-6 6-10 0-3-2-6-6-6z"/><path d="M9 11h6"/>',
+    hitam:'<circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2z" fill="currentColor" stroke="none"/>',
+    figure:'<circle cx="12" cy="7" r="3"/><path d="M7 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5"/>',
+    prompt:'<path d="M4 7h10M4 12h16M4 17h7"/><path d="m17 5 3 2-3 2z"/>',
+    ocr:'<path d="M4 8V5h4M20 8V5h-4M4 16v3h4M20 16v3h-4"/><path d="M8 10h8M8 14h5"/>',
+    ascii:'<path d="m4 8 4 4-4 4M12 16h8"/>',
+    pdf:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>',
+    unwatermark:'<path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.4"/><path d="M13 17h6"/>',
+    chat:'<path d="M4 6h16v10H9l-5 4z"/><path d="M8 11h8"/>',
+    sparkle:'<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/>',
+    qr:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM18 18h2"/>',
+    tts:'<path d="M4 10v4h3l4 3V7l-4 3z"/><path d="M15 9.5a4 4 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',
+    web:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17"/><circle cx="7" cy="6.7" r=".8" fill="currentColor" stroke="none"/>',
+    ping:'<path d="M3 12h4l2-6 4 12 3-6h5"/>',
+    lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>',
+    b64:'<path d="M7 8 4 12l3 4M17 8l3 4-3 4M14 6l-4 12"/>',
+    imei:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 18h4"/>',
+    money:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7v10M9.6 9.4h3.6a1.9 1.9 0 0 1 0 3.8H9.6h3.9"/>',
+    nik:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><circle cx="9" cy="12" r="2.2"/><path d="M14 10h4M14 14h3"/>',
+    ip:'<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8"/>',
+    wall:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/>',
+    girl:'<circle cx="12" cy="9" r="4"/><path d="M5 20c0-3.4 3.1-6 7-6s7 2.6 7 6"/>',
+    couple:'<circle cx="9" cy="9" r="3.4"/><circle cx="16" cy="11" r="3"/><path d="M3 20c0-2.8 2.7-5 6-5M13 20c0-2.4 2-4.4 5-4.4"/>',
+    brat:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7 12h10M7 15h6"/>',
+    qc:'<path d="M4 6h16v9H10l-6 4z"/><path d="M8 10.5h8"/>',
+    wa:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19z"/><path d="M9 10c.6 2 2 3.4 4 4"/>',
+    dana:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7 12h6M7 15h4"/>',
+    nulis:'<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    logo:'<circle cx="12" cy="12" r="8.6"/><path d="m9 15 3-7 3 7M10.2 13h3.6"/>',
+    game:'<rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 12.5h3M9.5 11v3M15 12h.01M17 14h.01"/>',
+    pray:'<path d="M12 4v10M8 14h8l-4 6z"/>',
+    lyric:'<path d="M9 18V6l8-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="16" r="2"/>',
+    wiki:'<circle cx="12" cy="12" r="8.6"/><path d="m8 9 2 6 2-4 2 4 2-6"/>',
+    am:'<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/>'
+  };
+  const icon = k => `<svg viewBox="0 0 24 24">${ic[k] || ic.sparkle}</svg>`;
+
+  /* ---------- response helpers ---------- */
+  function firstUrl(o, depth = 0) {
+    if (depth > 6) return null;
+    if (typeof o === 'string') return /^https?:\/\//.test(o) ? o : null;
+    if (Array.isArray(o)) { for (const x of o) { const r = firstUrl(x, depth + 1); if (r) return r; } return null; }
+    if (o && typeof o === 'object') {
+      for (const k of ['resultsImage','result','url','image','data','output','link','svg','file']) if (k in o) { const r = firstUrl(o[k], depth + 1); if (r) return r; }
+      for (const v of Object.values(o)) { const r = firstUrl(v, depth + 1); if (r) return r; }
+    }
+    return null;
+  }
+  function allUrls(o, acc = [], depth = 0) {
+    if (depth > 6) return acc;
+    if (typeof o === 'string') { if (/^https?:\/\//.test(o)) acc.push(o); return acc; }
+    if (Array.isArray(o)) { o.forEach(x => allUrls(x, acc, depth + 1)); return acc; }
+    if (o && typeof o === 'object') Object.values(o).forEach(v => allUrls(v, acc, depth + 1));
+    return acc;
+  }
+  function pickStr(o, keys, depth = 0) {
+    if (depth > 5 || !o || typeof o !== 'object') return null;
+    for (const k of keys) if (typeof o[k] === 'string' && o[k].trim()) return o[k].trim();
+    for (const v of Object.values(o)) { const r = pickStr(v, keys, depth + 1); if (r) return r; }
+    return null;
+  }
+  function pickText(j) {
+    const keys = ['result','response','answer','message','data','text','transcript','prompt','output','lyrics'];
+    for (const k of keys) if (typeof j[k] === 'string') return j[k];
+    for (const k of keys) if (j[k] && typeof j[k] === 'object') { const r = pickStr(j[k], keys); if (r) return r; }
+    const r = pickStr(j, keys);
+    return r || JSON.stringify(j, null, 2);
+  }
+
+  /* ---------- tool table ---------- */
+  const T = (cat, key, name, tag, desc, input, out, build, parse, opts = {}) =>
+    ({ cat, key, name, tag, desc, input, out, build, parse, ...opts });
+
+  const TOOLS = [
+    T('downloader','apple','Apple Music','audio','Ambil audio, cover, dan metadata lagu.','url','auto',
+      u => N + 'api/applemusic?url=' + enc(u),
+      j => { const d = j.data || {}; return { title: d.title || 'Tanpa judul', sub: d.album || 'Apple Music', thumb: d.thumbnail,
+        rows: [['Rilis', d.published], ['Sumber', d.source]], audio: d.preview,
+        links: d.audio ? [{ label: 'Unduh audio', note: d.audio.size, url: d.audio.url }] : [] }; }),
+    T('downloader','spotify','Spotify','audio','Unduh track Spotify plus data artis.','url','auto',
+      u => N + 'api/spotify?url=' + enc(u),
+      j => { const d = j.data || {}; return { title: d.title || 'Tanpa judul', sub: d.artist || 'Spotify', thumb: d.thumbnail,
+        rows: [['Artis', d.artist], ['Durasi', d.duration]], audio: d.preview,
+        links: d.url ? [{ label: 'Unduh track', note: 'mp3', url: d.url }] : [] }; }),
+    T('downloader','soundcloud','SoundCloud','audio','Konversi track SoundCloud jadi MP3.','url','auto',
+      u => N + 'api/aio?url=' + enc(u),
+      j => ({ title: j.title || 'Track SoundCloud', sub: 'soundcloud.com', thumb: j.thumbnail,
+        rows: [['Format', (j.downloads || []).length + ' opsi']],
+        links: (j.downloads || []).map(x => ({ label: x.type, note: '', url: x.url })) })),
+    T('downloader','instagram','Instagram','video · foto','Foto dan video postingan, resolusi penuh.','url','auto',
+      u => N + 'api/sanapsave?url=' + enc(u),
+      j => { const m = j.media || {}; const vids = (m.video || []).filter(x => x.url); const imgs = []; const seen = new Set();
+        (m.image || []).forEach(x => { const k = x.source || x.url; if (x.url && !seen.has(k)) { seen.add(k); imgs.push(x); } });
+        return { title: (j.meta && j.meta.caption) || 'Postingan Instagram', sub: '@' + ((j.meta && j.meta.author) || 'instagram'),
+          thumb: imgs[0] ? imgs[0].url : null, rows: [['Tipe', vids.length ? 'video' : 'foto'], ['Jumlah', vids.length + imgs.length + ' file']],
+          links: [...vids.map((x, i) => ({ label: 'Video ' + (i+1), note: 'mp4', url: x.url })), ...imgs.map((x, i) => ({ label: 'Foto ' + (i+1), note: 'jpg', url: x.url }))],
+          thumbs: imgs.map(x => x.url) }; }),
+    T('downloader','tiktok','TikTok','video','Tanpa watermark, HD, atau ekstrak audio.','url','auto',
+      u => N + 'api/snaptik/?url=' + enc(u),
+      j => ({ title: j.title || 'Video TikTok', sub: 'tiktok.com', thumb: j.thumbnail,
+        rows: [['Opsi', (j.download_links || []).length + ' format']],
+        links: (j.download_links || []).map(x => ({ label: x.type.replace(/^Download\s*/i, ''), note: '', url: x.url })) })),
+    T('downloader','ytmp3','YouTube MP3','audio','Tarik audio YouTube jadi MP3.','url','auto', u => K + 'download/ytmp3?url=' + enc(u)),
+    T('downloader','ytmp4','YouTube MP4','video','Unduh video YouTube kualitas terbaik.','url','auto', u => K + 'download/ytmp4?url=' + enc(u)),
+    T('downloader','shorts','YouTube Shorts','video','Simpan Shorts tanpa watermark.','url','auto', u => K + 'download/yt-shorts?url=' + enc(u)),
+    T('downloader','facebook','Facebook','video','Unduh video Facebook publik.','url','auto', u => K + 'download/facebook?url=' + enc(u)),
+    T('downloader','twitter','Twitter / X','video','Simpan video dan GIF dari X.','url','auto', u => K + 'download/twitterdl?url=' + enc(u)),
+    T('downloader','douyin','Douyin','video','Unduh video Douyin tanpa watermark.','url','auto', u => K + 'download/douyin?url=' + enc(u)),
+    T('downloader','terabox','Terabox','file','Ambil file dari tautan share Terabox.','url','auto', u => K + 'download/terabox?url=' + enc(u)),
+    T('downloader','gdrive','Google Drive','file','Unduh file Google Drive publik.','url','auto', u => K + 'download/gdrive?url=' + enc(u)),
+    T('downloader','likee','Likee','video','Simpan video Likee.','url','auto', u => K + 'download/likee?url=' + enc(u)),
+    T('downloader','snack','Snack Video','video','Unduh video Snack Video.','url','auto', u => K + 'download/snackvideo?url=' + enc(u)),
+    T('downloader','igall','Instagram All','album','Ambil seluruh media satu postingan.','url','auto', u => K + 'download/igall?url=' + enc(u)),
+    T('downloader','pindl','Pinterest','gambar','Unduh pin resolusi original.','url','auto', u => K + 'download/pindl?url=' + enc(u)),
+    T('downloader','capcut','CapCut','template','Unduh template CapCut.','url','auto',
+      u => N + 'api/capcut?url=' + enc(u),
+      j => ({ title: j.caption || 'Template CapCut', sub: 'capcut.com', rows: [['Caption', j.caption]],
+        links: j.data && j.data.url ? [{ label: 'Unduh template', note: 'mp4', url: j.data.url }] : [] })),
+    T('downloader','mediafire','MediaFire','file','Ambil file MediaFire, lengkap ukurannya.','url','auto',
+      u => N + 'api/mediafire?url=' + enc(u),
+      j => { const d = j.data || {}; return { title: d.title || 'File MediaFire', sub: d.mime || 'mediafire.com',
+        rows: [['Ukuran', d.size], ['Tipe', d.mime]], links: d.url ? [{ label: 'Unduh file', note: d.size, url: d.url }] : [] }; }),
+    T('downloader','aio','All-in-One','multi','Satu kolom buat semua platform populer.','url','auto', u => K + 'download/all-in-one?url=' + enc(u)),
+
+    T('ai','gemini','Gemini','chat','Chat AI Google Gemini, cepat dan bebas.','text','text', t => K + 'ai/gemini?text=' + enc(t), null, { chat: true }),
+    T('ai','gpt5','GPT-5 mini','chat','Model GPT terbaru dari OpenAI.','text','text', t => K + 'ai/gpt-5-mini?text=' + enc(t), null, { chat: true }),
+    T('ai','qwen','Qwen','chat','Model Qwen, kuat buat bahasa & kode.','text','text', t => K + 'ai/qwen?text=' + enc(t), null, { chat: true }),
+    T('ai','perplexity','Perplexity','chat','Jawaban dengan konteks pencarian web.','text','text', t => K + 'ai/perplexity?text=' + enc(t), null, { chat: true }),
+    T('ai','metaai','Meta AI','chat','Chat AI dari Meta.','text','text', t => K + 'ai/metaai?text=' + enc(t), null, { chat: true }),
+    T('ai','cici','Cici','chat','Asisten AI percakapan santai.','text','text', t => K + 'ai/cici?text=' + enc(t), null, { chat: true }),
+    T('ai','zai','Z.AI','chat','Model Z.AI buat diskusi panjang.','text','text', t => K + 'ai/zai?text=' + enc(t), null, { chat: true }),
+    T('ai','gemma','Gemma','chat','Model terbuka Google Gemma.','text','text', t => K + 'ai/google-gemma?text=' + enc(t), null, { chat: true }),
+    T('ai','unli','Unlimited AI','chat','Chat tanpa batas, model ringan.','text','text', t => K + 'ai/unliai?text=' + enc(t), null, { chat: true }),
+    T('ai','gptn','ChatGPT','chat','Jalur alternatif ChatGPT.','text','text', t => N + 'ai/chatgpt?text=' + enc(t), null, { chat: true }),
+    T('ai','img4chat','AI 4Chat Image','image-gen','Generate gambar dari deskripsi teks.','text','img', t => K + 'ai/ai4chat/image?text=' + enc(t), null, { slow: true }),
+    T('ai','photiu','Photiu','image-gen','Text jadi gambar, gaya bebas.','text','img', t => K + 'ai/photiu?text=' + enc(t), null, { slow: true }),
+
+    T('gambar','removebg','Remove BG','hapus latar','Hapus latar belakang, hasil PNG transparan.','image','img', u => K + 'tools/removebg?url=' + enc(u), null, { slow: true }),
+    T('gambar','remove','Remove BG v2','hapus latar','Jalur cadangan penghapus latar.','image','img', u => N + 'tools/remove?url=' + enc(u), null, { slow: true }),
+    T('gambar','upscale','Upscale 4×','enhance','Naikkan resolusi gambar sampai 4 kali.','image','img', u => K + 'tools/upscale?url=' + enc(u) + '&scale=4', null, { slow: true }),
+    T('gambar','remini','Remini','enhance','Perjelas wajah dan detail foto.','image','img', u => K + 'tools/remini?url=' + enc(u), null, { slow: true }),
+    T('gambar','unwater','Hapus Watermark','edit','Bersihkan watermark dari gambar.','image','img', u => K + 'edit/unwatermark?url=' + enc(u), null, { slow: true }),
+    T('gambar','anime','Jadi Anime','edit','Ubah foto jadi karakter anime.','image','img', u => K + 'edit/jadianime?url=' + enc(u), null, { slow: true }),
+    T('gambar','real','Anime ke Real','edit','Ubah gambar anime jadi realistis.','image','img', u => K + 'edit/anime2real?url=' + enc(u), null, { slow: true }),
+    T('gambar','botak','Jadi Botak','edit','Hapus rambut dari foto.','image','img', u => K + 'edit/tobotak?url=' + enc(u), null, { slow: true }),
+    T('gambar','gta','Gaya GTA','edit','Ubah foto jadi gaya cover GTA.','image','img', u => K + 'edit/jadigta?url=' + enc(u), null, { slow: true }),
+    T('gambar','hijab','Jadi Hijab','edit','Pasang hijab otomatis ke foto.','image','img', u => K + 'edit/jadihijab?url=' + enc(u), null, { slow: true }),
+    T('gambar','figure','Jadi Figure','edit','Ubah foto jadi miniatur figure.','image','img', u => K + 'edit/tofigure?url=' + enc(u), null, { slow: true }),
+    T('gambar','trace','Autotrace SVG','vektor','Jadikan gambar vektor buat aset animasi.','image','img', u => N + 'api/autotrace?url=' + enc(u) + '&output=svg', null, { slow: true }),
+    T('gambar','jpg','PNG ke JPG','konversi','Ubah PNG jadi JPG kompatibel.','image','img', u => N + 'api/pngtojpg?url=' + enc(u)),
+    T('gambar','prompt','Image to Prompt','analisa','Baca gambar jadi prompt teks.','image','text', u => K + 'tools/img2prompt?url=' + enc(u), null, { slow: true }),
+    T('gambar','ocr','OCR','baca teks','Ambil teks dari gambar.','image','text', u => K + 'tools/ocr?url=' + enc(u)),
+    T('gambar','ascii','Image to ASCII','seni','Ubah gambar jadi seni teks ASCII.','image','text', u => K + 'tools/ascii?url=' + enc(u)),
+    T('gambar','img2pdf','Image ke PDF','dokumen','Bungkus gambar jadi file PDF.','image','auto', u => K + 'tools/img2pdf?url=' + enc(u)),
+    T('gambar','live','Live Photo','video','Ubah video pendek jadi Live Photo.','url','auto', u => K + 'tools/fotolive-iphone?url=' + enc(u)),
+
+    T('tools','qrcode','QR Code','generator','Bikin QR dari teks atau tautan.','text','img', t => K + 'tools/qrcode?text=' + enc(t)),
+    T('tools','tts','Text to Speech','audio','Ubah teks jadi suara.','text','auto', t => K + 'tools/tts?text=' + enc(t)),
+    T('tools','ssweb','Screenshot Web','capture','Ambil tangkapan layar sebuah situs.','url','img', u => K + 'tools/ssweb?url=' + enc(u), null, { slow: true }),
+    T('tools','ping','Ping Web','jaringan','Cek latensi sebuah situs.','url','text', u => K + 'tools/pingweb?url=' + enc(u)),
+    T('tools','chek','Cek Web','jaringan','Lihat status dan header situs.','url','text', u => K + 'tools/chekweb?url=' + enc(u)),
+    T('tools','enc','Encrypt JS','kode','Enkripsi kode JavaScript.','text','text', t => K + 'tools/encrypt?text=' + enc(t)),
+    T('tools','b64e','Base64 Encode','kode','Encode teks ke Base64.','text','text', t => K + 'tools/bash/encode?text=' + enc(t)),
+    T('tools','b64d','Base64 Decode','kode','Decode teks Base64.','text','text', t => K + 'tools/bash/decode?text=' + enc(t)),
+    T('tools','imei','Cek IMEI','info','Baca spesifikasi dari nomor IMEI.','text','text', t => K + 'tools/imei?imei=' + enc(t)),
+    T('tools','op','Cek Operator','info','Deteksi operator dari nomor HP.','text','text', t => K + 'tools/operator?phone=' + enc(t)),
+    T('tools','kurs','Kurs','info','Konversi mata uang ke rupiah.','text','text', t => K + 'tools/kurs?uang=' + enc(t)),
+    T('tools','nik','Parse NIK','info','Baca data dari NIK KTP.','text','text', t => K + 'tools/nikparser?nik=' + enc(t)),
+    T('tools','ip','OSINT IP','info','Lacak info di balik alamat IP.','text','text', t => K + 'osint/ip?ip=' + enc(t)),
+    T('tools','whatmusic','Cari Judul Lagu','audio','Identifikasi judul dari audio.','url','text', u => K + 'tools/whatmusic?url=' + enc(u), null, { slow: true }),
+    T('tools','transkrip','Transkrip TikTok','teks','Ambil transkrip dari video TikTok.','url','text', u => K + 'tools/tiktoktranscript?url=' + enc(u), null, { slow: true }),
+
+    T('seru','wall','Wallpaper','random','Wallpaper acak resolusi tinggi.','none','img', () => K + 'wallpaper/random'),
+    T('seru','asupan','Asupan','random','Kumpulan gambar acak.','none','img', () => K + 'random/asupan'),
+    T('seru','cecan','Cecan','random','Foto random cewek Indonesia.','none','img', () => K + 'random/cecan/indonesia'),
+    T('seru','cecan2','Cecan Korea','random','Foto random cewek Korea.','none','img', () => K + 'random/cecan/korea'),
+    T('seru','animehot','Anime','random','Gambar anime acak.','none','img', () => K + 'random/animehot'),
+    T('seru','couple','PP Couple','random','Pasangan foto profil acak.','none','auto', () => K + 'random/ppcouple'),
+    T('seru','brat','Brat','generator','Bikin teks gaya cover brat.','text','img', t => K + 'canvas/bratv1?text=' + enc(t)),
+    T('seru','qc','Quote Chat','generator','Bikin bubble chat palsu.','text','img', t => K + 'canvas/qc?text=' + enc(t) + '&color=white'),
+    T('seru','iqw','Quoted Windows','generator','Bikin jendela error palsu.','text','img', t => K + 'canvas/iqw?text=' + enc(t)),
+    T('seru','nulis','Nulis','generator','Tulis teks di atas kertas bergaris.','text','img', t => K + 'canvas/nulis?text=' + enc(t)),
+    T('seru','logo','Logo','generator','Bikin logo teks otomatis.','text','img', t => K + 'image/logo?text=' + enc(t)),
+    T('seru','fakewa','Fake WA','generator','Profil WhatsApp palsu.','text','img', t => K + 'canvas/fakewa?text=' + enc(t)),
+    T('seru','fakedana','Fake Dana','generator','Tangkapan saldo Dana palsu.','text','img', t => K + 'canvas/fakedana?text=' + enc(t)),
+    T('seru','pg','Pilihan Ganda','game','Kuis pilihan ganda acak.','none','text', () => K + 'games/pilihanganda'),
+    T('seru','sk','Susun Kata','game','Permainan susun kata.','none','text', () => K + 'games/susunkata'),
+    T('seru','tk','Tebak Kata','game','Permainan tebak kata.','none','text', () => K + 'games/tebakkata'),
+    T('seru','nabi','Kisah Nabi','islami','Kisah 25 nabi pilihan.','text','text', t => K + 'islamic/kisahnabi?nabi=' + enc(t)),
+    T('seru','sholat','Niat Sholat','islami','Niat sholat lima waktu.','text','text', t => K + 'islamic/niatsholat?sholat=' + enc(t)),
+    T('seru','lyric','Cari Lirik','musik','Cari lirik lagu berdasarkan judul.','text','text', t => K + 'search/lyrics?q=' + enc(t)),
+    T('seru','wiki','Wikipedia','info','Cari ringkasan di Wikipedia.','text','text', t => K + 'search/wikipedia?q=' + enc(t))
+  ];
+
+  const BY_KEY = Object.fromEntries(TOOLS.map(t => [t.key, t]));
+
+  const SAMPLES = {
+    apple: 'https://music.apple.com/us/song/unholy-confessions/898356745',
+    spotify: 'https://open.spotify.com/track/5vQSU3pxA9atqN6zMrcTU7',
+    soundcloud: 'https://soundcloud.com/forss/flickermood',
+    instagram: 'https://www.instagram.com/p/DfvoTYkSoqa/',
+    tiktok: 'https://vt.tiktok.com/ZSXXAnbkc/',
+    capcut: 'https://www.capcut.com/tv2/ZSXXSAX2q/',
+    mediafire: 'https://www.mediafire.com/file/v7rlj8ngxj1621f/Nexa_Bot_v1.0.0.zip/file',
+    pindl: 'https://pin.it/5TJ3CCrNF',
+    live: 'https://cdn.pixabay.com/video/2023/10/22/186115-878135768_tiny.mp4'
+  };
+
+  /* ---------- image upload ---------- */
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file);
+    const max = 1000;
+    let w = bmp.width, h = bmp.height;
+    if (Math.max(w, h) > max) { const s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+  }
+  const HOSTS = [
+    async b => { const fd = new FormData(); fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', b, 'x.jpg');
+      const r = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd });
+      const t = (await r.text()).trim(); return /^https?:/.test(t) ? t : null; },
+    async b => { const fd = new FormData(); fd.append('file', b, 'x.jpg');
+      const r = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
+      const j = await r.json(); return j.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/'); },
+    async b => { const fd = new FormData(); fd.append('files[]', b, 'x.jpg');
+      const r = await fetch('https://uguu.se/upload?output=text', { method: 'POST', body: fd });
+      const j = await r.json(); return j.files[0].url; }
+  ];
+  async function uploadImage(file) {
+    const blob = await shrink(file);
+    for (const h of HOSTS) { try { const u = await h(blob); if (u) return u; } catch {} }
+    return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+  }
+
+  /* ---------- history ---------- */
+  const HKEY = 'whor-history';
+  const histWrap = $('#histWrap');
+  const histLoad = () => { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch { return []; } };
+  const histSave = a => { try { localStorage.setItem(HKEY, JSON.stringify(a.slice(0, 12))); } catch {} };
+
+  function histAdd(entry) {
+    const a = histLoad().filter(x => !(x.key === entry.key && x.value === entry.value));
+    a.unshift({ ...entry, ts: Date.now() });
+    histSave(a); renderHist();
+  }
+  function ago(ts) {
+    const s = Math.floor((Date.now() - ts) / 1000);
+    if (s < 60) return 'baru';
+    if (s < 3600) return Math.floor(s / 60) + 'm';
+    if (s < 86400) return Math.floor(s / 3600) + 'j';
+    return Math.floor(s / 86400) + 'h';
+  }
+  function renderHist() {
+    const a = histLoad();
+    if (!a.length) { histWrap.hidden = true; histWrap.innerHTML = ''; return; }
+    histWrap.hidden = false;
+    histWrap.innerHTML = `<div class="hist">
+      <div class="hist-head"><b>Riwayat / ${a.length}</b><button id="histClear">Hapus semua</button></div>
+      <div class="hist-list">${a.map((e, i) => `
+        <button class="hist-item" data-i="${i}">
+          ${e.thumb ? `<img src="${esc(e.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span class="ph">W</span>`}
+          <span class="ht"><b>${esc(e.name)}</b><span>${esc(String(e.value).slice(0, 70))}</span></span>
+          <span class="ago">${ago(e.ts)}</span>
+        </button>`).join('')}</div></div>`;
+    $('#histClear').addEventListener('click', () => { localStorage.removeItem(HKEY); renderHist(); toast('Riwayat dibersihkan'); });
+    histWrap.querySelectorAll('.hist-item').forEach(b => b.addEventListener('click', () => {
+      const e = histLoad()[+b.dataset.i];
+      if (e) reopen(e.key, e.value);
+    }));
+  }
+
+  /* ---------- grid ---------- */
+  const grid = $('#grid');
+  const amHost = $('#amHost');
+  const q = $('#q');
+  let cat = 'downloader';
+  let open = null;
+
+  function cardEl(t, i, withCat) {
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.type = 'button';
+    b.dataset.key = t.key;
+    b.dataset.hay = (t.name + ' ' + t.tag + ' ' + t.desc).toLowerCase();
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = `<div class="card-top"><span class="card-ico">${icon(t.key)}</span><span class="idx">W.${String(i + 1).padStart(2, '0')}</span></div>
+      <h3>${t.name}</h3><p>${t.desc}</p>
+      <div class="card-foot"><span class="tag${withCat ? ' cat' : ''}">${withCat ? t.cat : t.tag}</span><span class="arrow">→</span></div>`;
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    b.addEventListener('click', () => (t.key === 'am' ? openAm(b) : toggle(t, b)));
+    return b;
+  }
+
+  function renderList(list, withCat) {
+    grid.innerHTML = '';
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty">Nggak ada tool yang cocok dengan "${esc(q.value)}"</div>`;
+      return;
+    }
+    list.forEach((t, i) => {
+      const b = cardEl(t, i, withCat);
+      grid.appendChild(b);
+      requestAnimationFrame(() => setTimeout(() => b.classList.add('in'), Math.min(i, 8) * 35));
+    });
+  }
+
+  function refresh() {
+    const v = q.value.trim().toLowerCase();
+    const global = v.length > 0;
+    $('#scope').classList.toggle('on', global);
+    const list = global ? TOOLS.filter(t => (t.name + ' ' + t.tag + ' ' + t.desc).toLowerCase().includes(v)) : TOOLS.filter(t => t.cat === cat);
+    renderList(list, global);
+    $('#count').textContent = String(list.length).padStart(2, '0');
+  }
+
+  function setCat(c) {
+    cat = c;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.cat === c)));
+  }
+
+  document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => {
+    close(); setCat(tb.dataset.cat); q.value = ''; refresh();
+  }));
+
+  function toast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span>${esc(msg)}</span><span>✓</span>`;
+    $('#toasts').appendChild(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 320); }, 2400);
+  }
+
+  function close() {
+    if (open) { open.card.setAttribute('aria-expanded', 'false'); if (open.panel) open.panel.remove(); open = null; }
+    amHost.hidden = true; amHost.innerHTML = '';
+  }
+
+  /* ---------- reopen from history ---------- */
+  function reopen(key, value) {
+    if (key === 'am') {
+      const card = grid.querySelector('.card[data-key="am"]');
+      if (!card) { setCat('am'); q.value = ''; refresh(); setTimeout(() => reopen(key, value), 30); return; }
+      card.click(); return;
+    }
+    const tool = BY_KEY[key];
+    if (!tool) return;
+    if (tool.cat !== cat) setCat(tool.cat);
+    q.value = '';
+    refresh();
+    requestAnimationFrame(() => {
+      const card = grid.querySelector(`.card[data-key="${key}"]`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.click();
+      const p = open && open.panel;
+      if (!p) return;
+      const inp = $('input[type=url]', p) || $('textarea', p);
+      if (inp) { inp.value = value; run(tool, p, value); }
+    });
+  }
+
+  /* ---------- panel ---------- */
+  function toggle(tool, card) {
+    const same = open && open.key === tool.key;
+    close(); if (same) return;
+    card.setAttribute('aria-expanded', 'true');
+
+    const p = document.createElement('div');
+    p.className = 'panel';
+    const head = `<div class="panel-head"><b>${tool.name} <span>// ${tool.tag}</span></b>
+      <button class="close" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+
+    let body = '';
+    if (tool.input === 'image') {
+      body = `<div class="drop" tabindex="0">
+          <svg viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m8 9 4-4 4 4"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+          <b>Pilih gambar</b><span>klik atau tarik file ke sini</span>
+          <input type="file" accept="image/*"></div>
+        <div class="prev"></div>
+        <p class="hint">Gambar dikompres dulu di perangkat lu${tool.slow ? ' · tool ini butuh 10–40 detik' : ''}</p>
+        <div class="field" style="margin-top:10px"><button class="btn" data-act="go" disabled>Proses <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>`;
+    } else if (tool.input === 'text') {
+      body = `<div class="field"><textarea rows="3" placeholder="${tool.chat ? 'tulis pesan…' : 'tulis di sini…'}"></textarea></div>
+        <p class="hint">Enter untuk kirim · Shift+Enter baris baru${tool.slow ? ' · butuh 10–40 detik' : ''}</p>
+        <div class="field" style="margin-top:10px"><button class="btn" data-act="go">${tool.chat ? 'Kirim' : 'Proses'} <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>`;
+    } else if (tool.input === 'url') {
+      body = `<div class="field"><input type="url" placeholder="https://…" autocomplete="off" spellcheck="false">
+          <button class="btn ghost" data-act="paste">Tempel</button>
+          <button class="btn" data-act="go">Proses <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>
+        <p class="hint">Enter untuk memproses${SAMPLES[tool.key] ? ' · <a data-act="sample">pakai contoh tautan</a>' : ''}</p>`;
+    } else {
+      body = `<div class="field"><button class="btn" data-act="go">Ambil acak <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>`;
+    }
+
+    p.innerHTML = head + body + (tool.chat ? '<div class="chat"></div>' : '') + '<div class="out"></div>';
+    card.after(p);
+    open = { key: tool.key, panel: p, card, tool };
+
+    $('.close', p).addEventListener('click', close);
+    const go = $('[data-act="go"]', p);
+    const ta = $('textarea', p);
+    const inp = $('input[type=url]', p);
+    if (inp) inp.focus();
+    if (ta) ta.focus();
+
+    const paste = $('[data-act="paste"]', p);
+    if (paste) paste.addEventListener('click', async () => {
+      try { inp.value = await navigator.clipboard.readText(); inp.focus(); } catch { toast('Clipboard diblokir'); }
+    });
+    const sample = $('[data-act="sample"]', p);
+    if (sample) sample.addEventListener('click', () => { inp.value = SAMPLES[tool.key]; run(tool, p); });
+
+    if (tool.input === 'image') {
+      const drop = $('.drop', p);
+      const fi = $('input[type=file]', p);
+      const prev = $('.prev', p);
+      const take = f => {
+        if (!f || !f.type.startsWith('image/')) return toast('File harus gambar');
+        p._file = f;
+        prev.innerHTML = `<img class="thumb-prev" src="${URL.createObjectURL(f)}" alt="">`;
+        go.disabled = false;
+      };
+      drop.addEventListener('click', () => fi.click());
+      drop.addEventListener('keydown', e => { if (e.key === 'Enter') fi.click(); });
+      fi.addEventListener('change', () => take(fi.files[0]));
+      ['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('hot'); }));
+      ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('hot'); }));
+      drop.addEventListener('drop', e => take(e.dataTransfer.files[0]));
+    }
+
+    go.addEventListener('click', () => run(tool, p));
+    if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') run(tool, p); });
+    if (ta) ta.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); run(tool, p); }
+    });
+  }
+
+  /* ---------- fetch chain ---------- */
+  const PROXIES = [u => u, u => 'https://api.allorigins.win/raw?url=' + enc(u),
+    u => 'https://corsproxy.io/?' + enc(u), u => 'https://api.codetabs.com/v1/proxy?quest=' + enc(u)];
+
+  async function grab(url, opts = {}) {
+    let last;
+    for (const p of PROXIES) {
+      const ctl = new AbortController();
+      const to = setTimeout(() => ctl.abort(), opts.timeout || 40000);
+      try {
+        const r = await fetch(p(url), { ...opts, signal: ctl.signal, headers: { Accept: 'application/json', ...(opts.headers || {}) } });
+        clearTimeout(to);
+        if (!r.ok) { last = 'HTTP ' + r.status; continue; }
+        const txt = await r.text();
+        try { return JSON.parse(txt); } catch { last = 'Respons bukan JSON'; }
+      } catch (e) { clearTimeout(to); last = e.name === 'AbortError' ? 'Waktu habis' : 'Koneksi gagal'; }
+    }
+    throw new Error(last || 'Gagal menghubungi server');
+  }
+
+  const SKEL = '<div class="skel"><div class="box"></div><div class="lines"><div class="l"></div><div class="l"></div></div></div>';
+
+  async function run(tool, panel, override) {
+    const out = $('.out', panel);
+    const go = $('[data-act="go"]', panel);
+    const ta = $('textarea', panel);
+    const inp = $('input[type=url]', panel);
+    let val = '', label = tool.chat ? 'Kirim' : 'Proses';
+
+    if (override != null) {
+      val = override;
+      if (tool.chat && ta) { const chat = $('.chat', panel); chat.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(val)}</div>`); }
+    } else if (tool.input === 'image') {
+      if (!panel._file) return;
+      go.disabled = true; go.textContent = 'Mengunggah…';
+      try { val = await uploadImage(panel._file); }
+      catch { out.innerHTML = '<div class="err">Gagal menyiapkan gambar.</div>'; go.disabled = false; go.textContent = 'Proses'; return; }
+    } else if (tool.input === 'text') {
+      val = ta.value.trim();
+      if (!val) return toast('Tulis dulu');
+    } else if (tool.input === 'url') {
+      val = inp.value.trim();
+      if (!/^https?:\/\/.+/i.test(val)) { out.innerHTML = '<div class="err">Tautan tidak valid. Harus diawali https://</div>'; return; }
+    }
+
+    go.disabled = true; go.textContent = 'Memproses…';
+    out.innerHTML = SKEL;
+    if (tool.chat && override == null) {
+      const chat = $('.chat', panel);
+      chat.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(val)}</div>`);
+      ta.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    try {
+      const json = await grab(tool.build(val), { timeout: tool.slow ? 90000 : 35000 });
+      if (json.status === false || json.ok === false) throw new Error(json.message || json.error || 'Server menolak permintaan');
+
+      if (tool.out === 'text') {
+        const txt = pickText(json);
+        out.innerHTML = '';
+        if (tool.chat) {
+          const chat = $('.chat', panel);
+          chat.insertAdjacentHTML('beforeend', `<div class="msg ai">${esc(txt)}</div>`);
+          chat.scrollTop = chat.scrollHeight;
+        } else {
+          out.innerHTML = `<pre class="txt">${esc(txt)}</pre>
+            <div class="dl"><button class="btn ghost" data-act="copy">Salin hasil</button></div>`;
+          $('[data-act="copy"]', out).addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(txt); toast('Disalin'); } catch { toast('Gagal menyalin'); }
+          });
+        }
+        histAdd({ key: tool.key, name: tool.name, value: val, thumb: null });
+      } else if (tool.out === 'img') {
+        const u = firstUrl(json);
+        if (!u) throw new Error('Gambar hasil tidak ditemukan');
+        out.innerHTML = `<img class="bigimg" src="${u}" alt="hasil" loading="lazy">
+          <div class="dl"><a class="btn" href="${u}" target="_blank" rel="noopener" download>
+            <svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>Unduh hasil</a>
+            <button class="btn ghost" data-act="copy">Salin tautan</button></div>`;
+        $('[data-act="copy"]', out).addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(u); toast('Disalin'); } catch {}
+        });
+        histAdd({ key: tool.key, name: tool.name, value: val, thumb: u });
+      } else {
+        const d = tool.parse ? tool.parse(json) : (() => {
+          const urls = [...new Set(allUrls(json))];
+          const thumb = pickStr(json, ['thumbnail', 'thumb', 'cover', 'image', 'artwork']);
+          return { title: pickStr(json, ['title', 'name', 'caption', 'description', 'judul']) || 'Hasil',
+            sub: '', thumb, links: urls.filter(u => u !== thumb).map((u, i) => ({ label: 'Unduh ' + (i + 1), note: '', url: u })) };
+        })();
+        if (!d.links || !d.links.length) throw new Error('Tidak ada media yang bisa diambil');
+        const rows = (d.rows || []).filter(r => r[1]);
+        out.innerHTML = `<div class="res">
+            ${d.thumb ? `<img src="${d.thumb}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            <div class="meta"><h4>${esc(d.title)}</h4><div class="sub">${esc(d.sub || '')}</div></div></div>
+          ${rows.length ? `<div class="rows">${rows.map(r => `<div class="row"><span>${esc(r[0])}</span><span>${esc(String(r[1]))}</span></div>`).join('')}</div>` : ''}
+          ${d.audio ? `<audio src="${d.audio}" controls preload="none"></audio>` : ''}
+          ${d.thumbs && d.thumbs.length > 1 ? `<div class="thumbs">${d.thumbs.slice(0, 6).map(u => `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+          <div class="dl">${d.links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener" download>
+            <svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>${esc(l.label)}${l.note ? ' · ' + esc(l.note) : ''}</a>`).join('')}
+            <button class="btn ghost" data-act="copy">Salin tautan</button></div>`;
+        $('[data-act="copy"]', out).addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(d.links[0].url); toast('Disalin'); } catch {}
+        });
+        histAdd({ key: tool.key, name: tool.name, value: val, thumb: d.thumb || null });
+      }
+    } catch (err) {
+      out.innerHTML = `<div class="err">Gagal: ${esc(err.message)}.<br>Coba lagi sebentar, atau buka tautannya langsung di tab baru.</div>`;
+    } finally {
+      go.disabled = false;
+      go.innerHTML = label + ' <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg>';
+    }
+  }
+
+  /* ================= ALIGHT MOTION ================= */
+  const AM = {
+    API_KEY: 'AIzaSyDtG1AU22ErnQD60AzBAcaknySiz9_CEq0',
+    PRODUCT_ID: 'am.full.sub.annual.19q4',
+    TOKEN: 'mmgaobamlahbbeccfplmbkbb.AO-J1OzqG0or_GJJIx-ms8GrTm-jaglCRfhQSRPUZKpl2YspYS-oN7_94uv8RC5vQbvd_Ios2pPDStZ2n7F0hLE3FiOU7HS3R6Fquulv5xLXFECSv4ctElw',
+    SKU: 'subs',
+    FID: 'cSDnCyp3T-uwp07z3tL86T:APA91bFkmvvsHw5nnqa1SBFci-99DRsKClLiETdRrVcJjS5yBx1v_FbCb1d8WhBuea_zmwnYBktyTIzcRhN4b6uNOUur9wPc0gKXmJDoZic0LhNq5V2s0xI',
+    HEAD: { 'Content-Type': 'application/json', 'X-Android-Package': 'com.alightcreative.motion', 'X-Android-Cert': 'ECA6BF91B8715A6F810ED0BBFC65B6CD578F52A8' }
+  };
+  const BENEFITS = ['Tanpa watermark di semua ekspor', 'Ekspor sampai 4K / 2160p', 'Semua efek, preset, transisi & audio terbuka',
+    'Layer dan member tanpa batas', 'Seluruh font premium kebuka', 'Tanpa iklan, tanpa jeda',
+    'Import & ekspor project tanpa batas', 'Akses awal fitur baru'];
+
+  function openAm(card) {
+    const same = open && open.key === 'am';
+    close(); if (same) return;
+    card.setAttribute('aria-expanded', 'true');
+    open = { key: 'am', card, panel: null };
+
+    amHost.hidden = false;
+    amHost.innerHTML = `<div class="amwrap">
+      <div class="panel-head"><b>Alight Motion <span>// premium injector</span></b>
+        <button class="close" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="steps"><div class="step-dot on"></div><div class="step-dot"></div></div>
+      <div class="amgrid">
+        <div>
+          <div class="col-lbl">Langkah 1 · <b>kirim verifikasi</b></div>
+          <div class="field"><input id="amEmail" type="email" placeholder="email buyer" autocomplete="off" spellcheck="false">
+            <button class="btn" id="amSend">Kirim <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>
+          <p class="hint">Magic link dikirim ke email buyer. Minta buyer buka inbox, tekan tombol verifikasinya, lalu salin URL firebase-nya.</p>
+          <div id="amStep2" hidden style="margin-top:14px">
+            <div class="col-lbl">Langkah 2 · <b>inject premium</b></div>
+            <div class="field" style="margin-bottom:6px"><input id="amPrefix" placeholder="prefix order id" value="WHOR-VIP-0000-" spellcheck="false"></div>
+            <div class="field"><input id="amLink" placeholder="tempel URL verifikasi di sini" spellcheck="false">
+              <button class="btn" id="amGo">Inject <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>
+          </div>
+          <div class="log" id="amLog"></div>
+          <div class="field" style="margin-top:12px"><button class="btn ghost" id="amReset">Reset</button></div>
+        </div>
+        <div>
+          <div class="col-lbl">Yang didapat buyer</div>
+          <div class="benefits">${BENEFITS.map(b => `<div class="benefit"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>${b}</span></div>`).join('')}</div>
+          <p class="am-note">Lisensi resmi lewat verifyPurchase Alight Creative. Order ID dibuat acak tiap inject, jadi nggak ada bentrok. Token aktif s/d <b>Juli 2027</b>.</p>
+        </div>
+      </div></div>`;
+
+    amHost.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const log = $('#amLog');
+    const show = (txt, cls = 'warn') => { log.className = 'log show ' + cls; log.textContent = txt; };
+    $('#amEmail').focus();
+    $('.close', amHost).addEventListener('click', close);
+    $('#amReset').addEventListener('click', close);
+
+    const extractOob = full => {
+      if (!full) return null;
+      try {
+        let s = full.replace(/&amp;/g, '&');
+        try { s = decodeURIComponent(s); } catch {}
+        try {
+          const u = new URL(s);
+          let c = u.searchParams.get('oobCode');
+          if (!c) {
+            const n = u.searchParams.get('link') || u.searchParams.get('q') || u.searchParams.get('url');
+            if (n) c = new URL(n).searchParams.get('oobCode');
+          }
+          if (c) return c.replace(/[^a-zA-Z0-9_-]/g, '');
+        } catch {}
+        const m = s.match(/oobCode=([a-zA-Z0-9_-]+)/i);
+        return m ? m[1] : null;
+      } catch { return null; }
+    };
+
+    $('#amSend').addEventListener('click', async () => {
+      const email = $('#amEmail').value.trim();
+      if (!email.includes('@')) return show('Format email buyer nggak valid.', 'bad');
+      show('Menghubungi server Alight Motion & mengirim magic link…');
+      try {
+        await grab(`https://www.googleapis.com/identitytoolkit/v3/relyingparty/createAuthUri?key=${AM.API_KEY}`,
+          { method: 'POST', headers: AM.HEAD, body: JSON.stringify({ identifier: email, continueUri: 'http://localhost' }), timeout: 30000 });
+        const r = await grab(`https://www.googleapis.com/identitytoolkit/v3/relyingparty/getOobConfirmationCode?key=${AM.API_KEY}`,
+          { method: 'POST', headers: AM.HEAD, body: JSON.stringify({
+            requestType: 6, email, androidInstallApp: true, canHandleCodeInApp: true,
+            continueUrl: 'https://alightcreative.com?ui_sid=0366624874&ui_sd=0',
+            iosBundleId: 'com.alightcreative.motion', androidPackageName: 'com.alightcreative.motion',
+            androidMinimumVersion: '585', clientType: 'CLIENT_TYPE_ANDROID'
+          }), timeout: 30000 });
+        if (r.error) return show('Gagal kirim email: ' + (r.error.message || JSON.stringify(r.error)), 'bad');
+        show('Magic link terkirim ke ' + email + '.\nLanjut langkah 2 setelah buyer kirim URL verifikasinya.', 'good');
+        amHost.querySelectorAll('.step-dot')[1].classList.add('on');
+        $('#amStep2').hidden = false;
+        $('#amLink').focus();
+      } catch (e) { show('Koneksi gagal: ' + e.message, 'bad'); }
+    });
+
+    $('#amGo').addEventListener('click', async () => {
+      const email = $('#amEmail').value.trim();
+      const raw = $('#amLink').value.trim();
+      const prefix = $('#amPrefix').value.trim() || 'WHOR-VIP-0000-';
+      const oob = extractOob(raw);
+      if (!email.includes('@')) return show('Email buyer kosong.', 'bad');
+      if (!oob) return show('URL verifikasi nggak valid atau oobCode-nya hilang/kedaluwarsa.', 'bad');
+      show('Validasi oobCode & autentikasi akun buyer…');
+      try {
+        const si = await grab(`https://www.googleapis.com/identitytoolkit/v3/relyingparty/emailLinkSignin?key=${AM.API_KEY}`,
+          { method: 'POST', headers: AM.HEAD, body: JSON.stringify({ email, oobCode: oob, clientType: 'CLIENT_TYPE_ANDROID' }), timeout: 30000 });
+        if (si.error) throw new Error(si.error.message || JSON.stringify(si.error));
+        show('Autentikasi berhasil. Menyuntik lisensi premium…');
+        const orderId = prefix + Math.floor(Math.random() * 90000 + 10000);
+        const pr = await grab('https://us-central1-alight-creative.cloudfunctions.net/verifyPurchase',
+          { method: 'POST', timeout: 40000, headers: {
+              authorization: 'Bearer ' + si.idToken,
+              'firebase-instance-id-token': AM.FID,
+              'content-type': 'application/json; charset=utf-8'
+            }, body: JSON.stringify({ data: { productId: AM.PRODUCT_ID, token: AM.TOKEN, skuType: AM.SKU, orderId } }) });
+        if (pr.error && pr.error.status && pr.error.status !== 'OK') throw new Error(JSON.stringify(pr.error));
+        show(`BERHASIL.\n${email} sekarang PREMIUM.\nOrder ID: ${orderId}`, 'good');
+        histAdd({ key: 'am', name: 'Alight Motion', value: email, thumb: null });
+      } catch (e) { show('Inject gagal: ' + e.message, 'bad'); }
+    });
+  }
+
+  /* ---------- init ---------- */
+  q.addEventListener('input', refresh);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape') { close(); q.blur(); }
+  });
+
+  $('#st-tool').textContent = TOOLS.length;
+  document.querySelectorAll('.tab i').forEach(i => {
+    i.textContent = i.dataset.c === 'am' ? '1' : String(TOOLS.filter(t => t.cat === i.dataset.c).length).padStart(2, '0');
+  });
+
+  renderHist();
+  refresh();
+})();
+</script>
+</body>
+</html>
