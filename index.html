@@ -352,7 +352,7 @@
       </div>
       <div class="pcard" style="grid-column:1/-1">
         <h3>✉️ Masukan &amp; request fitur</h3>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Ceritakan yang perlu diperbaiki atau ditambahkan. Masukan disimpan di browser ini; pakai <b>Salin laporan</b> lalu kirim ke owner, atau <b>Kirim lewat email</b> kalau alamat owner sudah diisi di file.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Ceritakan yang perlu diperbaiki atau ditambahkan. Masukan disimpan di browser ini; pakai <b>Salin laporan</b> lalu kirim ke owner, atau <b>Kirim lewat email</b> ke <span id="ownerMail">alamat owner</span>.</p>
         <div class="form-grid">
           <label class="fld"><span>Jenis</span><select id="fbType"><option>Masukan</option><option>Request fitur</option><option>Laporan bug</option></select></label>
           <label class="fld"><span>Pesan</span><textarea id="fbMsg" rows="4" placeholder="Contoh: tolong tambah tool konversi suhu, atau perbaiki tombol unduh di TikTok"></textarea></label>
@@ -1666,7 +1666,7 @@ buildCats(); renderChips(); renderGrid(); renderRecent();
   if (m && TOOLS.some(t => t.id === m[1])) setTimeout(() => openTool(m[1], false), 120);
 })();
 /* ---------- tabs, pengaturan, masukan ---------- */
-const OWNER_EMAIL = '';
+const OWNER_EMAIL = 'gediken04@gmail.com';
 const SETTINGS_KEY = 'wr-settings', FB_KEY = 'wr-feedback';
 const DEF_SETTINGS = { theme: 'system', accent: '#c9f74a', density: 'comfort', motion: true };
 const lGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -1785,6 +1785,7 @@ $('#clearData').addEventListener('click', () => {
   renderFeedback(); syncSettingsUI(); toast('Riwayat & masukan dihapus');
 });
 if (mqDark.addEventListener) mqDark.addEventListener('change', () => { if (settings.theme === 'system') applySettings(false); });
+const om = $('#ownerMail'); if (om) om.textContent = OWNER_EMAIL || 'belum diisi';
 applySettings();
 
 

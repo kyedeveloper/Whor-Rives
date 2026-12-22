@@ -49,7 +49,7 @@ Catatan: kualitas dan ketersediaan tergantung situs tujuan; kalau satu jalur mat
 
 - Tiga tab: **Tools**, **Tentang** (proyek, pengembang, rilis, kredit API, cara pakai), dan **Pengaturan**
 - Pengaturan tampilan: tema (sister/terang/gelap), warna aksen (6 pilihan), kepadatan kartu, on/off animasi — semua tersimpan di browser
-- Masukan & request fitur tersimpan lokal, bisa diekspor/impor sebagai JSON, disalin, atau dikirim lewat email (isi `OWNER_EMAIL` di `index.html` agar tombol email aktif)
+- Masukan & request fitur tersimpan lokal, bisa diekspor/impor sebagai JSON, disalin, atau dikirim lewat email ke gediken04@gmail.com (tombol email sudah aktif).
 - Pencarian global + command palette (`Ctrl K` atau `/`)
 - Kategori sticky (termasuk Unduh, Dev, Produktif, Hiburan), kartu tool dengan label offline/online
 - Drawer tool (kanan di desktop, bottom-sheet di HP) dengan hasil teks/gambar/file/daftar warna/teks interaktif
