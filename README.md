@@ -1,6 +1,6 @@
 # Whor'Rives — Toolbox
 
-58 tool keyless dalam satu halaman: teks, gambar, web, hitung, seru, dan AI. Tanpa login, tanpa iklan, tanpa API key. Sebagian besar jalan langsung di browser; sisanya pakai API publik gratis yang CORS-nya terbuka.
+152 tool keyless dalam satu halaman: teks, gambar, unduh, web, hitung, seru, dev, produktif, hiburan, dan AI. Tanpa login, tanpa iklan, tanpa API key. Sebagian besar jalan langsung di browser; sisanya memakai API publik gratis yang CORS-nya terbuka.
 
 ## Jalankan lokal
 
@@ -12,34 +12,50 @@ python3 -m http.server 8099
 
 ## Deploy
 
-Proyek ini satu file (`index.html`). Di Vercel: import repo → Framework Preset `Other` → Output Directory `.` → Deploy.
+Satu file (`index.html`). Di Vercel: import repo → Framework Preset `Other` → Output Directory `.` → Deploy.
 
 ## Kategori & tool
 
 | Kategori | Jumlah | Contoh |
 |---|---|---|
-| Teks | 13 | Base64, URL encode, JSON formatter, hash SHA, password, UUID, diff, regex, TTS, Wikipedia |
-| Gambar | 8 | QR code, PNG→JPG, resize, kompres, gambar→PDF, ASCII art, Base64, screenshot web |
-| Web | 9 | Info IP, cuaca (Open-Meteo), kurs, kripto, profil GitHub, rute & jarak, cari tempat, Stack Overflow, info negara |
-| Hitung | 8 | Konversi satuan, BMI, umur, cicilan, zakat, selisih tanggal, diskon, angka ke terbilang |
-| Seru | 18 | Quote, dad joke, trivia, foto anjing/kucing/rubah, meme, wallpaper, Al-Quran, jadwal sholat, ISS, dll. |
-| AI | 2 | Bikin gambar AI & wallpaper AI (Pollinations, keyless) |
+| Teks | 24 | Base64, URL encode, JSON formatter, hash, password, UUID, diff, regex, TTS, kamus, terjemahan, Morse, biner, font keren, sandi Caesar, lorem ipsum |
+| Gambar | 24 | QR code, PNG→JPG, resize, kompres, gambar→PDF, ASCII art, WebP/PNG, putar, potong rasio, foto tanpa crop, filter, pixelate, watermark, meme, foto bulat, stiker, favicon, hapus latar polos, palet warna, info gambar, cari foto CC |
+| Unduh | 16 | All-in-one (deteksi platform), TikTok (video HD + audio MP3), Instagram, Facebook, YouTube MP4/MP3, thumbnail YouTube, X/Twitter, Spotify, SoundCloud, Pinterest, CapCut, MediaFire, Google Drive, GitHub ke ZIP |
+| Web | 15 | Info IP, cuaca, kualitas udara, kurs, kripto, profil GitHub, rute & jarak, cari tempat, Stack Overflow, info negara, DNS, Whois, arsip Wayback, gempa BMKG, berita Hacker News |
+| Hitung | 16 | Konversi satuan, BMI, umur, cicilan, zakat, selisih tanggal, diskon, terbilang, kalkulator ilmiah, persen, patungan, bensin, kalori, statistik, bunga majemuk, angka Romawi |
+| Seru | 23 | Quote, dad joke, trivia, foto hewan, meme, wallpaper, Al-Quran, jadwal sholat, fakta kucing, ISS, undian, dadu, koin, angka acak, bantu pilih, dsb. |
+| AI | 5 | Gambar AI, wallpaper AI, logo AI, karakter anime, stiker AI (Pollinations, keyless) |
+| Dev | 14 | Decoder JWT, Unix timestamp, konversi warna, skema warna, cek kontras WCAG, CSS gradient, konversi bilangan, CSV⇄JSON, HTML escape, minify CSS, meta tag SEO, chmod, info paket npm, info perangkat |
+| Produktif | 8 | Catatan, to-do, stopwatch, timer, pomodoro, jam dunia, hari libur nasional, hitung mundur tanggal |
+| Hiburan | 7 | Lirik lagu, cuplikan lagu (iTunes), radio online, info serial TV, cari buku, resep masakan, Pokédex |
+
+## Downloader: cara kerjanya
+
+Setiap tool mendeteksi platform dari link, lalu mencoba beberapa jalur berurutan sampai satu berhasil (server gratis kadang sesaat down, jadi ada ulangan otomatis):
+
+- TikTok → `tikwm.com` (video HD tanpa watermark + audio MP3)
+- Instagram/Facebook → endpoint snapsave (foto/video)
+- X/Twitter → `api.fxtwitter.com` (video/GIF/foto)
+- YouTube/Spotify/SoundCloud/Pinterest/CapCut/MediaFire/Drive/GitHub → `api.nexadev.my.id` dan/atau endpoint publik lain
+- Hasil muncul sebagai daftar; tombol **Simpan** mengambil file, kalau server melarang unduh paksa otomatis dibuka di tab baru.
+
+Catatan: kualitas dan ketersediaan tergantung situs tujuan; kalau satu jalur mati, coba lagi atau pakai tool all-in-one. Tidak ada API key yang perlu diisi.
 
 ## API keyless yang dipakai
 
-`api.qrserver.com` · `image.thum.io` · `ipwho.is` · `geocoding-api.open-meteo.com` · `api.open-meteo.com` · `api.frankfurter.app` · `open.er-api.com` · `api.coingecko.com` · `api.github.com` · `nominatim.openstreetmap.org` · `router.project-osrm.org` · `api.stackexchange.com` · `countriesnow.space` · `id.wikipedia.org` (REST v1) · `quotesnewtab.com` · `api.kanye.rest` · `api.adviceslip.com` · `icanhazdadjoke.com` · `api.chucknorris.io` · `uselessfacts.jsph.pl` · `opentdb.com` · `dog.ceo` · `cataas.com` · `randomfox.ca` · `meme-api.com` · `picsum.photos` · `randomuser.me` · `api.agify.io` · `api.wheretheiss.at` · `api.alquran.cloud` · `api.aladhan.com` · `catfact.ninja` · `image.pollinations.ai`
+`api.qrserver.com` · `image.thum.io` · `ipwho.is` · `geocoding-api.open-meteo.com` · `api.open-meteo.com` · `air-quality-api.open-meteo.com` · `api.frankfurter.app` · `open.er-api.com` · `api.coingecko.com` · `api.github.com` · `nominatim.openstreetmap.org` · `router.project-osrm.org` · `api.stackexchange.com` · `countriesnow.space` · `id.wikipedia.org` · `quotesnewtab.com` · `api.kanye.rest` · `api.adviceslip.com` · `icanhazdadjoke.com` · `api.chucknorris.io` · `uselessfacts.jsph.pl` · `opentdb.com` · `dog.ceo` · `cataas.com` · `randomfox.ca` · `meme-api.com` · `picsum.photos` · `randomuser.me` · `api.agify.io` · `api.wheretheiss.at` · `api.alquran.cloud` · `api.aladhan.com` · `catfact.ninja` · `image.pollinations.ai` · `tikwm.com` · `api.fxtwitter.com` · `api.nexadev.my.id` · `api.openverse.org` · `lrclib.net` · `itunes.apple.com` · `de1.api.radio-browser.info` · `api.tvmaze.com` · `openlibrary.org` · `themealdb.com` · `pokeapi.co` · `dns.google` · `rdap.org` · `archive.org` · `data.bmkg.go.id` · `hn.algolia.com` · `date.nager.at` · `api.mymemory.translated.net` · `api.dictionaryapi.dev` · `registry.npmjs.org`
 
 ## Fitur UI
 
 - Pencarian global + command palette (`Ctrl K` atau `/`)
-- Kategori sticky, kartu tool dengan label offline/online
-- Drawer tool (kanan di desktop, bottom-sheet di HP)
-- Tombol melayang: cari, tool acak, ganti tema, ke atas
-- Riwayat "terakhir dipakai", tema gelap/terang, hash link (`#t=kurs`)
+- Kategori sticky (termasuk Unduh, Dev, Produktif, Hiburan), kartu tool dengan label offline/online
+- Drawer tool (kanan di desktop, bottom-sheet di HP) dengan hasil teks/gambar/file/daftar warna/teks interaktif
+- Tombol melayang: cari, tool acak, ganti tema, ke atas, menu
+- Riwayat "terakhir dipakai", tema gelap/terang, hash link (`#t=kurs`), hasil tersimpan lokal (catatan, to-do)
+- Mobile: 2 kolom di HP, tanpa horizontal scroll, target sentuh besar
 
 ## Catatan
 
-- **Downloader (YouTube/IG/TikTok/FB) tidak disertakan.** Tanpa server backend, download itu tidak bisa jalan cuma dari browser + API keyless.
-- **AI teks (chat) tidak disertakan.** Pollinations memblokir request dari browser (403) dan layanan gratis lain sudah minta API key. AI gambar masih jalan.
-- **Preview link (microlink) dihapus** karena kena rate limit 429.
 - Tool yang butuh jaringan menampilkan pesan error yang jelas kalau API-nya lagi down; tool "offline" tetap jalan tanpa internet.
+- Beberapa API gratis punya kuota terbatas (misal Openverse, Radio Browser). Kalau dapat 429/503, tunggu sebentar dan coba lagi.
+- Alight Motion tidak disertakan karena butuh lisensi/akun pihak ketiga.
