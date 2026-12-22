@@ -266,6 +266,43 @@
     .cats{top:104px}
     .media-hero img{width:64px;height:64px}
   }
+
+  /* ---------- profil ---------- */
+  #view-profile .span2{grid-column:span 2}
+  @media(max-width:760px){#view-profile .span2{grid-column:span 1}}
+  .nameplate{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border-radius:15px;border:1px solid var(--tc);background:radial-gradient(120% 140% at 0% 0%, var(--tc)26, transparent 62%),var(--card2);overflow:hidden}
+  .nameplate:before{content:'';position:absolute;inset:5px;border:1px solid var(--tc);border-radius:11px;opacity:.5;pointer-events:none}
+  .np-left{display:flex;gap:12px;align-items:center;min-width:0}
+  .np-crest{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;border:1px solid var(--tc);color:var(--tc);font-size:18px}
+  .np-name{font-family:var(--serif);font-size:26px;line-height:1.05;color:var(--tc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .np-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .np-right{text-align:right;flex-shrink:0}
+  .np-lv{font-family:var(--mono);font-size:24px;line-height:1;color:var(--tc)}
+  .np-streak{font-size:11px;color:var(--muted);margin-top:4px}
+  .xpbar{height:9px;border-radius:99px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-top:14px}
+  .xpbar i{display:block;height:100%;border-radius:99px;transition:width .45s var(--ease)}
+  .xpmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:7px}
+  .fsearch{display:flex;gap:8px;margin-top:10px}
+  .fsearch input{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:13px;outline:none}
+  .fsearch input:focus{border-color:var(--acc)}
+  .fav-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .fav-item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card2);display:flex;flex-direction:column}
+  .fav-item img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--card2)}
+  .fav-item.song img{aspect-ratio:1}
+  .fav-item .fb{padding:8px 10px;font-size:11.5px;line-height:1.4;display:flex;flex-direction:column;gap:4px}
+  .fav-item .fb b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fav-item .fb small{color:var(--dim);font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .fav-item .fb .btn{width:100%;margin-top:auto;font-size:11px;padding:6px 8px}
+  .fav-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px}
+  .fav-sim{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card2)}
+  .fav-sim img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+  .fav-sim.song img{aspect-ratio:1}
+  .fav-sim .fs{padding:7px 9px;font-size:11px;line-height:1.35}
+  .fav-sim .fs b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fav-sim .fs small{color:var(--dim);font-size:10px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fav-sim .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;border:0;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;font-size:11px;line-height:1}
+  .fav-sim .rm:hover{background:var(--bad)}
+  .empty-note{font-size:12px;color:var(--dim);padding:14px 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -291,6 +328,7 @@
   <button class="tab on" data-view="tools">⚒ Tools</button>
   <button class="tab" data-view="about">ⓘ Tentang</button>
   <button class="tab" data-view="settings">⚙ Pengaturan</button>
+  <button class="tab" data-view="profile">◉ Profil</button>
 </nav>
 
 <main class="wrap">
@@ -365,6 +403,15 @@
         <div class="fb-list" id="fbList"></div>
       </div>
     </div>
+  </section>
+
+  <section id="view-profile" class="view" hidden>
+    <div class="settings-head">
+      <div class="eyebrow"><i></i>Profil</div>
+      <h1>Akun, fav, level, dan streak lu.</h1>
+      <p class="lead">Fav anime/music disimpan di profil buat pamer. XP dapat tiap pakai tool, level naik otomatis, dan streak hitung hari berturut-turut.</p>
+    </div>
+    <div class="pgrid" id="profileRoot"></div>
   </section>
 </main>
 
@@ -1592,6 +1639,7 @@ async function execute() {
   try {
     const res = await cur.run(vals, cur);
     renderResult(res);
+    grantXP(res.type === 'media' || res.type === 'file' ? 12 : 6);
   } catch (e) {
     let msg = e && e.message ? e.message : 'Terjadi kesalahan';
     if (/Failed to fetch|NetworkError|Load failed|network/i.test(msg)) msg = 'Koneksi ke server gagal. Cek internet, terus coba lagi.';
@@ -1712,7 +1760,7 @@ function renderFeedback() {
   });
 }
 
-const views = { tools: $('#view-tools'), about: $('#view-about'), settings: $('#view-settings') };
+const views = { tools: $('#view-tools'), about: $('#view-about'), settings: $('#view-settings'), profile: $('#view-profile') };
 const tabs = $$('.tab');
 function showView(name) {
   const k = views[name] ? name : 'tools';
@@ -1722,6 +1770,7 @@ function showView(name) {
   window.scrollTo({ top: 0, behavior: 'auto' });
   try { history.replaceState(null, '', k === 'tools' ? location.pathname + location.search : '#' + k); } catch (e) {}
   if (k === 'settings') { renderFeedback(); syncSettingsUI(); }
+  if (k === 'profile') setTimeout(renderProfile, 0);
 }
 tabs.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 window.addEventListener('hashchange', () => showView(location.hash.replace('#', '')));
@@ -1788,6 +1837,221 @@ if (mqDark.addEventListener) mqDark.addEventListener('change', () => { if (setti
 const om = $('#ownerMail'); if (om) om.textContent = OWNER_EMAIL || 'belum diisi';
 applySettings();
 
+
+
+/* ---------- profil: akun, xp, level, streak, fav ---------- */
+const ACC_KEY = 'wr-accounts', SESSION_KEY = 'wr-session';
+const xpNeed = l => 100 * l * (l - 1) / 2;
+const levelOf = xp => Math.max(1, Math.floor((Math.sqrt(1 + 8 * xp / 100) - 1) / 2) + 1);
+const TIERS = [
+  { max: 4, name: 'Pemula', color: '#c98b4b' },
+  { max: 9, name: 'Anak Muda', color: '#4ade80' },
+  { max: 14, name: 'Pengguna', color: '#38bdf8' },
+  { max: 19, name: 'Ahli', color: '#a78bfa' },
+  { max: 24, name: 'Utama', color: '#fb7185' },
+  { max: 9999, name: 'Legenda', color: '#fbbf24' }
+];
+const tierOf = l => TIERS.find(t => l <= t.max) || TIERS[TIERS.length - 1];
+const todayStr = () => new Date().toLocaleDateString('sv-SE');
+const yesterdayStr = () => new Date(Date.now() - 864e5).toLocaleDateString('sv-SE');
+const loadAccounts = () => { try { const a = JSON.parse(localStorage.getItem(ACC_KEY) || '{}'); return a && typeof a === 'object' ? a : {}; } catch (e) { return {}; } };
+const saveAccounts = a => { try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) {} };
+let accounts = loadAccounts();
+let session = localStorage.getItem(SESSION_KEY) || '';
+if (session && !accounts[session]) session = '';
+const sha256Hex = async s => {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+};
+const hashPass = (p, salt) => sha256Hex(salt + p);
+if (!accounts.zundev) {
+  accounts.zundev = { username: 'zundev', salt: 'whor-dev-salt-v1', hash: 'ab346e87b8ab0436358a11671860495fd1c5e10dcf0bdaefbd1456cfdebb2d53', xp: xpNeed(99), streak: 0, last: null, favs: [], runs: 0, createdAt: Date.now(), dev: true };
+  saveAccounts(accounts);
+}
+function acct() {
+  const k = session || 'tamu';
+  if (!accounts[k]) {
+    const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    accounts[k] = { username: k === 'tamu' ? 'Tamu' : k, salt, hash: '', xp: 0, streak: 0, last: null, favs: [], runs: 0, createdAt: Date.now() };
+    saveAccounts(accounts);
+  }
+  return accounts[k];
+}
+function refreshProfile() {
+  const root = document.getElementById('profileRoot'); if (!root) return;
+  const a = accounts[session]; if (!a) return;
+  const lvl = Math.min(levelOf(a.xp), 99), t = tierOf(lvl);
+  const need = xpNeed(lvl + 1) - xpNeed(lvl);
+  const prog = Math.max(0, Math.min(100, Math.round((a.xp - xpNeed(lvl)) / need * 100)));
+  const npLv = root.querySelector('.np-lv'); if (npLv) npLv.textContent = lvl;
+  const npSub = root.querySelector('.np-sub'); if (npSub) npSub.textContent = 'Lv ' + lvl + ' · ' + t.name + ' · ' + (a.dev ? 'akun dev' : 'member');
+  const bar = root.querySelector('.xpbar i'); if (bar) { bar.style.width = prog + '%'; bar.style.background = t.color; }
+  const meta = root.querySelector('.xpmeta');
+  if (meta) meta.innerHTML = '<span>' + (a.xp - xpNeed(lvl)) + ' / ' + need + ' XP ke Lv ' + (lvl + 1) + '</span><span>' + (a.runs || 0) + ' tool dipakai · ' + a.favs.length + ' fav</span>';
+  const h3 = root.querySelector('.pcard h3');
+  if (h3 && h3.textContent.indexOf('Koleksi fav') === 0) h3.textContent = 'Koleksi fav (' + a.favs.length + ')';
+}
+function bumpStreak() {
+  const a = acct(); const t = todayStr();
+  if (a.last === t) return a;
+  a.streak = a.last === yesterdayStr() ? (a.streak || 0) + 1 : 1;
+  a.last = t; saveAccounts(accounts);
+  if ([3, 7, 30].includes(a.streak)) { a.xp += 25; saveAccounts(accounts); toast('Streak ' + a.streak + ' hari — bonus +25 XP'); }
+  return a;
+}
+function grantXP(n) {
+  const a = acct();
+  const before = levelOf(a.xp);
+  a.xp += n; a.runs = (a.runs || 0) + 1;
+  const after = levelOf(a.xp);
+  saveAccounts(accounts);
+  bumpStreak();
+  if (after > before) toast('Level naik! Lv ' + after + ' · ' + tierOf(after).name);
+  else if (document.getElementById('view-profile') && !document.getElementById('view-profile').hidden) refreshProfile();
+}
+async function doRegister(u, p) {
+  u = u.trim();
+  if (u.length < 3) return 'Username minimal 3 karakter.';
+  if (p.length < 6) return 'Password minimal 6 karakter.';
+  const k = u.toLowerCase();
+  if (k === 'zundev') return 'Username itu dipakai akun dev.';
+  if (accounts[k]) return 'Username sudah terdaftar.';
+  const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  accounts[k] = { username: u, salt, hash: await hashPass(p, salt), xp: 0, streak: 0, last: null, favs: [], runs: 0, createdAt: Date.now() };
+  saveAccounts(accounts); session = k; localStorage.setItem(SESSION_KEY, k);
+  return '';
+}
+async function doLogin(u, p) {
+  const k = u.trim().toLowerCase(); const a = accounts[k];
+  if (!a) return 'Akun tidak ditemukan.';
+  if (a.hash !== await hashPass(p, a.salt)) return 'Password salah.';
+  session = k; localStorage.setItem(SESSION_KEY, k);
+  return '';
+}
+let favType = 'anime';
+async function searchAnime(q) {
+  const query = 'query($q:String){ Page(page:1,perPage:12){ media(search:$q,type:ANIME){ id title { english romaji } averageScore status coverImage { large } siteUrl } } }';
+  const r = await fetch('https://graphql.anilist.co', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ query, variables: { q } }) });
+  if (!r.ok) throw new Error('AniList lagi sibuk (' + r.status + ')');
+  const d = await r.json();
+  if (d.errors && d.errors.length) throw new Error(d.errors[0].message || 'AniList error');
+  const nodes = (d.data && d.data.Page && d.data.Page.media) || [];
+  return nodes.filter(m => m && m.title).map(m => ({
+    id: 'anime-' + m.id, type: 'anime',
+    title: m.title.english || m.title.romaji || m.title.native,
+    sub: (m.averageScore ? m.averageScore + ' · ' : '') + (m.status || ''),
+    image: (m.coverImage && m.coverImage.large) || '',
+    url: m.siteUrl || ''
+  }));
+}
+async function searchSongs(q) {
+  const r = await fetch('https://itunes.apple.com/search?entity=song&limit=12&term=' + encodeURIComponent(q));
+  if (!r.ok) throw new Error('iTunes lagi sibuk (' + r.status + ')');
+  const d = await r.json();
+  return (d.results || []).map(x => ({
+    id: 'song-' + x.collectionId + '-' + x.trackId, type: 'song',
+    title: x.trackName, sub: x.artistName + ' · ' + x.collectionName,
+    image: x.artworkUrl100 || '', url: x.trackViewUrl || ''
+  })).filter(x => x.title);
+}
+function renderFavList(a) {
+  const root = document.getElementById('profileRoot'); if (!root) return;
+  const box = root.querySelector('#favList'); if (!box) return;
+  if (!a.favs.length) { box.innerHTML = '<div class="empty-note">Belum ada fav. Cari anime/musik di atas dan simpan yang suka — bisa dilihat di profil.</div>'; return; }
+  box.innerHTML = a.favs.map(f => '<div class="fav-sim ' + (f.type === 'song' ? 'song' : '') + '">' + (f.image ? '<img src="' + esc(f.image) + '" alt="" loading="lazy">' : '') + '<div class="fs"><b>' + esc(f.title) + '</b><small>' + esc(f.sub || f.type) + '</small><button class="rm" data-rm="' + esc(f.id) + '" title="Hapus">✕</button></div></div>').join('');
+  box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+    a.favs = a.favs.filter(f => f.id !== b.dataset.rm);
+    saveAccounts(accounts); renderProfile(); toast('Dihapus dari fav');
+  });
+}
+function renderProfile() {
+  const root = document.getElementById('profileRoot'); if (!root) return;
+  if (!session || !accounts[session]) {
+    root.innerHTML = '<div class="pcard span2"><h3>Akun</h3>' +
+      '<div class="seg" id="authSeg"><button data-a="login" class="on">Masuk</button><button data-a="register">Daftar</button></div>' +
+      '<div class="form-grid" style="margin-top:10px">' +
+      '<label class="fld"><span>Username</span><input id="auUser" placeholder="misal zundev" autocomplete="username"></label>' +
+      '<label class="fld"><span>Password</span><input id="auPass" type="password" placeholder="⋯" autocomplete="current-password"></label>' +
+      '</div>' +
+      '<div class="row-actions"><button class="btn solid" id="auSubmit">Masuk</button><button class="btn" id="auGuest">Lanjut sebagai tamu</button></div>' +
+      '<p id="auErr" style="font-size:11.5px;color:var(--bad);margin-top:8px"></p>' +
+      '<p style="font-size:11px;color:var(--dim);margin-top:10px">Akun disimpan di browser ini (password di-hash). Buat akun biar XP dan fav tidak hilang saat browser dibersihkan.</p>' +
+      '</div>';
+    let mode = 'login';
+    const err = () => { const e = root.querySelector('#auErr'); if (e) e.textContent = ''; };
+    root.querySelectorAll('#authSeg button').forEach(b => b.onclick = () => {
+      mode = b.dataset.a;
+      root.querySelectorAll('#authSeg button').forEach(x => x.classList.toggle('on', x === b));
+      const s = root.querySelector('#auSubmit'); if (s) s.textContent = mode === 'login' ? 'Masuk' : 'Daftar';
+      err();
+    });
+    const sub = root.querySelector('#auSubmit');
+    if (sub) sub.onclick = async () => {
+      err();
+      const u = root.querySelector('#auUser').value, p = root.querySelector('#auPass').value;
+      const msg = mode === 'login' ? await doLogin(u, p) : await doRegister(u, p);
+      if (msg) { const e = root.querySelector('#auErr'); if (e) e.textContent = msg; return; }
+      renderProfile(); toast('Selamat datang!');
+    };
+    const g = root.querySelector('#auGuest');
+    if (g) g.onclick = () => { session = 'tamu'; localStorage.setItem(SESSION_KEY, 'tamu'); bumpStreak(); renderProfile(); toast('Mode tamu aktif'); };
+    return;
+  }
+  const a = accounts[session];
+  const lvl = Math.min(levelOf(a.xp), 99);
+  const t = tierOf(lvl);
+  const need = xpNeed(lvl + 1) - xpNeed(lvl);
+  const prog = Math.max(0, Math.min(100, Math.round((a.xp - xpNeed(lvl)) / need * 100)));
+  root.innerHTML = '<div class="pcard span2" style="border-color:' + t.color + '66;background:linear-gradient(180deg,' + t.color + '18,var(--card2) 60%)">' +
+    '<div class="nameplate" style="--tc:' + t.color + '">' +
+      '<div class="np-left"><span class="np-crest">◈</span><div><div class="np-name">' + esc(a.username) + '</div><div class="np-sub">Lv ' + lvl + ' · ' + t.name + ' · ' + (a.dev ? 'akun dev' : 'member') + '</div></div></div>' +
+      '<div class="np-right"><div class="np-lv">' + lvl + '</div><div class="np-streak">🔥 ' + (a.streak || 0) + ' hari</div></div>' +
+    '</div>' +
+    '<div class="xpbar"><i style="width:' + prog + '%;background:' + t.color + '"></i></div>' +
+    '<div class="xpmeta"><span>' + (a.xp - xpNeed(lvl)) + ' / ' + need + ' XP ke Lv ' + (lvl + 1) + '</span><span>' + (a.runs || 0) + ' tool dipakai · ' + a.favs.length + ' fav</span></div>' +
+    '<div class="row-actions"><button class="btn" id="auLogout">Keluar</button><button class="btn" id="auCopy">Salin ringkasan profil</button></div>' +
+    '</div>' +
+    '<div class="pcard"><h3>Koleksi fav (' + a.favs.length + ')</h3>' +
+      '<div class="seg" id="favSeg"><button data-fv="anime" class="on">Anime</button><button data-fv="song">Musik</button></div>' +
+      '<div class="fsearch"><input id="favQ" placeholder="Cari anime atau lagu…"><button class="btn solid" id="favGo">Cari</button></div>' +
+      '<div id="favRes" class="fav-res"></div>' +
+      '<div id="favList" class="fav-list"></div>' +
+    '</div>';
+  root.querySelector('#auLogout').onclick = () => { session = ''; localStorage.removeItem(SESSION_KEY); renderProfile(); toast('Keluar dari akun'); };
+  root.querySelector('#auCopy').onclick = async () => {
+    const l2 = Math.min(levelOf(a.xp), 99);
+    const txt = 'Profil ' + a.username + ' — Lv ' + l2 + ' · ' + tierOf(l2).name + ' · streak ' + (a.streak || 0) + ' · ' + a.favs.length + ' fav · ' + (a.runs || 0) + ' tool';
+    try { await navigator.clipboard.writeText(txt); toast('Ringkasan disalin'); } catch (e) { toast('Gagal menyalin'); }
+  };
+  root.querySelectorAll('#favSeg button').forEach(b => b.onclick = () => {
+    favType = b.dataset.fv;
+    root.querySelectorAll('#favSeg button').forEach(x => x.classList.toggle('on', x === b));
+    const r = root.querySelector('#favRes'); if (r) r.innerHTML = '<div class="empty-note">Ketik kata kunci, tekan Cari.</div>';
+  });
+  const run = async () => {
+    const q = root.querySelector('#favQ').value.trim();
+    if (!q) return;
+    const resEl = root.querySelector('#favRes');
+    resEl.innerHTML = '<div class="empty-note">Mencari…</div>';
+    try {
+      const list = favType === 'anime' ? await searchAnime(q) : await searchSongs(q);
+      if (!list.length) { resEl.innerHTML = '<div class="empty-note">Nggak ketemu. Coba kata kunci lain.</div>'; return; }
+      resEl.innerHTML = list.map(x => '<div class="fav-item ' + (x.type === 'song' ? 'song' : '') + '">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy">' : '') + '<div class="fb"><b>' + esc(x.title) + '</b><small>' + esc(x.sub) + '</small><button class="btn" data-savefav="' + esc(x.id) + '">Simpan</button></div></div>').join('');
+      resEl.querySelectorAll('[data-savefav]').forEach(b => b.onclick = () => {
+        const item = list.find(y => y.id === b.dataset.savefav);
+        if (!item) return;
+        if (a.favs.some(f => f.id === item.id)) { toast('Sudah di fav'); return; }
+        a.favs.unshift(item); a.favs = a.favs.slice(0, 60);
+        saveAccounts(accounts); renderProfile(); toast('Ditambah ke fav');
+      });
+    } catch (e) { resEl.innerHTML = '<div class="empty-note">' + esc(e.message || 'Gagal mencari') + '</div>'; }
+  };
+  const go = root.querySelector('#favGo'); if (go) go.onclick = run;
+  const q = root.querySelector('#favQ'); if (q) q.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+  renderFavList(a);
+}
+bumpStreak();
+if (document.getElementById('view-profile') && !document.getElementById('view-profile').hidden) renderProfile();
 
 </script>
 </body>
