@@ -303,6 +303,89 @@
   .fav-sim .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;border:0;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;font-size:11px;line-height:1}
   .fav-sim .rm:hover{background:var(--bad)}
   .empty-note{font-size:12px;color:var(--dim);padding:14px 0;line-height:1.6}
+
+  /* ---------- rework: gaya media/community ---------- */
+  .hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
+  .hero-copy .chips{margin-top:20px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn.big{height:44px;padding:0 18px;font-size:13px;border-radius:13px}
+  .hero-stats{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap}
+  .hero-stats div{display:flex;flex-direction:column;gap:1px}
+  .hero-stats b{font-family:var(--mono);font-size:20px;line-height:1}
+  .hero-stats span{font-size:9.5px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+  .hero-art{position:relative;min-height:392px;border-radius:26px;border:1px solid rgba(255,255,255,.10);overflow:hidden;background:
+    radial-gradient(120% 120% at 12% 0%, rgba(201,247,74,.22), transparent 55%),
+    radial-gradient(100% 110% at 92% 18%, rgba(139,123,255,.42), transparent 58%),
+    linear-gradient(160deg,#12151d,#08090d);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 80px -60px rgba(0,0,0,.9)}
+  .hero-art .blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.6}
+  .b1{width:230px;height:230px;background:var(--acc);top:-70px;right:-50px}
+  .b2{width:280px;height:280px;background:#8b7bff;bottom:-110px;left:-80px;opacity:.5}
+  .b3{width:150px;height:150px;background:#ff7ac6;top:44%;left:26%;opacity:.35}
+  .hart{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:rgba(9,11,17,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 44px -28px rgba(0,0,0,.95);color:#fff;animation:floaty 7s ease-in-out infinite}
+  .hart .hi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:16px;flex-shrink:0}
+  .hart b{display:block;font-size:12px;line-height:1.2}
+  .hart small{display:block;font-size:10px;color:rgba(255,255,255,.62);margin-top:2px}
+  .hart em{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--acc);margin-left:4px}
+  .hc1{top:24px;left:18px}
+  .hc2{bottom:40px;left:26px;animation-delay:-2.4s}
+  .hc3{top:40%;right:16px;animation-delay:-4.2s}
+  .hc3 .poster{width:38px;height:48px;border-radius:8px;background:linear-gradient(160deg,#8b7bff,#ff7ac6);flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+  .hbadge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @media(max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:22px}
+    .hero-art{min-height:330px;order:2}
+    .hero-copy{order:1}
+  }
+  #view-tools .hero{padding:30px 0 20px}
+  .tabs{display:flex;gap:6px;margin:0 0 16px}
+  .tab .tb{margin-right:6px;font-size:13px}
+  .tab.on{box-shadow:0 10px 24px -18px var(--acc)}
+  .prof-chip{display:flex;align-items:center;gap:8px;height:36px;padding:4px 11px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.2s;flex-shrink:0}
+  .prof-chip:hover{border-color:var(--acc)}
+  .pc-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:color-mix(in srgb,var(--acc) 24%,var(--card2));border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc-text);font-family:var(--mono)}
+  .pc-t{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+  .pc-t b{font-size:11px;font-weight:600}
+  .pc-t small{font-family:var(--mono);font-size:8.5px;color:var(--dim)}
+  .pc-flame{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .card{position:relative;overflow:hidden}
+  .card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c,#8b7bff),transparent);opacity:0;transition:.25s}
+  .card:hover::after{opacity:.75}
+  .card .ic{background:color-mix(in srgb,var(--c,#8b7bff) 20%,var(--card2));border-color:color-mix(in srgb,var(--c,#8b7bff) 45%,var(--line))}
+  .card:hover .ic{border-color:var(--c,#8b7bff)}
+  .card .ft .onl{color:var(--muted)}
+  .card .ft .loc{color:var(--good)}
+  .fav-sim{transition:transform .2s var(--ease),border-color .2s}
+  .fav-sim:hover{transform:translateY(-2px);border-color:var(--line2)}
+  /* profil: banner + avatar + stats */
+  .phero{position:relative;border-radius:24px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(120deg,var(--card),var(--card2) 55%,var(--bg2));padding:20px}
+  .phero:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 150% at 8% 0%,var(--tc)34,transparent 62%);pointer-events:none}
+  .phero-in{position:relative;display:flex;align-items:center;gap:14px}
+  .pav{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-family:var(--mono);font-size:24px;color:var(--acc-fg);background:var(--tc);flex-shrink:0;box-shadow:0 16px 34px -18px var(--tc)}
+  .pmeta{min-width:0;flex:1}
+  .pmeta h2{font-family:var(--serif);font-size:32px;line-height:1;color:var(--tc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pmeta p{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;position:relative}
+  .pstat{border:1px solid var(--line);background:rgba(0,0,0,.16);border-radius:12px;padding:9px 11px}
+  .pstat b{display:block;font-family:var(--mono);font-size:16px;line-height:1.25}
+  .pstat span{font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+  @media(max-width:560px){
+    .phero{padding:16px}
+    .pav{width:56px;height:56px;border-radius:16px;font-size:19px}
+    .pmeta h2{font-size:23px}
+    .pstats{grid-template-columns:repeat(2,1fr)}
+    .np-lv{font-size:20px}
+  }
+  @media(max-width:760px){
+    body{padding-bottom:84px}
+    .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);overflow:visible}
+    .tabs .tab{flex-direction:column;gap:2px;padding:8px 4px;font-size:9.5px;border-radius:12px}
+    .tabs .tab .tb{font-size:16px;margin:0}
+    .prof-chip .pc-t,.prof-chip .pc-flame{display:none}
+    .hero-art{min-height:300px}
+    .hart small{font-size:9px}
+    .hbadge{font-size:8.5px}
+  }
 </style>
 </head>
 <body>
@@ -321,23 +404,45 @@
     </div>
     <button class="icon-btn mob" id="mSearch" title="Cari tool" aria-label="Cari tool"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">◐</button>
+    <button class="prof-chip" id="profChip" title="Buka profil"><span class="pc-av" id="pcAv">◉</span><span class="pc-t"><b id="pcName">Tamu</b><small id="pcLv">Lv 0</small></span><span class="pc-flame" id="pcFlame">🔥0</span></button>
   </div>
 </header>
 
 <nav class="tabs" id="tabs" aria-label="Bagian website">
-  <button class="tab on" data-view="tools">⚒ Tools</button>
-  <button class="tab" data-view="about">ⓘ Tentang</button>
-  <button class="tab" data-view="settings">⚙ Pengaturan</button>
-  <button class="tab" data-view="profile">◉ Profil</button>
+  <button class="tab on" data-view="tools"><span class="tb">⚒</span>Tools</button>
+  <button class="tab" data-view="about"><span class="tb">ⓘ</span>Tentang</button>
+  <button class="tab" data-view="settings"><span class="tb">⚙</span>Pengaturan</button>
+  <button class="tab" data-view="profile"><span class="tb">◉</span>Profil</button>
 </nav>
 
 <main class="wrap">
   <section id="view-tools" class="view">
   <section class="hero">
-    <div class="eyebrow"><i></i><span id="stTools">0</span> tools · tanpa login · tanpa iklan</div>
-    <h1>Semua tool yang lu butuh, <em>dalam satu halaman.</em></h1>
-    <p class="sub">Teks, gambar, web, hitung, seru, sampai AI. Pilih, isi, jalan — <b>nggak ada akun, nggak ada iklan</b>, semuanya keyless API atau jalan langsung di browser.</p>
-    <div class="chips" id="chips"></div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i><span id="stTools">0</span> tools · tanpa login · tanpa iklan</div>
+        <h1>Tool buat kerja, <em>fav buat pamer</em>, level buat nendang.</h1>
+        <p class="sub">Teks, gambar, web, hitung, seru, sampai AI — semua di satu halaman. Jalankan tool, simpan fav anime/musik, dan naikin level. <b>Tanpa iklan, tanpa ribet.</b></p>
+        <div class="hero-cta">
+          <button class="btn solid big" id="heroTools">Jelajahi tool ↓</button>
+          <button class="btn big" id="heroProf">Buka profil ◉</button>
+        </div>
+        <div class="hero-stats">
+          <div><b id="heroToolCount">152</b><span>tool</span></div>
+          <div><b>10</b><span>kategori</span></div>
+          <div><b id="heroStreak">0</b><span>streak</span></div>
+          <div><b id="heroFavs">0</b><span>fav</span></div>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="hart hc1"><span class="hi">⚡</span><div><b>Tool jalan cepat</b><small>langsung di browser</small></div><em>+12 XP</em></div>
+        <div class="hart hc2"><span class="hi">🔥</span><div><b>Streak</b><small>hari berturut-turut</small></div><em>7</em></div>
+        <div class="hart hc3"><div class="poster"></div><div><b>Fav anime</b><small>disimpan di profil</small></div></div>
+        <div class="hbadge">◉ 152 tools · 10 kategori · tanpa iklan</div>
+      </div>
+    </div>
   </section>
 
   <nav class="cats" id="cats" aria-label="Kategori"></nav>
@@ -354,10 +459,10 @@
       <p class="lead">Kumpulan tool harian dalam satu halaman: teks, gambar, unduhan, hitung, hiburan, dan AI. Tanpa akun, tanpa iklan, tanpa API key. Kalau tool-nya butuh data publik, ia memanggil API gratis langsung dari browser.</p>
     </div>
     <div class="pgrid">
-      <div class="pcard"><h3>📦 Proyek</h3><p>Aplikasi satu file (<code>index.html</code>) berisi <b>152 tool</b> dan 10 kategori. Tampil responsif di HP dan komputer, bisa dipasang di Vercel/GitHub Pages tanpa backend.</p></div>
+      <div class="pcard"><h3>📦 Proyek</h3><p>Aplikasi satu file (<code>index.html</code>) berisi <b>152 tool</b>, 10 kategori, dan tab Profil (akun, XP/level/streak, fav). Tampil responsif di HP dan komputer, bisa dipasang di Vercel/GitHub Pages tanpa backend.</p></div>
       <div class="pcard"><h3>👤 Pengembang</h3><p>Dibuat oleh <b>kyedeveloper</b>. Source code dan laporan bug: <a href="https://github.com/kyedeveloper/Whor-Rives" target="_blank" rel="noopener">github.com/kyedeveloper/Whor-Rives</a>.</p></div>
-      <div class="pcard"><h3>🚀 Rilis</h3><dl class="kv"><dt>Versi</dt><dd>1.0</dd><dt>Tanggal</dt><dd>22 Desember 2026</dd><dt>Isi update</dt><dd>+94 tool, tab Tentang &amp; Pengaturan, pratinjau downloader</dd></dl></div>
-      <div class="pcard"><h3>🔒 Privasi</h3><p>Tidak ada akun, iklan, atau pelacakan. Catatan/to-do/disimpan di browser ini (localStorage). Tool tertentu memanggil API publik sesuai kebutuhan, tapi isi pribadi lu tidak dikirim ke pengembang.</p></div>
+      <div class="pcard"><h3>🚀 Rilis</h3><dl class="kv"><dt>Versi</dt><dd>1.1</dd><dt>Tanggal</dt><dd>22 Desember 2026</dd><dt>Isi update</dt><dd>Profil &amp; akun, XP/level/streak, fav anime &amp; musik, ulang tampilan gaya media</dd></dl></div>
+      <div class="pcard"><h3>🔒 Privasi</h3><p>Akun disimpan di browser ini (password di-hash SHA-256, bukan server) — jadi akun lintas device belum ada. Fav dan catatan juga lokal. Tidak ada iklan atau pelacakan; tool tertentu memanggil API publik sesuai kebutuhan, tapi isi pribadi lu tidak dikirim ke pengembang.</p></div>
       <div class="pcard" style="grid-column:1/-1"><h3>🧰 Kredit API</h3><p>QR server, Pollinations, tikwm, fxtwitter, Open-Meteo, Frankfurter, CoinGecko, OpenStreetMap/OSRM, Stack Exchange, Wikipedia, Al-Quran, Al-Adhan, Dog/Cat/Fox, Openverse, LRCLIB, iTunes, Radio Browser, TVMaze, Open Library, TheMealDB, PokéAPI, DNS Google, RDAP, Internet Archive, BMKG, Hacker News, Nager.Date, MyMemory, Dictionary API, npm registry, dan lain-lain. Makasih untuk komunitas API-publik: <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis</a>.</p></div>
       <div class="pcard" style="grid-column:1/-1"><h3>🧭 Cara pakai</h3><ol style="font-size:12.5px;color:var(--muted);line-height:1.8;padding-left:18px"><li>Pilih kategori, atau ketik di kolom pencarian (Ctrl K / tombol ⌘).</li><li>Buka tool, isi form, tekan <b>Jalankan</b> (Ctrl ↵). Di HP panel muncul sebagai bottom sheet.</li><li>Hasil bisa disalin, dibuka, atau diunduh. Downloader menampilkan pratinjau (thumbnail, judul, daftar file) sebelum menyimpan.</li></ol></div>
     </div>
@@ -1461,13 +1566,15 @@ function listTools() {
     return (t.name + ' ' + t.desc + ' ' + catName(t.cat)).toLowerCase().includes(q);
   });
 }
+const CAT_COLOR = { teks: '#8b7bff', gambar: '#ff7ac6', web: '#4ade80', data: '#38bdf8', seru: '#fbbf24', ai: '#fb7185', dl: '#22d3ee', dev: '#a78bfa', hibur: '#f472b6', produktif: '#4ade80' };
 function renderGrid() {
   const list = listTools(), grid = $('#grid');
   $('#count').textContent = (state.q.trim() ? list.length + ' hasil' : list.length + ' tool');
   $('#empty').hidden = list.length > 0;
   grid.innerHTML = list.map(t => {
     const c = CATS.find(x => x.id === t.cat) || { name: t.cat };
-    return '<button class="card" data-id="' + t.id + '" type="button"><span class="ic">' + t.icon + '</span><h3>' + esc(t.name) + '</h3><p>' + esc(t.desc) + '</p><span class="ft"><span>' + esc(c.name) + '</span>' + (t.local ? '<span class="loc">offline</span>' : '<span>online</span>') + '</span></button>';
+    const col = CAT_COLOR[t.cat] || '#8b7bff';
+    return '<button class="card" data-id="' + t.id + '" type="button" style="--c:' + col + '"><span class="ic">' + t.icon + '</span><h3>' + esc(t.name) + '</h3><p>' + esc(t.desc) + '</p><span class="ft"><span>' + esc(c.name) + '</span>' + (t.local ? '<span class="loc">offline</span>' : '<span class="onl">online</span>') + '</span></button>';
   }).join('');
 }
 function renderChips() {
@@ -1884,12 +1991,14 @@ function refreshProfile() {
   const need = xpNeed(lvl + 1) - xpNeed(lvl);
   const prog = Math.max(0, Math.min(100, Math.round((a.xp - xpNeed(lvl)) / need * 100)));
   const npLv = root.querySelector('.np-lv'); if (npLv) npLv.textContent = lvl;
-  const npSub = root.querySelector('.np-sub'); if (npSub) npSub.textContent = 'Lv ' + lvl + ' · ' + t.name + ' · ' + (a.dev ? 'akun dev' : 'member');
+  const pm = root.querySelector('.pmeta p'); if (pm) pm.textContent = 'Lv ' + lvl + ' · ' + t.name + ' · ' + (a.dev ? 'akun dev' : 'member');
+  const pav = root.querySelector('.pav'); if (pav) pav.textContent = (a.username[0] || '◉').toUpperCase();
   const bar = root.querySelector('.xpbar i'); if (bar) { bar.style.width = prog + '%'; bar.style.background = t.color; }
   const meta = root.querySelector('.xpmeta');
   if (meta) meta.innerHTML = '<span>' + (a.xp - xpNeed(lvl)) + ' / ' + need + ' XP ke Lv ' + (lvl + 1) + '</span><span>' + (a.runs || 0) + ' tool dipakai · ' + a.favs.length + ' fav</span>';
   const h3 = root.querySelector('.pcard h3');
   if (h3 && h3.textContent.indexOf('Koleksi fav') === 0) h3.textContent = 'Koleksi fav (' + a.favs.length + ')';
+  refreshChip();
 }
 function bumpStreak() {
   const a = acct(); const t = todayStr();
@@ -1927,6 +2036,17 @@ async function doLogin(u, p) {
   if (a.hash !== await hashPass(p, a.salt)) return 'Password salah.';
   session = k; localStorage.setItem(SESSION_KEY, k);
   return '';
+}
+function refreshChip() {
+  const a = (session && accounts[session]) ? accounts[session] : null;
+  const lvl = a ? Math.min(levelOf(a.xp), 99) : 0;
+  const av = document.getElementById('pcAv'); if (av) av.textContent = a ? (a.username[0] || '◉').toUpperCase() : '◉';
+  const nm = document.getElementById('pcName'); if (nm) nm.textContent = a ? a.username : 'Tamu';
+  const lv = document.getElementById('pcLv'); if (lv) lv.textContent = a ? 'Lv ' + lvl : 'Lv 0';
+  const fl = document.getElementById('pcFlame'); if (fl) fl.textContent = '🔥' + (a ? (a.streak || 0) : 0);
+  const hs = document.getElementById('heroStreak'); if (hs) hs.textContent = a ? (a.streak || 0) : 0;
+  const hf = document.getElementById('heroFavs'); if (hf) hf.textContent = a ? a.favs.length : 0;
+  const hc = document.getElementById('heroToolCount'); if (hc) hc.textContent = TOOLS.length;
 }
 let favType = 'anime';
 async function searchAnime(q) {
@@ -1966,6 +2086,7 @@ function renderFavList(a) {
 }
 function renderProfile() {
   const root = document.getElementById('profileRoot'); if (!root) return;
+  refreshChip();
   if (!session || !accounts[session]) {
     root.innerHTML = '<div class="pcard span2"><h3>Akun</h3>' +
       '<div class="seg" id="authSeg"><button data-a="login" class="on">Masuk</button><button data-a="register">Daftar</button></div>' +
@@ -2002,12 +2123,14 @@ function renderProfile() {
   const t = tierOf(lvl);
   const need = xpNeed(lvl + 1) - xpNeed(lvl);
   const prog = Math.max(0, Math.min(100, Math.round((a.xp - xpNeed(lvl)) / need * 100)));
-  root.innerHTML = '<div class="pcard span2" style="border-color:' + t.color + '66;background:linear-gradient(180deg,' + t.color + '18,var(--card2) 60%)">' +
-    '<div class="nameplate" style="--tc:' + t.color + '">' +
-      '<div class="np-left"><span class="np-crest">◈</span><div><div class="np-name">' + esc(a.username) + '</div><div class="np-sub">Lv ' + lvl + ' · ' + t.name + ' · ' + (a.dev ? 'akun dev' : 'member') + '</div></div></div>' +
+  root.innerHTML = '<div class="phero" style="--tc:' + t.color + '">' +
+    '<div class="phero-in">' +
+      '<div class="pav">' + esc((a.username[0] || '◉').toUpperCase()) + '</div>' +
+      '<div class="pmeta"><h2>' + esc(a.username) + '</h2><p>Lv ' + lvl + ' · ' + t.name + ' · ' + (a.dev ? 'akun dev' : 'member') + '</p></div>' +
       '<div class="np-right"><div class="np-lv">' + lvl + '</div><div class="np-streak">🔥 ' + (a.streak || 0) + ' hari</div></div>' +
     '</div>' +
     '<div class="xpbar"><i style="width:' + prog + '%;background:' + t.color + '"></i></div>' +
+    '<div class="pstats"><div class="pstat"><b>' + lvl + '</b><span>Level</span></div><div class="pstat"><b>' + (a.xp - xpNeed(lvl)) + '</b><span>XP</span></div><div class="pstat"><b>' + (a.streak || 0) + '</b><span>Streak</span></div><div class="pstat"><b>' + a.favs.length + '</b><span>Fav</span></div></div>' +
     '<div class="xpmeta"><span>' + (a.xp - xpNeed(lvl)) + ' / ' + need + ' XP ke Lv ' + (lvl + 1) + '</span><span>' + (a.runs || 0) + ' tool dipakai · ' + a.favs.length + ' fav</span></div>' +
     '<div class="row-actions"><button class="btn" id="auLogout">Keluar</button><button class="btn" id="auCopy">Salin ringkasan profil</button></div>' +
     '</div>' +
@@ -2051,7 +2174,13 @@ function renderProfile() {
   renderFavList(a);
 }
 bumpStreak();
+refreshChip();
 if (document.getElementById('view-profile') && !document.getElementById('view-profile').hidden) renderProfile();
+(function heroCta() {
+  const a = document.getElementById('heroTools'); if (a) a.onclick = () => { showView('tools'); const c = document.getElementById('cats'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const b = document.getElementById('heroProf'); if (b) b.onclick = () => showView('profile');
+  const c = document.getElementById('profChip'); if (c) c.onclick = () => showView('profile');
+})();
 
 </script>
 </body>
