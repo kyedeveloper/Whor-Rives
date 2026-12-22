@@ -1583,10 +1583,17 @@ async function doLogin(u, p) {
     saveAccounts(accounts); session = k; localStorage.setItem(SESSION_KEY, k);
     return '';
   }
-  if (r.status === 401 || r.status === 400) return r.data.error || 'Login gagal.';
-  const a = accounts[k];
-  if (!a) return 'Akun tidak ditemukan.';
-  if (a.hash !== await hashPass(p, a.salt)) return 'Password salah.';
+  if (r.status === 401 || r.status === 400) {
+    const a = accounts[k];
+    if (a && a.hash && a.hash === await hashPass(p, a.salt)) {
+      serverMode = false; session = k; localStorage.setItem(SESSION_KEY, k);
+      return '';
+    }
+    return r.data.error || 'Login gagal.';
+  }
+  const a2 = accounts[k];
+  if (!a2) return 'Akun tidak ditemukan.';
+  if (a2.hash !== await hashPass(p, a2.salt)) return 'Password salah.';
   session = k; localStorage.setItem(SESSION_KEY, k);
   return '';
 }
