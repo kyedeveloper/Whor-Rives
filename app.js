@@ -1472,7 +1472,25 @@ const tierOf = l => TIERS.find(t => l <= t.max) || TIERS[TIERS.length - 1];
 const todayStr = () => new Date().toLocaleDateString('sv-SE');
 const yesterdayStr = () => new Date(Date.now() - 864e5).toLocaleDateString('sv-SE');
 const loadAccounts = () => { try { const a = JSON.parse(localStorage.getItem(ACC_KEY) || '{}'); return a && typeof a === 'object' ? a : {}; } catch (e) { return {}; } };
-const saveAccounts = a => { try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) {} };
+let serverMode = false;
+async function apiReq(path, opts) {
+  try {
+    const r = await fetch(path, Object.assign({ credentials: 'same-origin' }, opts));
+    const d = await r.json().catch(() => ({}));
+    return { status: r.status, data: d };
+  } catch (e) { return { status: 0, data: {} }; }
+}
+function syncProfile(a) {
+  if (!serverMode || !session || !a) return;
+  fetch('/api/profile', {
+    method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      bio: a.bio || '', pp: a.pp || '', friends: a.friends || [], posts: a.posts || [],
+      likes: a.likes || 0, xp: a.xp || 0, streak: a.streak || 0, runs: a.runs || 0, favs: a.favs || []
+    })
+  }).catch(() => {});
+}
+const saveAccounts = a => { try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) {} if (serverMode && accounts[session]) syncProfile(accounts[session]); };
 let accounts = loadAccounts();
 let session = localStorage.getItem(SESSION_KEY) || '';
 if (session && !accounts[session]) session = '';
@@ -1536,6 +1554,17 @@ async function doRegister(u, p) {
   if (p.length < 6) return 'Password minimal 6 karakter.';
   const k = u.toLowerCase();
   if (k === 'zundev') return 'Username itu dipakai akun dev.';
+  const r = await apiReq('/auth?action=register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: u, password: p })
+  });
+  if (r.status === 200 && r.data.user) {
+    serverMode = true;
+    accounts[k] = { ...r.data.user, salt: '', hash: '' };
+    saveAccounts(accounts); session = k; localStorage.setItem(SESSION_KEY, k);
+    return '';
+  }
+  if (r.status === 409 || r.status === 400) return r.data.error || 'Gagal daftar.';
   if (accounts[k]) return 'Username sudah terdaftar.';
   const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
   accounts[k] = { username: u, salt, hash: await hashPass(p, salt), xp: 0, streak: 0, last: null, favs: [], runs: 0, createdAt: Date.now() };
@@ -1543,7 +1572,19 @@ async function doRegister(u, p) {
   return '';
 }
 async function doLogin(u, p) {
-  const k = u.trim().toLowerCase(); const a = accounts[k];
+  const k = u.trim().toLowerCase();
+  const r = await apiReq('/auth?action=login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: u, password: p })
+  });
+  if (r.status === 200 && r.data.user) {
+    serverMode = true;
+    accounts[k] = { ...r.data.user, salt: '', hash: '' };
+    saveAccounts(accounts); session = k; localStorage.setItem(SESSION_KEY, k);
+    return '';
+  }
+  if (r.status === 401 || r.status === 400) return r.data.error || 'Login gagal.';
+  const a = accounts[k];
   if (!a) return 'Akun tidak ditemukan.';
   if (a.hash !== await hashPass(p, a.salt)) return 'Password salah.';
   session = k; localStorage.setItem(SESSION_KEY, k);
@@ -1816,6 +1857,21 @@ refreshChip();
   setTimeout(done, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1100);
 })();
 if (document.getElementById('view-profile') && !document.getElementById('view-profile').hidden) renderProfile();
+
+(async function bootServer() {
+  try {
+    const r = await apiReq('/auth?action=me');
+    if (r.status === 200 && r.data.user) {
+      serverMode = true;
+      const k = r.data.user.username.toLowerCase();
+      accounts[k] = { ...r.data.user, salt: '', hash: '' };
+      session = k; localStorage.setItem(SESSION_KEY, k);
+      refreshChip();
+      if (document.getElementById('view-profile') && !document.getElementById('view-profile').hidden) renderProfile();
+    }
+  } catch (e) {}
+})();
+
 (function heroCta() {
   const a = document.getElementById('heroTools'); if (a) a.onclick = () => { showView('tools'); const c = document.getElementById('cats'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   const b = document.getElementById('heroProf'); if (b) b.onclick = () => showView('profile');
