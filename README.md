@@ -7,19 +7,26 @@ Toolbox + profil gamifikasi dalam satu halaman. **161 tool**, katalog anime/musi
 ## Fitur
 
 - **161 tool** di 10 kategori: teks, gambar, web, data, seru, AI, unduhan, dev, hiburan, produktif. Banyak yang jalan penuh di browser (kata, JSON, gambar, timer, dst.), sisanya memanggil API publik keyless.
-- **Profil sosial-lite**: bio, profil picture (upload dari HP, dipotong 256×256), follower/teman/like, tambah teman lewat username, status + like/hapus.
+- **Profil sosial-lite**: bio, profil picture (upload dari HP, dipotong 256×256), follower/teman/like, tambah teman lewat username, status + like/hapus — semuanya tersimpan di database server (Vercel KV), lintas device.
 - **XP, level, dan tier**: tiap tool berhasil memberi XP (media/file 12, lain 6). Level naik otomatis, maksimal **9.999.999**, dengan tier dan border/nameplate bergerak. Streak harian memberi bonus di hari ke-3/7/30.
 - **Fav anime & musik**: cari via AniList/anime dan iTunes/musik, simpan di profil, hapus kapan saja.
 - **Downloader**: pratinjau besar (video bisa diputar, audio bisa diputar, gambar besar) sebelum menyimpan.
 - **Tampilan**: splash screen, tema terang/gelap, aksen violet/cyan, animasi halaman/kartu, tab responsif (tidak menutupi tombol di HP).
-- **Akun dev**: `zundev` / `zunsensei23` → level maksimal 9.999.999, badge akun dev.
+- **Akun dev (lokal)**: `zundev` / `zunsensei23` → level maksimal 9.999.999, badge akun dev. Akun dev hanya di browser, bukan di DB server.
+- **Backend**: Vercel Functions (`api/`) + Vercel KV/Upstash (`lib/kv.js`) untuk auth, profil, teman, status/like, XP, fav, dan streak. Sesi pakai cookie `HttpOnly`; password di-hash scrypt di server.
 
 ## Struktur repo
 
 ```
 index.html      markup halaman (header, hero, tabs, view Tentang/Pengaturan/Profil)
-styles.css      seluruh CSS (tema, komponen, animasi, responsif)
-app.js          seluruh logika: 161 tool, render, akun lokal, XP/level/streak, fav, profil
+styles.css      seluruh CSS (tema, komponen, animasi, responsif; gaya flat editorial)
+app.js          logika frontend: 161 tool, render, akun (server + fallback lokal), XP/level/streak, fav, profil
+api/auth.js     register/login/logout/me (Vercel Function)
+api/profile.js  GET/PATCH profil (bio, PP, teman, posts/like, XP, fav)
+api/health.js   cek KV terpasang
+lib/kv.js       pembungkus Upstash REST/KV
+lib/auth.js     scrypt + token + sanitasi user
+package.json    type module + script dev
 README.md
 ```
 
@@ -45,10 +52,11 @@ Akun/dev dan data tersimpan di `localStorage` browser; tidak ada server untuk me
 
 ## Akun dan batasan
 
-- Daftar/masuk akun disimpan di browser ini; password di-hash SHA-256(salt + password) dengan WebCrypto. Tidak ada plaintext password di repo.
-- **Akun bersifat lokal per browser**, bukan sinkron lintas device, dan bukan auth server-side. Browser yang dibersihkan akan kehilangan data. Dev account hanya demo.
-- Fitur sosial (teman/like) juga lokal per browser: menambah teman hanya bekerja untuk username yang ada di browser yang sama.
-- Kalau mau akun lintas device, teman/like yang nyata, dan riwayat server, perlu **backend + database**. Rancangan: Vercel Functions (auth, profile, friends, likes) + Upstash Redis/Vercel KV atau Postgres. Butuh env (`KV_REST_API_URL`, `KV_REST_API_TOKEN` atau `POSTGRES_URL`) dan sesi server-side; itu belum disambung di live karena belum ada kredensial database. Frontend akan tetap jalan di mode lokal.
+- Saat KV terpasang, daftar/masuk memakai server: password di-hash scrypt di server, sesi cookie `HttpOnly` (SameSite=Lax), data profil/teman/status/like/XP/fav disimpan di KV. Jadi lintas device dan login tetap sama.
+- Kalau KV belum terpasang/tidak terjangkau, app otomatis fallback ke akun lokal per browser (password di-hash SHA-256 di browser). Mode lokal tidak sinkron.
+- Akun dev `zundev` sengaja hanya lokal (demo) dan tidak ada di DB server.
+- Data akun lama yang dibuat di mode lokal belum otomatis migrasi ke DB. Buat akun baru (username unik) untuk pakai backend; bisa manual pindah fav/teman lewat UI.
+- Endpoints: `POST /api/auth?action=register|login|logout`, `GET /api/auth?action=me`, `GET|PATCH /api/profile`, `GET /api/health`. `/api/health` mengembalikan `{"kv":true}` saat DB siap.
 
 ## API publik yang dipakai
 
