@@ -47,6 +47,9 @@ Catatan: kualitas dan ketersediaan tergantung situs tujuan; kalau satu jalur mat
 
 ## Fitur UI
 
+- Tiga tab: **Tools**, **Tentang** (proyek, pengembang, rilis, kredit API, cara pakai), dan **Pengaturan**
+- Pengaturan tampilan: tema (sister/terang/gelap), warna aksen (6 pilihan), kepadatan kartu, on/off animasi — semua tersimpan di browser
+- Masukan & request fitur tersimpan lokal, bisa diekspor/impor sebagai JSON, disalin, atau dikirim lewat email (isi `OWNER_EMAIL` di `index.html` agar tombol email aktif)
 - Pencarian global + command palette (`Ctrl K` atau `/`)
 - Kategori sticky (termasuk Unduh, Dev, Produktif, Hiburan), kartu tool dengan label offline/online
 - Drawer tool (kanan di desktop, bottom-sheet di HP) dengan hasil teks/gambar/file/daftar warna/teks interaktif
@@ -59,3 +62,4 @@ Catatan: kualitas dan ketersediaan tergantung situs tujuan; kalau satu jalur mat
 - Tool yang butuh jaringan menampilkan pesan error yang jelas kalau API-nya lagi down; tool "offline" tetap jalan tanpa internet.
 - Beberapa API gratis punya kuota terbatas (misal Openverse, Radio Browser). Kalau dapat 429/503, tunggu sebentar dan coba lagi.
 - Alight Motion tidak disertakan karena butuh lisensi/akun pihak ketiga.
+- Downloader menampilkan pratinjau (thumbnail, judul, daftar file) sebelum menyimpan; kalau satu jalur mati, tool coba jalur lain otomatis.

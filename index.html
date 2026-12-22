@@ -212,6 +212,60 @@
     .card{min-height:0}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- tabs & views ---------- */
+  .tabs{position:sticky;top:58px;z-index:35;display:flex;gap:4px;padding:10px 0 6px;background:linear-gradient(var(--bg) 76%,transparent)}
+  .tab{border:1px solid transparent;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .tab:hover{color:var(--fg);background:var(--card)}
+  .tab.on{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+  .view[hidden]{display:none}
+  .cats{top:112px}
+  .about-head,.settings-head{padding:34px 0 6px}
+  .about-head h1,.settings-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.04;letter-spacing:-.01em;margin:10px 0 8px}
+  .lead{color:var(--muted);font-size:13.5px;max-width:680px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:20px 0 10px}
+  .pcard{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--card),var(--card2));padding:16px}
+  .pcard h3{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+  .pcard p,.pcard li{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .pcard b{color:var(--fg)}
+  .pcard a{color:var(--acc-text)}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:12.5px;margin:0}
+  .kv dt{color:var(--dim)} .kv dd{margin:0;color:var(--fg)}
+  .setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .setting:last-of-type{border-bottom:0}
+  .setting small{display:block;color:var(--dim);font-size:11px;font-weight:400;margin-top:2px}
+  .seg{display:flex;gap:3px;background:var(--card2);border:1px solid var(--line);padding:3px;border-radius:10px;flex-shrink:0}
+  .seg button{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s}
+  .seg button.on{background:var(--acc);color:var(--acc-fg)}
+  .swatches{display:flex;gap:7px;flex-wrap:wrap}
+  .sw{width:28px;height:28px;border-radius:9px;border:2px solid transparent;cursor:pointer;transition:.15s}
+  .sw.on{border-color:var(--fg);transform:scale(1.06)}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .fb-list{display:grid;gap:9px;margin-top:14px}
+  .fb{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12.5px;background:var(--card2)}
+  .fb-h{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+  .fb p{white-space:pre-wrap;color:var(--fg);line-height:1.55}
+  .media-hero{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+  .media-hero img{width:84px;height:84px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:var(--card2);flex-shrink:0}
+  .media-hero .mt{font-size:13.5px;font-weight:700;line-height:1.4}
+  .media-hero .ms{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--card2)}
+  .item .ic{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;flex-shrink:0}
+  .item .ix{min-width:0;flex:1}
+  .item .ix b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .ix small{font-size:11px;color:var(--dim)}
+  body.no-motion *{animation:none!important;transition:none!important}
+  body.dense .card{min-height:0;padding:11px 12px 10px}
+  body.dense .card p{-webkit-line-clamp:1}
+  @media(max-width:600px){
+    .tabs{overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .kv{grid-template-columns:1fr;gap:2px}
+    .kv dd{margin-bottom:8px}
+    .setting{flex-direction:column;align-items:flex-start}
+    .cats{top:104px}
+    .media-hero img{width:64px;height:64px}
+  }
 </style>
 </head>
 <body>
@@ -233,7 +287,14 @@
   </div>
 </header>
 
+<nav class="tabs" id="tabs" aria-label="Bagian website">
+  <button class="tab on" data-view="tools">⚒ Tools</button>
+  <button class="tab" data-view="about">ⓘ Tentang</button>
+  <button class="tab" data-view="settings">⚙ Pengaturan</button>
+</nav>
+
 <main class="wrap">
+  <section id="view-tools" class="view">
   <section class="hero">
     <div class="eyebrow"><i></i><span id="stTools">0</span> tools · tanpa login · tanpa iklan</div>
     <h1>Semua tool yang lu butuh, <em>dalam satu halaman.</em></h1>
@@ -246,6 +307,65 @@
   <div class="recent" id="recent" hidden></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>Nggak ada tool yang cocok. Coba kata lain atau ganti kategori.</div>
+  </section>
+
+  <section id="view-about" class="view" hidden>
+    <div class="about-head">
+      <div class="eyebrow"><i></i>Tentang Whor'Rives</div>
+      <h1>Toolbox buat kerja cepat, bukan buat ribet.</h1>
+      <p class="lead">Kumpulan tool harian dalam satu halaman: teks, gambar, unduhan, hitung, hiburan, dan AI. Tanpa akun, tanpa iklan, tanpa API key. Kalau tool-nya butuh data publik, ia memanggil API gratis langsung dari browser.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard"><h3>📦 Proyek</h3><p>Aplikasi satu file (<code>index.html</code>) berisi <b>152 tool</b> dan 10 kategori. Tampil responsif di HP dan komputer, bisa dipasang di Vercel/GitHub Pages tanpa backend.</p></div>
+      <div class="pcard"><h3>👤 Pengembang</h3><p>Dibuat oleh <b>kyedeveloper</b>. Source code dan laporan bug: <a href="https://github.com/kyedeveloper/Whor-Rives" target="_blank" rel="noopener">github.com/kyedeveloper/Whor-Rives</a>.</p></div>
+      <div class="pcard"><h3>🚀 Rilis</h3><dl class="kv"><dt>Versi</dt><dd>1.0</dd><dt>Tanggal</dt><dd>22 Desember 2026</dd><dt>Isi update</dt><dd>+94 tool, tab Tentang &amp; Pengaturan, pratinjau downloader</dd></dl></div>
+      <div class="pcard"><h3>🔒 Privasi</h3><p>Tidak ada akun, iklan, atau pelacakan. Catatan/to-do/disimpan di browser ini (localStorage). Tool tertentu memanggil API publik sesuai kebutuhan, tapi isi pribadi lu tidak dikirim ke pengembang.</p></div>
+      <div class="pcard" style="grid-column:1/-1"><h3>🧰 Kredit API</h3><p>QR server, Pollinations, tikwm, fxtwitter, Open-Meteo, Frankfurter, CoinGecko, OpenStreetMap/OSRM, Stack Exchange, Wikipedia, Al-Quran, Al-Adhan, Dog/Cat/Fox, Openverse, LRCLIB, iTunes, Radio Browser, TVMaze, Open Library, TheMealDB, PokéAPI, DNS Google, RDAP, Internet Archive, BMKG, Hacker News, Nager.Date, MyMemory, Dictionary API, npm registry, dan lain-lain. Makasih untuk komunitas API-publik: <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis</a>.</p></div>
+      <div class="pcard" style="grid-column:1/-1"><h3>🧭 Cara pakai</h3><ol style="font-size:12.5px;color:var(--muted);line-height:1.8;padding-left:18px"><li>Pilih kategori, atau ketik di kolom pencarian (Ctrl K / tombol ⌘).</li><li>Buka tool, isi form, tekan <b>Jalankan</b> (Ctrl ↵). Di HP panel muncul sebagai bottom sheet.</li><li>Hasil bisa disalin, dibuka, atau diunduh. Downloader menampilkan pratinjau (thumbnail, judul, daftar file) sebelum menyimpan.</li></ol></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view" hidden>
+    <div class="settings-head">
+      <div class="eyebrow"><i></i>Pengaturan</div>
+      <h1>Sesuaikan tampilan & kirim masukan.</h1>
+      <p class="lead">Tema, warna aksen, kepadatan, dan animasi bisa diubah kapan saja. Semua tersimpan di browser ini.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard">
+        <h3>🎨 Tampilan</h3>
+        <div class="setting"><div>Tema<small>Ikuti sistem, terang, atau gelap</small></div><div class="seg" data-theme-seg><button data-v="system">Sistem</button><button data-v="light">Terang</button><button data-v="dark">Gelap</button></div></div>
+        <div class="setting"><div>Warna aksen<small>Tombol, fokus, dan highlight</small></div><div class="swatches" id="swatches"></div></div>
+        <div class="setting"><div>Kepadatan<small>Kartu rapi atau lebih lega</small></div><div class="seg" data-density-seg><button data-v="comfort">Lega</button><button data-v="compact">Rapi</button></div></div>
+        <div class="setting"><div>Animasi<small>Matikan kalau HP terasa berat</small></div><div class="seg" data-motion-seg><button data-v="1">Nyala</button><button data-v="0">Mati</button></div></div>
+        <div class="row-actions"><button class="btn" id="resetView">Kembalikan default</button></div>
+      </div>
+      <div class="pcard">
+        <h3>💾 Data di perangkat</h3>
+        <p id="dataInfo" style="font-size:12.5px;color:var(--muted)">—</p>
+        <div class="row-actions">
+          <button class="btn" id="exportData">Ekspor JSON</button>
+          <label class="btn solid" style="display:inline-block;cursor:pointer">Impor<input type="file" id="importData" accept="application/json" hidden></label>
+          <button class="btn" id="clearData">Hapus riwayat &amp; masukan</button>
+        </div>
+        <p style="font-size:11px;color:var(--dim);margin-top:10px">Catatan, to-do, dan masukan tersimpan di browser ini (localStorage), bukan di server.</p>
+      </div>
+      <div class="pcard" style="grid-column:1/-1">
+        <h3>✉️ Masukan &amp; request fitur</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Ceritakan yang perlu diperbaiki atau ditambahkan. Masukan disimpan di browser ini; pakai <b>Salin laporan</b> lalu kirim ke owner, atau <b>Kirim lewat email</b> kalau alamat owner sudah diisi di file.</p>
+        <div class="form-grid">
+          <label class="fld"><span>Jenis</span><select id="fbType"><option>Masukan</option><option>Request fitur</option><option>Laporan bug</option></select></label>
+          <label class="fld"><span>Pesan</span><textarea id="fbMsg" rows="4" placeholder="Contoh: tolong tambah tool konversi suhu, atau perbaiki tombol unduh di TikTok"></textarea></label>
+        </div>
+        <div class="row-actions">
+          <button class="btn solid" id="fbSend">Simpan masukan</button>
+          <button class="btn" id="fbCopy">Salin laporan</button>
+          <button class="btn" id="fbMail">Kirim lewat email</button>
+        </div>
+        <div class="fb-list" id="fbList"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1276,6 +1396,7 @@ if (!Array.isArray(state.recent)) state.recent = [];
 
 $('#stTools').textContent = TOOLS.length;
 $('#ftCount').textContent = TOOLS.length;
+
 window.__WR = { TOOLS, state };
 
 function buildCats() {
@@ -1426,7 +1547,9 @@ function renderResult(res) {
       return '<div class="ri"><div><b>' + esc(x[0]) + '</b>' + (u ? '' : '<p>' + esc(x[1]) + '</p>') + '</div>' + (u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">Buka</a>' : '') + '</div>';
     }).join('') + '</div>';
   } else if (res.type === 'media') {
-    drOut.innerHTML = note + '<div class="rich">' + res.items.map((it, i) => '<div class="ri"><div><b>' + esc(it.label || it.name || 'Media') + '</b>' + (it.name ? '<div class="mini-note">' + esc(it.name) + '</div>' : '') + '</div><div class="out-actions mid">' + (it.direct ? '<a class="btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">Buka</a>' : '<button class="btn" data-save="' + i + '">Simpan</button>') + '</div></div>').join('') + '</div>';
+    const icons = { video: '🎬', audio: '🎧', image: '🖼️', file: '📄' };
+    const thumbOk = res.thumb && /^https?:/i.test(res.thumb);
+    drOut.innerHTML = note + (thumbOk ? '<div class="media-hero"><img src="' + esc(res.thumb) + '" alt="" loading="lazy"><div><div class="mt">' + esc(res.title || 'Pratinjau unduhan') + '</div><div class="ms">' + (res.sub ? esc(res.sub) + ' · ' : '') + res.items.length + ' pilihan file · klik Simpan untuk menyimpan</div></div></div>' : '<div class="media-hero"><div><div class="mt">' + esc(res.title || 'Pratinjau unduhan') + '</div><div class="ms">' + (res.sub ? esc(res.sub) + ' · ' : '') + res.items.length + ' pilihan file</div></div></div>') + '<div class="preview-grid">' + res.items.map((it, i) => '<div class="item"><div class="ic">' + (icons[it.kind] || '📎') + '</div><div class="ix"><b>' + esc(it.label || it.name || 'File') + '</b><small>' + esc(it.name || '') + '</small></div><div class="row-actions" style="margin:0">' + (it.direct ? '<a class="btn" href="' + esc(it.url) + '" download="' + esc(it.name || 'file') + '" target="_blank" rel="noopener">Unduh</a>' : '<button class="btn" data-save="' + i + '">Simpan</button>') + '</div></div>').join('') + '</div>';
     $$('[data-save]', drOut).forEach(b => b.onclick = async () => {
       const it = res.items[+b.dataset.save];
       b.disabled = true; const old = b.textContent; b.textContent = '…';
@@ -1491,7 +1614,7 @@ $('#cats').addEventListener('click', e => {
 $('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openTool(c.dataset.id); });
 $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) openTool(c.dataset.id); });
 $('#recent').addEventListener('click', e => { const c = e.target.closest('[data-id]'); if (c) openTool(c.dataset.id); });
-$('#brand').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); if (state.q) { state.q = ''; $('#q').value = ''; renderGrid(); } });
+$('#brand').addEventListener('click', e => { e.preventDefault(); showView('tools'); window.scrollTo({ top: 0, behavior: 'smooth' }); if (state.q) { state.q = ''; $('#q').value = ''; renderGrid(); } });
 $('#q').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
 $('#themeBtn').addEventListener('click', toggleTheme);
 $('#mSearch').addEventListener('click', openPalette);
@@ -1542,6 +1665,129 @@ buildCats(); renderChips(); renderGrid(); renderRecent();
   const m = location.hash.match(/^#t=([\w-]+)$/);
   if (m && TOOLS.some(t => t.id === m[1])) setTimeout(() => openTool(m[1], false), 120);
 })();
+/* ---------- tabs, pengaturan, masukan ---------- */
+const OWNER_EMAIL = '';
+const SETTINGS_KEY = 'wr-settings', FB_KEY = 'wr-feedback';
+const DEF_SETTINGS = { theme: 'system', accent: '#c9f74a', density: 'comfort', motion: true };
+const lGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const lSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const settings = Object.assign({}, DEF_SETTINGS, lGet(SETTINGS_KEY, {}));
+const mqDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+const ACCENTS = ['#c9f74a', '#8b7bff', '#38bdf8', '#fbbf24', '#f472b6', '#fb923c'];
+const ACCENT_FG = { '#c9f74a': '#0a0c10', '#8b7bff': '#0a0c10', '#38bdf8': '#04121a', '#fbbf24': '#1a1200', '#f472b6': '#1a0812', '#fb923c': '#1a0d04' };
+const ACCENT_NAME = { '#c9f74a': 'Lime', '#8b7bff': 'Violet', '#38bdf8': 'Biru', '#fbbf24': 'Kuning', '#f472b6': 'Pink', '#fb923c': 'Oranye' };
+
+function applySettings(sync) {
+  const th = settings.theme === 'system' ? (mqDark.matches ? 'dark' : 'light') : settings.theme;
+  document.documentElement.dataset.theme = th;
+  const st = document.documentElement.style;
+  st.setProperty('--acc', settings.accent);
+  st.setProperty('--acc-fg', ACCENT_FG[settings.accent] || '#0a0c10');
+  st.setProperty('--acc-text', settings.accent);
+  document.body.classList.toggle('no-motion', !settings.motion);
+  document.body.classList.toggle('dense', settings.density === 'compact');
+  if (sync !== false) syncSettingsUI();
+}
+
+function syncSettingsUI() {
+  $$('[data-theme-seg] button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.theme));
+  $$('[data-density-seg] button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.density));
+  $$('[data-motion-seg] button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === settings.motion));
+  const sw = $('#swatches');
+  if (sw) sw.innerHTML = ACCENTS.map(c => '<button class="sw' + (c === settings.accent ? ' on' : '') + '" data-v="' + c + '" style="background:' + c + '" title="' + (ACCENT_NAME[c] || c) + '" aria-label="' + (ACCENT_NAME[c] || c) + '"></button>').join('');
+  const fb = lGet(FB_KEY, []);
+  const info = $('#dataInfo');
+  if (info) info.textContent = 'Catatan/to-do: ' + (lGet('wr-note', '') || lGet('wr-todo', [])?.length ? 'ada' : 'kosong') + ' · masukan tersimpan: ' + fb.length;
+  $$('[data-del]').forEach(() => {});
+}
+
+function renderFeedback() {
+  const el = $('#fbList');
+  if (!el) return;
+  const f = lGet(FB_KEY, []);
+  el.innerHTML = f.length ? f.slice().reverse().map(x => '<div class="fb"><div class="fb-h"><span>' + esc(x.type) + '</span><span>' + new Date(x.at).toLocaleString('id-ID') + '</span></div><p>' + esc(x.msg) + '</p><div class="row-actions" style="margin-top:8px"><button class="btn" data-del="' + esc(x.id) + '">Hapus</button></div></div>').join('') : '<p style="font-size:12.5px;color:var(--dim)">Belum ada masukan.</p>';
+  $$('[data-del]', el).forEach(b => b.onclick = () => {
+    lSet(FB_KEY, lGet(FB_KEY, []).filter(x => String(x.id) !== b.dataset.del));
+    renderFeedback(); toast('Masukan dihapus');
+  });
+}
+
+const views = { tools: $('#view-tools'), about: $('#view-about'), settings: $('#view-settings') };
+const tabs = $$('.tab');
+function showView(name) {
+  const k = views[name] ? name : 'tools';
+  Object.keys(views).forEach(x => { views[x].hidden = x !== k; });
+  tabs.forEach(b => b.classList.toggle('on', b.dataset.view === k));
+  if (cur && drawer.classList.contains('open')) closeTool();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  try { history.replaceState(null, '', k === 'tools' ? location.pathname + location.search : '#' + k); } catch (e) {}
+  if (k === 'settings') { renderFeedback(); syncSettingsUI(); }
+}
+tabs.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+window.addEventListener('hashchange', () => showView(location.hash.replace('#', '')));
+showView(location.hash.replace('#', '') || 'tools');
+
+$$('[data-theme-seg]').forEach(seg => seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; settings.theme = b.dataset.v; lSet(SETTINGS_KEY, settings); applySettings(); toast('Tema diterapkan'); }));
+$$('[data-density-seg]').forEach(seg => seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; settings.density = b.dataset.v; lSet(SETTINGS_KEY, settings); applySettings(); }));
+$$('[data-motion-seg]').forEach(seg => seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; settings.motion = b.dataset.v === '1'; lSet(SETTINGS_KEY, settings); applySettings(); }));
+$('#swatches').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; settings.accent = b.dataset.v; lSet(SETTINGS_KEY, settings); applySettings(); });
+$('#resetView').addEventListener('click', () => { Object.assign(settings, DEF_SETTINGS); lSet(SETTINGS_KEY, settings); applySettings(); toast('Default kembalikan'); });
+
+$('#fbSend').addEventListener('click', () => {
+  const msg = $('#fbMsg').value.trim();
+  if (msg.length < 5) { toast('Tulis sedikit lebih banyak ya'); return; }
+  const f = lGet(FB_KEY, []);
+  f.unshift({ id: Date.now(), type: $('#fbType').value, msg, at: new Date().toISOString() });
+  lSet(FB_KEY, f.slice(0, 50));
+  $('#fbMsg').value = '';
+  renderFeedback(); toast('Masukan disimpan di browser ini');
+});
+$('#fbCopy').addEventListener('click', async () => {
+  const f = lGet(FB_KEY, []);
+  const text = "Whor'Rives masukan\nWaktu: " + new Date().toLocaleString('id-ID') + '\nJenis: ' + ($('#fbType').value) + '\n\n' + ($('#fbMsg').value || '(belum ada teks baru)') + '\n\n--- Riwayat ---\n' + (f.length ? f.map(x => '[' + new Date(x.at).toLocaleString('id-ID') + '] ' + x.type + ': ' + x.msg).join('\n') : '(kosong)');
+  try { await navigator.clipboard.writeText(text); toast('Laporan disalin'); } catch (e) { toast('Gagal menyalin, pilih manualnya'); }
+});
+$('#fbMail').addEventListener('click', () => {
+  if (!OWNER_EMAIL) { toast('Alamat owner belum diisi (OWNER_EMAIL) di index.html'); return; }
+  const f = lGet(FB_KEY, []);
+  const body = 'Jenis: ' + $('#fbType').value + '\n\n' + ($('#fbMsg').value || '(kosong)') + '\n\n--- Riwayat (' + f.length + ') ---\n' + f.map(x => '- ' + x.type + ': ' + x.msg).join('\n');
+  location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent("Whor'Rives masukan") + '&body=' + encodeURIComponent(body);
+});
+$('#exportData').addEventListener('click', () => {
+  const data = { settings, feedback: lGet(FB_KEY, []), note: lGet('wr-note', ''), todo: lGet('wr-todo', []), exported: new Date().toISOString() };
+  const b = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'whor-rives-data.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast('Ekspor ke folder unduhan');
+});
+$('#importData').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (d.settings) Object.assign(settings, d.settings);
+      if (Array.isArray(d.feedback)) lSet(FB_KEY, d.feedback);
+      if (typeof d.note === 'string') lSet('wr-note', d.note);
+      if (Array.isArray(d.todo)) lSet('wr-todo', d.todo);
+      applySettings(); renderFeedback(); toast('Data diimpor');
+    } catch (err) { toast('File bukan JSON valid'); }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+});
+$('#clearData').addEventListener('click', () => {
+  ['wr-note', 'wr-todo', FB_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  renderFeedback(); syncSettingsUI(); toast('Riwayat & masukan dihapus');
+});
+if (mqDark.addEventListener) mqDark.addEventListener('change', () => { if (settings.theme === 'system') applySettings(false); });
+applySettings();
+
+
 </script>
 </body>
 </html>
