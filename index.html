@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whor'Rives — Toolbox</title>
-<meta name="description" content="Whor'Rives — downloader, editor gambar, AI, dan injector Alight Motion Premium dalam satu halaman. Tanpa akun, tanpa iklan.">
+<meta name="description" content="Whor'Rives — downloader, editor gambar, AI, dan tools praktis dalam satu halaman. Tanpa akun, tanpa iklan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -98,8 +98,11 @@
   .count{font-family:var(--mono); font-size:10px; color:var(--muted); border:1px solid var(--line); display:grid; place-items:center; padding:0 12px; letter-spacing:.08em}
   .scope{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.12em; margin:-8px 0 14px; display:none}
   .scope.on{display:block}
+  .banner{border:1px solid var(--err); color:var(--err); font-family:var(--mono); font-size:10px; line-height:1.75; letter-spacing:.03em; padding:11px 13px; margin:0 0 16px}
+  .banner b{color:var(--fg)}
+  .banner[hidden]{display:none}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px}
   .card{position:relative; border:1px solid var(--line); background:transparent; text-align:left; padding:15px 14px 12px;
     cursor:pointer; overflow:hidden; font-family:inherit; color:var(--fg); transition:border-color .35s var(--ease), background .35s var(--ease), transform .35s var(--ease);
     opacity:0; transform:translateY(14px)}
@@ -114,11 +117,11 @@
   .card-ico{width:28px; height:28px; border:1px solid var(--line); display:grid; place-items:center; transition:.4s var(--ease)}
   .card:hover .card-ico{border-color:var(--fg); background:var(--fg); color:var(--bg); transform:rotate(-6deg)}
   .card-ico svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
-  .idx{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.1em}
+  .idx{font-family:var(--mono); font-size:9.5px; color:var(--muted); letter-spacing:.1em}
   .card h3{font-family:var(--serif); font-size:19px; font-weight:400; letter-spacing:-.01em; margin-bottom:4px}
-  .card p{font-size:11px; color:var(--muted); line-height:1.5; min-height:32px}
+  .card p{font-size:12px; color:var(--muted); line-height:1.5; min-height:32px}
   .card-foot{display:flex; justify-content:space-between; align-items:center; margin-top:11px; padding-top:9px; border-top:1px solid var(--line)}
-  .tag{font-family:var(--mono); font-size:8.5px; letter-spacing:.13em; color:var(--muted); text-transform:uppercase}
+  .tag{font-family:var(--mono); font-size:9px; letter-spacing:.13em; color:var(--muted); text-transform:uppercase}
   .tag.cat{color:var(--fg); opacity:.6}
   .arrow{font-family:var(--mono); font-size:12px; transition:transform .35s var(--ease)}
   .card:hover .arrow{transform:translateX(4px)}
@@ -146,7 +149,7 @@
   .btn.ghost{background:transparent; color:var(--fg); border-color:var(--line)}
   .btn.ghost:hover{border-color:var(--fg); background:var(--fg); color:var(--bg)}
   .btn svg{width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round}
-  .hint{font-family:var(--mono); font-size:9.5px; color:var(--muted); letter-spacing:.06em; margin-top:9px; line-height:1.7}
+  .hint{font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:.06em; margin-top:9px; line-height:1.7}
   .hint a{color:var(--fg); text-decoration:none; border-bottom:1px solid var(--line2); cursor:pointer}
 
   .drop{border:1px dashed var(--line2); padding:22px 14px; text-align:center; cursor:pointer; transition:.3s var(--ease); position:relative}
@@ -258,14 +261,15 @@
   .empty{grid-column:1/-1; border:1px dashed var(--line); padding:34px 16px; text-align:center; font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.1em}
   :focus-visible{outline:1px solid var(--fg); outline-offset:2px}
   @media (max-width:520px){
-    .grid{grid-template-columns:1fr 1fr}
     .card p{min-height:0}
     .card h3{font-size:16px}
     .field{flex-wrap:wrap}
     .field input,.field textarea{flex:1 1 100%}
+    .search input{font-size:12px}
+    .card h3{font-size:18px}
     .btn{padding:11px 15px; flex:1}
     .amgrid{grid-template-columns:1fr}
-    .tab{font-size:8.5px; letter-spacing:.06em; padding:10px 4px}
+    .tab{font-size:9px; letter-spacing:.06em; padding:12px 6px; min-height:42px}
     .stats{grid-template-columns:1fr 1fr}
     .stat:nth-child(2){border-right:0}
   }
@@ -290,7 +294,7 @@
   <section class="hero" id="top">
     <div class="kicker">W—01 / Toolbox</div>
     <h1>Taruh tautan,<br>bawa <em>pulang.</em></h1>
-    <p class="lede">Downloader, editor gambar, AI, sampai injector Alight Motion Premium. Semua jalan di browser lu — <b>tanpa akun, tanpa iklan</b>.</p>
+    <p class="lede">Downloader, editor gambar, AI, dan tools praktis yang sering dipakai. Semua jalan di browser lu — <b>tanpa akun, tanpa iklan</b>.</p>
     <div class="stats">
       <div class="stat"><b id="st-tool">—</b><span>Tool</span></div>
       <div class="stat"><b>0</b><span>Login</span></div>
@@ -301,8 +305,8 @@
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-in">
-      <span>Apple Music</span><span>Spotify</span><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Twitter</span><span>Terabox</span><span>Remove BG</span><span>Upscale</span><span>Autotrace</span><span>AI Chat</span><span>Alight Motion</span>
-      <span>Apple Music</span><span>Spotify</span><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Twitter</span><span>Terabox</span><span>Remove BG</span><span>Upscale</span><span>Autotrace</span><span>AI Chat</span><span>Alight Motion</span>
+      <span>Apple Music</span><span>Spotify</span><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Twitter</span><span>Terabox</span><span>Remove BG</span><span>Upscale</span><span>Autotrace</span><span>AI Chat</span>
+      <span>Apple Music</span><span>Spotify</span><span>YouTube</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>Twitter</span><span>Terabox</span><span>Remove BG</span><span>Upscale</span><span>Autotrace</span><span>AI Chat</span>
     </div>
   </div>
 
@@ -312,7 +316,6 @@
     <button class="tab" role="tab" aria-selected="false" data-cat="gambar">Gambar <i data-c="gambar">0</i></button>
     <button class="tab" role="tab" aria-selected="false" data-cat="tools">Tools <i data-c="tools">0</i></button>
     <button class="tab" role="tab" aria-selected="false" data-cat="seru">Seru <i data-c="seru">0</i></button>
-    <button class="tab" role="tab" aria-selected="false" data-cat="am">Alight Motion <i data-c="am">1</i></button>
   </div>
 
   <div class="controls">
@@ -323,9 +326,9 @@
     <span class="count" id="count">0</span>
   </div>
   <p class="scope" id="scope">Mode cari global — hasil dari semua kategori</p>
+  <div class="banner" id="apiWarn" hidden></div>
 
   <div class="grid" id="grid"></div>
-  <div id="amHost" hidden></div>
   <div id="histWrap" hidden></div>
   <div class="toast-zone" id="toasts"></div>
 
@@ -344,7 +347,6 @@
     <details><summary>Kenapa hasil kadang gagal?</summary><p>Kalau platform sumber lagi batasi akses, API balikin error. Coba lagi beberapa saat, atau pakai tautan yang lebih bersih tanpa parameter tambahan.</p></details>
     <details><summary>Upload gambar gimana caranya?</summary><p>Klik area putus-putus di panel, pilih file dari galeri. Gambar dikompres dulu di perangkat lu sebelum dikirim, jadi cepat dan hemat kuota.</p></details>
     <details><summary>Riwayatnya disimpan di mana?</summary><p>Di localStorage browser lu, maksimal 12 entri terakhir. Nggak dikirim ke server. Bisa lu hapus kapan saja lewat tombol di panel riwayat.</p></details>
-    <details><summary>Alight Motion premium-nya legal?</summary><p>Injektornya nembak verifyPurchase resmi Alight Creative pakai token pembelian, jadi akun buyer tercatat premium di server mereka. Order ID dibuat acak biar nggak bentrok.</p></details>
   </div>
 
   <footer>
@@ -454,10 +456,26 @@
     for (const v of Object.values(o)) { const r = pickStr(v, keys, depth + 1); if (r) return r; }
     return null;
   }
+  function pickList(j) {
+    const arr = j.result || j.results || j.data || j.items;
+    if (!Array.isArray(arr) || !arr.length) return null;
+    const parts = arr.map(x => {
+      if (typeof x === 'string') return x;
+      if (x && typeof x === 'object') {
+        const head = x.title || x.name || x.link || '';
+        const body = x.snippet || x.answer || x.text || x.content || x.description || '';
+        return (head && body ? head + '\n' + body : head || body);
+      }
+      return String(x);
+    }).filter(Boolean);
+    return parts.length ? parts.join('\n\n') : null;
+  }
   function pickText(j) {
     const keys = ['result','response','answer','message','data','text','transcript','prompt','output','lyrics'];
     for (const k of keys) if (typeof j[k] === 'string') return j[k];
     for (const k of keys) if (j[k] && typeof j[k] === 'object') { const r = pickStr(j[k], keys); if (r) return r; }
+    const list = pickList(j);
+    if (list) return list;
     const r = pickStr(j, keys);
     return r || JSON.stringify(j, null, 2);
   }
@@ -668,7 +686,6 @@
 
   /* ---------- grid ---------- */
   const grid = $('#grid');
-  const amHost = $('#amHost');
   const q = $('#q');
   let cat = 'downloader';
   let open = null;
@@ -688,7 +705,7 @@
       b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       b.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
-    b.addEventListener('click', () => (t.key === 'am' ? openAm(b) : toggle(t, b)));
+    b.addEventListener('click', () => toggle(t, b));
     return b;
   }
 
@@ -733,16 +750,10 @@
 
   function close() {
     if (open) { open.card.setAttribute('aria-expanded', 'false'); if (open.panel) open.panel.remove(); open = null; }
-    amHost.hidden = true; amHost.innerHTML = '';
   }
 
   /* ---------- reopen from history ---------- */
   function reopen(key, value) {
-    if (key === 'am') {
-      const card = grid.querySelector('.card[data-key="am"]');
-      if (!card) { setCat('am'); q.value = ''; refresh(); setTimeout(() => reopen(key, value), 30); return; }
-      card.click(); return;
-    }
     const tool = BY_KEY[key];
     if (!tool) return;
     if (tool.cat !== cat) setCat(tool.cat);
@@ -836,15 +847,153 @@
     });
   }
 
+  /* ---------- local / offline tools (no backend needed) ---------- */
+  const b64encode = str => {
+    const bytes = new TextEncoder().encode(str), CH = 0x8000;
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(bin);
+  };
+  const b64decode = b64 => {
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  };
+  const rc4 = (key, data) => {
+    const S = Array.from({ length: 256 }, (_, i) => i);
+    let j = 0;
+    for (let i = 0; i < 256; i++) { j = (j + S[i] + key.charCodeAt(i % key.length)) % 256; const tmp = S[i]; S[i] = S[j]; S[j] = tmp; }
+    let a = 0, b = 0, out = '';
+    for (let i = 0; i < data.length; i++) {
+      a = (a + 1) % 256; b = (b + S[a]) % 256;
+      const tmp = S[a]; S[a] = S[b]; S[b] = tmp;
+      out += String.fromCharCode(data.charCodeAt(i) ^ S[(S[a] + S[b]) % 256]);
+    }
+    return out;
+  };
+  const fileToJpegBlob = file => new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        c.toBlob(b => b ? res(b) : rej(new Error('Gagal mengubah gambar')), 'image/jpeg', 0.92);
+      };
+      img.onerror = () => rej(new Error('Format gambar tidak didukung'));
+      img.src = fr.result;
+    };
+    fr.onerror = () => rej(new Error('Gagal membaca file'));
+    fr.readAsDataURL(file);
+  });
+  const imageToAscii = async file => {
+    const bmp = await createImageBitmap(file);
+    const w = Math.max(1, Math.min(90, bmp.width));
+    const h = Math.max(1, Math.round(bmp.height * (w / bmp.width) / 2.1));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(bmp, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data;
+    const chars = '@%#*+=-:. ';
+    let out = '';
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const l = (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255;
+        out += chars[Math.min(chars.length - 1, Math.floor((1 - l) * (chars.length - 1) + .5))];
+      }
+      out += '\n';
+    }
+    return out;
+  };
+
+  const LOCAL = {
+    b64e: async v => ({ kind: 'text', text: b64encode(v), note: 'Base64 (UTF-8)' }),
+    b64d: async v => {
+      try { return { kind: 'text', text: b64decode(v), note: 'Hasil decode' }; }
+      catch { throw new Error('Bukan Base64 yang valid'); }
+    },
+    enc: async v => ({ kind: 'text', text: b64encode(rc4('whor-rives', v)), note: 'RC4 + Base64 — ini obfuscasi, bukan enkripsi kuat' }),
+    qrcode: async v => ({ kind: 'img', name: 'qrcode.png',
+      url: 'https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=16&level=M&data=' + encodeURIComponent(v) }),
+    jpg: async (v, panel) => ({
+      kind: 'file', name: (panel._file.name || 'image').replace(/\.[^.]+$/, '') + '.jpg',
+      blob: await fileToJpegBlob(panel._file)
+    }),
+    ascii: async (v, panel) => ({ kind: 'text', text: await imageToAscii(panel._file), note: 'ASCII art · gambar otomatis di-downscale' }),
+    kurs: async v => {
+      const m = v.match(/^(?:([\d.,]+)\s*([A-Za-z]{3})|([A-Za-z]{3})\s*([\d.,]+))$/);
+      if (!m) throw new Error('Format: 100 USD atau USD 100');
+      const amount = parseFloat((m[1] || m[4]).replace(/\./g, '').replace(',', '.'));
+      const code = (m[2] || m[3]).toUpperCase();
+      const r = await fetch('https://open.er-api.com/v6/latest/USD');
+      const j = await r.json();
+      if (j.result !== 'success') throw new Error('Data kurs gagal dimuat');
+      if (!j.rates[code]) throw new Error('Mata uang "' + code + '" tidak tersedia');
+      const idr = code === 'IDR' ? amount : amount * j.rates.IDR / j.rates[code];
+      const fmt = n => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(n);
+      return { kind: 'text', text: `${fmt(amount)} ${code} = Rp ${fmt(idr)}\n\n(kurs referensi ${new Date(j.time_last_update_unix * 1000).toLocaleDateString('id-ID')})`, note: 'Kurs pasar terbuka · bukan kurs bank' };
+    },
+    tts: async v => {
+      if (!('speechSynthesis' in window)) throw new Error('Browser tidak mendukung text-to-speech');
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(v);
+      u.lang = 'id-ID';
+      speechSynthesis.speak(u);
+      return { kind: 'text', text: v, note: 'Dibulkan ke speaker (Web Speech API)' };
+    }
+  };
+
+  function runLocal(tool, panel, val) {
+    const out = $('.out', panel), go = $('[data-act="go"]', panel);
+    out.innerHTML = SKEL;
+    const label = 'Proses <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg>';
+    const copyBtn = html => {
+      out.innerHTML = html + '<div class="dl"><button class="btn ghost" data-act="copy">Salin hasil</button></div>';
+      $('[data-act="copy"]', out).addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(tool._lastText || ''); toast('Disalin'); } catch { toast('Gagal menyalin'); }
+      });
+    };
+    tool._lastText = '';
+    Promise.resolve(LOCAL[tool.key](val, panel)).then(res => {
+      if (res.kind === 'img') {
+        out.innerHTML = `<img class="bigimg" src="${esc(res.url)}" alt="hasil" loading="lazy">
+          <div class="dl"><a class="btn" href="${esc(res.url)}" target="_blank" rel="noopener" download>Unduh gambar</a>
+          <button class="btn ghost" data-act="copy">Salin tautan</button></div>`;
+        $('[data-act="copy"]', out).addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(res.url); toast('Disalin'); } catch {}
+        });
+      } else if (res.kind === 'file') {
+        const u = URL.createObjectURL(res.blob);
+        out.innerHTML = `<div class="res"><div class="meta"><h4>${esc(res.name)}</h4><div class="sub">File siap unduh · dikonversi di browser</div></div></div>
+          <div class="dl"><a class="btn" href="${u}" download="${esc(res.name)}">Unduh ${esc(res.name)}</a></div>`;
+      } else {
+        tool._lastText = res.text;
+        out.innerHTML = `<pre class="txt">${esc(res.text)}</pre>
+          ${res.note ? `<p class="hint">${esc(res.note)}</p>` : ''}
+          <div class="dl"><button class="btn ghost" data-act="copy">Salin hasil</button></div>`;
+        $('[data-act="copy"]', out).addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(res.text); toast('Disalin'); } catch { toast('Gagal menyalin'); }
+        });
+      }
+      histAdd({ key: tool.key, name: tool.name, value: (typeof val === 'string' ? val : (panel._file && panel._file.name) || ''), thumb: null });
+      go.disabled = false; go.innerHTML = label;
+    }).catch(err => {
+      out.innerHTML = `<div class="err">Gagal: ${esc(err.message)}.</div>`;
+      go.disabled = false; go.innerHTML = label;
+    });
+  }
+
   /* ---------- fetch chain ---------- */
   const PROXIES = [u => u, u => 'https://api.allorigins.win/raw?url=' + enc(u),
-    u => 'https://corsproxy.io/?' + enc(u), u => 'https://api.codetabs.com/v1/proxy?quest=' + enc(u)];
+    u => 'https://api.codetabs.com/v1/proxy?quest=' + enc(u)];
 
   async function grab(url, opts = {}) {
     let last;
     for (const p of PROXIES) {
       const ctl = new AbortController();
-      const to = setTimeout(() => ctl.abort(), opts.timeout || 40000);
+      const to = setTimeout(() => ctl.abort(), opts.timeout || 12000);
       try {
         const r = await fetch(p(url), { ...opts, signal: ctl.signal, headers: { Accept: 'application/json', ...(opts.headers || {}) } });
         clearTimeout(to);
@@ -853,7 +1002,7 @@
         try { return JSON.parse(txt); } catch { last = 'Respons bukan JSON'; }
       } catch (e) { clearTimeout(to); last = e.name === 'AbortError' ? 'Waktu habis' : 'Koneksi gagal'; }
     }
-    throw new Error(last || 'Gagal menghubungi server');
+    throw new Error((/Waktu habis|Koneksi gagal|Respons bukan JSON/.test(last || '') ? 'Server API tidak merespons (mungkin mati/terblokir)' : last));
   }
 
   const SKEL = '<div class="skel"><div class="box"></div><div class="lines"><div class="l"></div><div class="l"></div></div></div>';
@@ -870,9 +1019,12 @@
       if (tool.chat && ta) { const chat = $('.chat', panel); chat.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(val)}</div>`); }
     } else if (tool.input === 'image') {
       if (!panel._file) return;
-      go.disabled = true; go.textContent = 'Mengunggah…';
-      try { val = await uploadImage(panel._file); }
-      catch { out.innerHTML = '<div class="err">Gagal menyiapkan gambar.</div>'; go.disabled = false; go.textContent = 'Proses'; return; }
+      if (LOCAL[tool.key]) { val = panel._file; }
+      else {
+        go.disabled = true; go.textContent = 'Mengunggah…';
+        try { val = await uploadImage(panel._file); }
+        catch { out.innerHTML = '<div class="err">Gagal menyiapkan gambar.</div>'; go.disabled = false; go.textContent = 'Proses'; return; }
+      }
     } else if (tool.input === 'text') {
       val = ta.value.trim();
       if (!val) return toast('Tulis dulu');
@@ -883,6 +1035,7 @@
 
     go.disabled = true; go.textContent = 'Memproses…';
     out.innerHTML = SKEL;
+    if (LOCAL[tool.key]) { runLocal(tool, panel, val); return; }
     if (tool.chat && override == null) {
       const chat = $('.chat', panel);
       chat.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(val)}</div>`);
@@ -951,128 +1104,6 @@
     }
   }
 
-  /* ================= ALIGHT MOTION ================= */
-  const AM = {
-    API_KEY: 'AIzaSyDtG1AU22ErnQD60AzBAcaknySiz9_CEq0',
-    PRODUCT_ID: 'am.full.sub.annual.19q4',
-    TOKEN: 'mmgaobamlahbbeccfplmbkbb.AO-J1OzqG0or_GJJIx-ms8GrTm-jaglCRfhQSRPUZKpl2YspYS-oN7_94uv8RC5vQbvd_Ios2pPDStZ2n7F0hLE3FiOU7HS3R6Fquulv5xLXFECSv4ctElw',
-    SKU: 'subs',
-    FID: 'cSDnCyp3T-uwp07z3tL86T:APA91bFkmvvsHw5nnqa1SBFci-99DRsKClLiETdRrVcJjS5yBx1v_FbCb1d8WhBuea_zmwnYBktyTIzcRhN4b6uNOUur9wPc0gKXmJDoZic0LhNq5V2s0xI',
-    HEAD: { 'Content-Type': 'application/json', 'X-Android-Package': 'com.alightcreative.motion', 'X-Android-Cert': 'ECA6BF91B8715A6F810ED0BBFC65B6CD578F52A8' }
-  };
-  const BENEFITS = ['Tanpa watermark di semua ekspor', 'Ekspor sampai 4K / 2160p', 'Semua efek, preset, transisi & audio terbuka',
-    'Layer dan member tanpa batas', 'Seluruh font premium kebuka', 'Tanpa iklan, tanpa jeda',
-    'Import & ekspor project tanpa batas', 'Akses awal fitur baru'];
-
-  function openAm(card) {
-    const same = open && open.key === 'am';
-    close(); if (same) return;
-    card.setAttribute('aria-expanded', 'true');
-    open = { key: 'am', card, panel: null };
-
-    amHost.hidden = false;
-    amHost.innerHTML = `<div class="amwrap">
-      <div class="panel-head"><b>Alight Motion <span>// premium injector</span></b>
-        <button class="close" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <div class="steps"><div class="step-dot on"></div><div class="step-dot"></div></div>
-      <div class="amgrid">
-        <div>
-          <div class="col-lbl">Langkah 1 · <b>kirim verifikasi</b></div>
-          <div class="field"><input id="amEmail" type="email" placeholder="email buyer" autocomplete="off" spellcheck="false">
-            <button class="btn" id="amSend">Kirim <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>
-          <p class="hint">Magic link dikirim ke email buyer. Minta buyer buka inbox, tekan tombol verifikasinya, lalu salin URL firebase-nya.</p>
-          <div id="amStep2" hidden style="margin-top:14px">
-            <div class="col-lbl">Langkah 2 · <b>inject premium</b></div>
-            <div class="field" style="margin-bottom:6px"><input id="amPrefix" placeholder="prefix order id" value="WHOR-VIP-0000-" spellcheck="false"></div>
-            <div class="field"><input id="amLink" placeholder="tempel URL verifikasi di sini" spellcheck="false">
-              <button class="btn" id="amGo">Inject <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></button></div>
-          </div>
-          <div class="log" id="amLog"></div>
-          <div class="field" style="margin-top:12px"><button class="btn ghost" id="amReset">Reset</button></div>
-        </div>
-        <div>
-          <div class="col-lbl">Yang didapat buyer</div>
-          <div class="benefits">${BENEFITS.map(b => `<div class="benefit"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>${b}</span></div>`).join('')}</div>
-          <p class="am-note">Lisensi resmi lewat verifyPurchase Alight Creative. Order ID dibuat acak tiap inject, jadi nggak ada bentrok. Token aktif s/d <b>Juli 2027</b>.</p>
-        </div>
-      </div></div>`;
-
-    amHost.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-    const log = $('#amLog');
-    const show = (txt, cls = 'warn') => { log.className = 'log show ' + cls; log.textContent = txt; };
-    $('#amEmail').focus();
-    $('.close', amHost).addEventListener('click', close);
-    $('#amReset').addEventListener('click', close);
-
-    const extractOob = full => {
-      if (!full) return null;
-      try {
-        let s = full.replace(/&amp;/g, '&');
-        try { s = decodeURIComponent(s); } catch {}
-        try {
-          const u = new URL(s);
-          let c = u.searchParams.get('oobCode');
-          if (!c) {
-            const n = u.searchParams.get('link') || u.searchParams.get('q') || u.searchParams.get('url');
-            if (n) c = new URL(n).searchParams.get('oobCode');
-          }
-          if (c) return c.replace(/[^a-zA-Z0-9_-]/g, '');
-        } catch {}
-        const m = s.match(/oobCode=([a-zA-Z0-9_-]+)/i);
-        return m ? m[1] : null;
-      } catch { return null; }
-    };
-
-    $('#amSend').addEventListener('click', async () => {
-      const email = $('#amEmail').value.trim();
-      if (!email.includes('@')) return show('Format email buyer nggak valid.', 'bad');
-      show('Menghubungi server Alight Motion & mengirim magic link…');
-      try {
-        await grab(`https://www.googleapis.com/identitytoolkit/v3/relyingparty/createAuthUri?key=${AM.API_KEY}`,
-          { method: 'POST', headers: AM.HEAD, body: JSON.stringify({ identifier: email, continueUri: 'http://localhost' }), timeout: 30000 });
-        const r = await grab(`https://www.googleapis.com/identitytoolkit/v3/relyingparty/getOobConfirmationCode?key=${AM.API_KEY}`,
-          { method: 'POST', headers: AM.HEAD, body: JSON.stringify({
-            requestType: 6, email, androidInstallApp: true, canHandleCodeInApp: true,
-            continueUrl: 'https://alightcreative.com?ui_sid=0366624874&ui_sd=0',
-            iosBundleId: 'com.alightcreative.motion', androidPackageName: 'com.alightcreative.motion',
-            androidMinimumVersion: '585', clientType: 'CLIENT_TYPE_ANDROID'
-          }), timeout: 30000 });
-        if (r.error) return show('Gagal kirim email: ' + (r.error.message || JSON.stringify(r.error)), 'bad');
-        show('Magic link terkirim ke ' + email + '.\nLanjut langkah 2 setelah buyer kirim URL verifikasinya.', 'good');
-        amHost.querySelectorAll('.step-dot')[1].classList.add('on');
-        $('#amStep2').hidden = false;
-        $('#amLink').focus();
-      } catch (e) { show('Koneksi gagal: ' + e.message, 'bad'); }
-    });
-
-    $('#amGo').addEventListener('click', async () => {
-      const email = $('#amEmail').value.trim();
-      const raw = $('#amLink').value.trim();
-      const prefix = $('#amPrefix').value.trim() || 'WHOR-VIP-0000-';
-      const oob = extractOob(raw);
-      if (!email.includes('@')) return show('Email buyer kosong.', 'bad');
-      if (!oob) return show('URL verifikasi nggak valid atau oobCode-nya hilang/kedaluwarsa.', 'bad');
-      show('Validasi oobCode & autentikasi akun buyer…');
-      try {
-        const si = await grab(`https://www.googleapis.com/identitytoolkit/v3/relyingparty/emailLinkSignin?key=${AM.API_KEY}`,
-          { method: 'POST', headers: AM.HEAD, body: JSON.stringify({ email, oobCode: oob, clientType: 'CLIENT_TYPE_ANDROID' }), timeout: 30000 });
-        if (si.error) throw new Error(si.error.message || JSON.stringify(si.error));
-        show('Autentikasi berhasil. Menyuntik lisensi premium…');
-        const orderId = prefix + Math.floor(Math.random() * 90000 + 10000);
-        const pr = await grab('https://us-central1-alight-creative.cloudfunctions.net/verifyPurchase',
-          { method: 'POST', timeout: 40000, headers: {
-              authorization: 'Bearer ' + si.idToken,
-              'firebase-instance-id-token': AM.FID,
-              'content-type': 'application/json; charset=utf-8'
-            }, body: JSON.stringify({ data: { productId: AM.PRODUCT_ID, token: AM.TOKEN, skuType: AM.SKU, orderId } }) });
-        if (pr.error && pr.error.status && pr.error.status !== 'OK') throw new Error(JSON.stringify(pr.error));
-        show(`BERHASIL.\n${email} sekarang PREMIUM.\nOrder ID: ${orderId}`, 'good');
-        histAdd({ key: 'am', name: 'Alight Motion', value: email, thumb: null });
-      } catch (e) { show('Inject gagal: ' + e.message, 'bad'); }
-    });
-  }
-
   /* ---------- init ---------- */
   q.addEventListener('input', refresh);
 
@@ -1083,8 +1114,21 @@
 
   $('#st-tool').textContent = TOOLS.length;
   document.querySelectorAll('.tab i').forEach(i => {
-    i.textContent = i.dataset.c === 'am' ? '1' : String(TOOLS.filter(t => t.cat === i.dataset.c).length).padStart(2, '0');
+    i.textContent = String(TOOLS.filter(t => t.cat === i.dataset.c).length).padStart(2, '0');
   });
+
+  (async () => {
+    const up = u => new Promise(res => {
+      const c = new AbortController(), t = setTimeout(() => { c.abort(); res(false); }, 6000);
+      fetch(u, { signal: c.signal, cache: 'no-store' }).then(r => { clearTimeout(t); res(r.status < 500 && r.status !== 530); })
+        .catch(() => { clearTimeout(t); res(false); });
+    });
+    const [nUp, kUp] = await Promise.all([up(N), up(K)]);
+    const b = $('#apiWarn');
+    if (!nUp && !kUp) { b.hidden = false; b.innerHTML = '<b>Semua server API sedang down.</b> Tools sisi browser (QR, Base64, PNG→JPG, ASCII, TTS, kurs, Wikipedia) tetap jalan.'; }
+    else if (!kUp) { b.hidden = false; b.innerHTML = '<b>Server API Ikyy (ikyyxd.my.id) sedang mati.</b> Downloader YouTube/Facebook/TikTok/Terabox/dll. akan error — ini di sisi server, bukan input lu. Tools lokal dan jalur NexaDev tetap jalan.'; }
+    else if (!nUp) { b.hidden = false; b.innerHTML = '<b>Server API NexaDev (nexadev.my.id) sedang mati.</b> Beberapa downloader berbasis NexaDev akan error.'; }
+  })();
 
   renderHist();
   refresh();
