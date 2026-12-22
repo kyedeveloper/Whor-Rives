@@ -1554,7 +1554,7 @@ async function doRegister(u, p) {
   if (p.length < 6) return 'Password minimal 6 karakter.';
   const k = u.toLowerCase();
   if (k === 'zundev') return 'Username itu dipakai akun dev.';
-  const r = await apiReq('/auth?action=register', {
+  const r = await apiReq('/api/auth?action=register', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username: u, password: p })
   });
@@ -1573,7 +1573,7 @@ async function doRegister(u, p) {
 }
 async function doLogin(u, p) {
   const k = u.trim().toLowerCase();
-  const r = await apiReq('/auth?action=login', {
+  const r = await apiReq('/api/auth?action=login', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username: u, password: p })
   });
@@ -1860,7 +1860,7 @@ if (document.getElementById('view-profile') && !document.getElementById('view-pr
 
 (async function bootServer() {
   try {
-    const r = await apiReq('/auth?action=me');
+    const r = await apiReq('/api/auth?action=me');
     if (r.status === 200 && r.data.user) {
       serverMode = true;
       const k = r.data.user.username.toLowerCase();
