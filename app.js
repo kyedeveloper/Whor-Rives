@@ -1873,6 +1873,11 @@ if (document.getElementById('view-profile') && !document.getElementById('view-pr
 })();
 
 (function heroCta() {
+  const rows = document.getElementById('hiRows');
+  if (rows) {
+    rows.innerHTML = TOOLS.slice(0, 8).map((t, i) => '<button class="hi-row" data-open="' + t.id + '"><span>' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(t.name) + '</b><em>' + esc((CATS.find(c => c.id === t.cat) || {}).name || t.cat) + '</em></button>').join('');
+    rows.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openTool(b.dataset.open));
+  }
   const a = document.getElementById('heroTools'); if (a) a.onclick = () => { showView('tools'); const c = document.getElementById('cats'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   const b = document.getElementById('heroProf'); if (b) b.onclick = () => showView('profile');
   const c = document.getElementById('profChip'); if (c) c.onclick = () => showView('profile');
