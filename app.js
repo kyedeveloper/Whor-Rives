@@ -1330,22 +1330,24 @@ buildCats(); renderChips(); renderGrid(); renderRecent();
 /* ---------- tabs, pengaturan, masukan ---------- */
 const OWNER_EMAIL = 'gediken04@gmail.com';
 const SETTINGS_KEY = 'wr-settings', FB_KEY = 'wr-feedback';
-const DEF_SETTINGS = { theme: 'system', accent: '#c9f74a', density: 'comfort', motion: true };
+const DEF_SETTINGS = { theme: 'system', accent: '#ffffff', density: 'comfort', motion: true };
 const lGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const lSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const settings = Object.assign({}, DEF_SETTINGS, lGet(SETTINGS_KEY, {}));
 const mqDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
-const ACCENTS = ['#c9f74a', '#8b7bff', '#38bdf8', '#fbbf24', '#f472b6', '#fb923c'];
-const ACCENT_FG = { '#c9f74a': '#0a0c10', '#8b7bff': '#0a0c10', '#38bdf8': '#04121a', '#fbbf24': '#1a1200', '#f472b6': '#1a0812', '#fb923c': '#1a0d04' };
-const ACCENT_NAME = { '#c9f74a': 'Lime', '#8b7bff': 'Violet', '#38bdf8': 'Biru', '#fbbf24': 'Kuning', '#f472b6': 'Pink', '#fb923c': 'Oranye' };
+const ACCENTS = ['#000000', '#ffffff'];
+const ACCENT_FG = { '#000000': '#ffffff', '#ffffff': '#08090d' };
+const ACCENT_NAME = { '#000000': 'Hitam', '#ffffff': 'Putih' };
 
 function applySettings(sync) {
   const th = settings.theme === 'system' ? (mqDark.matches ? 'dark' : 'light') : settings.theme;
   document.documentElement.dataset.theme = th;
+  const accent = th === 'light' ? '#000000' : '#ffffff';
+  settings.accent = accent;
   const st = document.documentElement.style;
-  st.setProperty('--acc', settings.accent);
-  st.setProperty('--acc-fg', ACCENT_FG[settings.accent] || '#0a0c10');
-  st.setProperty('--acc-text', settings.accent);
+  st.setProperty('--acc', accent);
+  st.setProperty('--acc-fg', ACCENT_FG[accent] || '#08090d');
+  st.setProperty('--acc-text', th === 'light' ? '#3a3a3a' : '#e2e2e2');
   document.body.classList.toggle('no-motion', !settings.motion);
   document.body.classList.toggle('dense', settings.density === 'compact');
   if (sync !== false) syncSettingsUI();
