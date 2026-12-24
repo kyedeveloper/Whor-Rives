@@ -1,4 +1,5 @@
 import { lpush, lrange, kvConfigured } from '../lib/kv.js';
+import { adminConfigured, adminCheck } from '../lib/admin.js';
 
 const TYPES = new Set(['umum', 'bug', 'ide', 'pujian']);
 const _rl = new Map();
@@ -34,9 +35,8 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const key = (req.query && req.query.key) || req.headers['x-admin-key'] || '';
-    const admin = process.env.ADMIN_KEY || '';
-    if (!admin) return res.status(503).json({ error: 'ADMIN_KEY belum diset di env' });
-    if (String(key) !== admin) return res.status(401).json({ error: 'Key admin salah' });
+    if (!(await adminConfigured())) return res.status(503).json({ error: 'Admin belum diatur. Buka /admin.html untuk setup.' });
+    if (!(await adminCheck(key))) return res.status(401).json({ error: 'Key admin salah' });
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 50));
     const items = await lrange('feedback', 0, limit - 1);
     return res.status(200).json({ count: items.length, items });

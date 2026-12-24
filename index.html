@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Whor'Rives — warung tool online</title>
-<meta name="description" content="Whor'Rives: 161+ tool gratis buat kerja, ngonten, dan iseng. Profil lu, level, streak, fav, postingan — semua satu klik.">
+<meta name="description" content="Whor'Rives: 174 tool gratis buat kerja, ngonten, dan iseng. Profil lu, level, streak, favorit, postingan — semua satu klik.">
 <meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c9f74a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%230b0c10'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,13 +49,13 @@
       <button class="nav-btn on" data-view="tools"><i data-ico="home"></i><span>Jelajah</span><kbd>H</kbd></button>
       <button class="nav-btn" data-view="profile"><i data-ico="user"></i><span>Profil</span></button>
       <button class="nav-btn" data-view="settings"><i data-ico="sliders"></i><span>Setelan</span></button>
-      <button class="nav-btn" data-view="about"><i>✦</i><span>Tentang</span></button>
+      <button class="nav-btn" data-view="about"><i data-ico="sparkle"></i><span>Tentang</span></button>
     </nav>
 
     <div class="sb-t">Kategori</div>
     <div class="cats" id="cats"></div>
 
-    <div class="sb-foot"><span>© Whor'Rives</span><i></i><span>v3.0</span></div>
+    <div class="sb-foot"><a href="/api-docs.html">API</a><i></i><a href="/admin.html">Admin</a><i></i><span>v1.3.0</span></div>
   </aside>
 
   <!-- main -->
@@ -125,16 +125,16 @@
       <!-- ===== PROFILE ===== -->
       <section class="view" id="view-profile" hidden>
         <div class="pf-cover" id="pfCover">
-          <span class="pf-cover-tag">✦ Whor'Rives</span>
-          <button class="btn ghost sm" type="button" id="pfCoverBtn">▣ Ganti cover</button>
+          <span class="pf-cover-tag">Whor'Rives · Profil</span>
+          <button class="btn ghost sm" type="button" id="pfCoverBtn">Ganti cover</button>
         </div>
 
         <div class="pf-bar">
           <div class="pf-av" id="pfAv">T</div>
           <div class="pf-acts">
-            <button class="btn solid sm" type="button" id="pfEditBtn">✎ Edit profil</button>
+            <button class="btn solid sm" type="button" id="pfEditBtn">Edit profil</button>
             <button class="btn ghost sm" type="button" id="pfAccBtn">Masuk</button>
-            <button class="btn ghost sm" type="button" id="pfShareBtn">↗ Bagikan</button>
+            <button class="btn ghost sm" type="button" id="pfShareBtn">Bagikan</button>
           </div>
         </div>
 
@@ -148,13 +148,13 @@
         <!-- edit panel -->
         <div class="pf-panel" id="pfEdit" hidden>
           <div class="pcard">
-            <h3>✎ Edit profil</h3>
+            <h3>Edit profil</h3>
             <div class="form-grid">
               <label class="fld"><span>Nama tampilan</span><input id="pfNameIn" maxlength="32" placeholder="Nama lu" autocomplete="off"></label>
               <label class="fld"><span>Bio</span><textarea id="pfBioIn" rows="3" maxlength="160" placeholder="Ceritain tool favorit lu…"></textarea></label>
             </div>
             <div class="row-actions">
-              <label class="btn" style="cursor:pointer">▣ Ganti avatar<input type="file" id="pfAvIn" accept="image/*" hidden></label>
+              <label class="btn" style="cursor:pointer">Ganti avatar<input type="file" id="pfAvIn" accept="image/*" hidden></label>
               <button class="btn" type="button" id="pfCoverReset">Hapus cover</button>
               <button class="btn solid" type="button" id="pfSave">Simpan</button>
               <button class="btn ghost" type="button" id="pfEditCancel">Batal</button>
@@ -184,88 +184,151 @@
         <div class="pcard week-card" id="pfWeek"></div>
 
         <div class="pf-links" id="pfLinks">
-          <button class="on" type="button" data-ptab="pins">⊙ Disematkan</button>
-          <button type="button" data-ptab="posts">✎ Postingan</button>
-          <button type="button" data-ptab="badges">♛ Lencana</button>
-          <button type="button" data-ptab="activity">▴ Aktivitas</button>
+          <button class="on" type="button" data-ptab="pins">Disematkan</button>
+          <button type="button" data-ptab="posts">Postingan</button>
+          <button type="button" data-ptab="badges">Lencana</button>
+          <button type="button" data-ptab="activity">Aktivitas</button>
         </div>
         <div class="pf-tab" id="pfTab"></div>
       </section>
 
-      <!-- ===== SETTINGS ===== -->
-      <section class="view" id="view-settings" hidden>
+<!-- ===== SETTINGS ===== -->
+      <section class="view settings-view" id="view-settings" hidden>
         <div class="settings-head">
           <div class="eyebrow"><i></i>Setelan</div>
-          <h1>Sesuaikan tampilan &amp; kirim masukan.</h1>
-          <p class="lead">Tema, warna aksen, kepadatan, dan animasi bisa diubah kapan saja. Semua tersimpan di browser ini.</p>
+          <h1>Simpel, cukup yang perlu.</h1>
+          <p class="lead">Tema, warna, dan kepadatan tampilan. Semua tersimpan di browser ini, langsung kepakai tanpa reload.</p>
         </div>
-        <div class="pgrid">
-          <div class="pcard">
-            <h3>◐ Tampilan</h3>
-            <div class="setting"><div>Tema<small>Ikuti sistem, terang, atau gelap</small></div><div class="seg" data-theme-seg><button type="button" data-v="system">Sistem</button><button type="button" data-v="light">Terang</button><button type="button" data-v="dark">Gelap</button></div></div>
-            <div class="setting"><div>Warna aksen<small>Tombol, fokus, dan highlight</small></div><div class="swatches" id="swatches"></div></div>
-            <div class="setting"><div>Kepadatan<small>Kartu rapi atau lebih lega</small></div><div class="seg" data-density-seg><button type="button" data-v="comfort">Lega</button><button type="button" data-v="compact">Rapi</button></div></div>
-            <div class="setting"><div>Animasi<small>Matikan kalau HP terasa berat</small></div><div class="seg" data-motion-seg><button type="button" data-v="1">Nyala</button><button type="button" data-v="0">Mati</button></div></div>
-            <div class="row-actions"><button class="btn" type="button" id="resetView">Kembalikan default</button></div>
-          </div>
-
-          <div class="pcard">
-            <h3>▤ Data di perangkat</h3>
-            <p id="dataInfo" class="muted">—</p>
-            <div class="row-actions">
-              <button class="btn" type="button" id="exportData">Ekspor JSON</button>
-              <label class="btn solid" style="display:inline-block;cursor:pointer">Impor<input type="file" id="importData" accept="application/json" hidden></label>
-              <button class="btn" type="button" id="clearData">Hapus riwayat &amp; masukan</button>
+        <div class="set-wrap">
+          <div class="pcard set-card">
+            <div class="set-card-head"><h3>Tampilan</h3><span class="set-badge">Langsung</span></div>
+            <div class="setting">
+              <div class="set-label">Tema<small>Ikuti sistem, terang, atau gelap</small></div>
+              <div class="seg" data-theme-seg><button type="button" data-v="system">Sistem</button><button type="button" data-v="light">Terang</button><button type="button" data-v="dark">Gelap</button></div>
             </div>
-            <p class="muted" style="margin-top:10px">Catatan, to-do, dan masukan tersimpan di browser ini (localStorage), bukan di server.</p>
+            <div class="setting">
+              <div class="set-label">Warna aksen<small>Tombol, fokus, dan highlight</small></div>
+              <div class="swatches" id="swatches"></div>
+            </div>
+            <div class="setting">
+              <div class="set-label">Kepadatan<small>Kartu rapi atau lebih lega</small></div>
+              <div class="seg" data-density-seg><button type="button" data-v="comfort">Lega</button><button type="button" data-v="compact">Rapi</button></div>
+            </div>
+            <div class="setting">
+              <div class="set-label">Animasi<small>Matikan kalau HP terasa berat</small></div>
+              <div class="seg" data-motion-seg><button type="button" data-v="1">Nyala</button><button type="button" data-v="0">Mati</button></div>
+            </div>
+            <div class="row-actions"><button class="btn ghost" type="button" id="resetView">Kembalikan default</button></div>
           </div>
 
-          <div class="pcard span2">
-            <h3>✉ Masukan &amp; request fitur</h3>
-            <p class="muted" style="margin-bottom:10px">Ceritakan yang perlu diperbaiki atau ditambahkan. Masukan disimpan di browser ini; pakai <b>Salin laporan</b> lalu kirim ke owner, atau <b>Kirim lewat email</b> ke <span id="ownerMail">alamat owner</span>.</p>
-            <div class="form-grid">
+          <div class="pcard set-card">
+            <div class="set-card-head"><h3>Data di perangkat</h3><span class="set-badge">Lokal</span></div>
+            <p id="dataInfo" class="set-info">—</p>
+            <div class="row-actions">
+              <button class="btn solid" type="button" id="exportData">Ekspor JSON</button>
+              <label class="btn" style="display:inline-block;cursor:pointer">Impor<input type="file" id="importData" accept="application/json" hidden></label>
+              <button class="btn ghost" type="button" id="clearData">Bersihkan riwayat</button>
+            </div>
+            <p class="set-foot">Catatan, to-do, setelan, dan profil tamu ada di localStorage browser lu. Bukan di server.</p>
+          </div>
+
+          <div class="pcard set-card">
+            <div class="set-card-head"><h3>Masukan &amp; request</h3><span class="set-badge">Pribadi</span></div>
+            <p class="set-info">Ada yang perlu diperbaiki atau ditambah? Tulis di sini. Tersimpan di browser ini; pakai salin atau email kalau mau kirim ke owner (<span id="ownerMail">owner</span>).</p>
+            <div class="form-grid fb-grid">
               <label class="fld"><span>Jenis</span><select id="fbType"><option>Masukan</option><option>Request fitur</option><option>Laporan bug</option></select></label>
-              <label class="fld"><span>Pesan</span><textarea id="fbMsg" rows="4" placeholder="Contoh: tolong tambah tool konversi suhu, atau perbaiki tombol unduh di TikTok"></textarea></label>
+              <label class="fld"><span>Pesan</span><textarea id="fbMsg" rows="3" placeholder="Contoh: tambah tool konversi suhu, atau perbaiki tombol unduh"></textarea></label>
             </div>
             <div class="row-actions">
-              <button class="btn solid" type="button" id="fbSend">Simpan masukan</button>
+              <button class="btn solid" type="button" id="fbSend">Simpan</button>
               <button class="btn" type="button" id="fbCopy">Salin laporan</button>
-              <button class="btn" type="button" id="fbMail">Kirim lewat email</button>
+              <button class="btn ghost" type="button" id="fbMail">Kirim lewat email</button>
             </div>
             <div class="fb-list" id="fbList"></div>
+          </div>
+
+          <div class="set-links">
+            <a class="set-link" href="/api-docs.html"><b>API publik</b><small>Dokumentasi &amp; playground REST API</small><span>→</span></a>
+            <a class="set-link" href="/admin.html"><b>Panel admin</b><small>Feedback masuk &amp; key admin</small><span>→</span></a>
           </div>
         </div>
       </section>
 
       <!-- ===== ABOUT ===== -->
-      <section class="view" id="view-about" hidden>
-        <div class="settings-head">
-          <div class="eyebrow"><i></i>Tentang</div>
-          <h1>Warung tool online, gratis, tanpa ribet.</h1>
-          <p class="lead">Whor'Rives dikumpulin buat lu yang males buka 10 tab cuma buat ngitung, bersihin teks, atau download video. Semua tool dipanggil dari API publik gratis dan jalan langsung di browser.</p>
+      <section class="view about-view" id="view-about" hidden>
+        <div class="ab-hero">
+          <canvas id="abCanvas" aria-hidden="true"></canvas>
+          <div class="ab-glow" aria-hidden="true"></div>
+          <div class="ab-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ab-hero-in">
+            <div class="eyebrow"><i></i>Tentang Whor'Rives</div>
+            <h1>Warung tool online, <em>gratis,</em> tanpa ribet.</h1>
+            <p class="lead">Satu tempat buat ngitung, bersihin teks, edit gambar, atau unduh video. Semua jalan di browser, hasilnya bisa langsung disalin.</p>
+            <div class="ab-hero-cta">
+              <a class="btn solid" href="/api-docs.html">Dokumentasi API</a>
+              <button class="btn ghost" type="button" data-view="tools">Jelajahi tool</button>
+            </div>
+            <div class="ab-live" id="abLive"><span class="ab-dot"></span><span id="abLiveText">Menyambung ke runtime…</span></div>
+          </div>
         </div>
-        <div class="pgrid">
-          <div class="pcard">
-            <h3>✦ Yang ada di sini</h3>
-            <div class="about-list" id="aboutStats"></div>
-          </div>
-          <div class="pcard">
-            <h3>◇ Kategori</h3>
-            <div class="about-cats" id="aboutCats"></div>
-          </div>
-          <div class="pcard span2" id="keysCard">
-            <h3>⌨ Pintasan cepat</h3>
-            <div class="keys">
-              <div><kbd>/</kbd><span>Cari tool dari mana aja</span></div>
-              <div><kbd>Ctrl K</kbd><span>Buka command palette</span></div>
-              <div><kbd>Ctrl ↵</kbd><span>Jalankan tool di panel</span></div>
-              <div><kbd>Esc</kbd><span>Tutup panel atau palette</span></div>
-              <div><kbd>?</kbd><span>Buka daftar pintasan ini</span></div>
+
+        <div class="ab-metrics" id="aboutStats"></div>
+
+        <div class="ab-grid">
+          <div class="pcard ab-runtime" id="rtCard">
+            <div class="set-card-head"><h3>Runtime &amp; server</h3><span class="set-badge" id="rtBadge">live</span></div>
+            <div class="ab-rt" id="rtBody">
+              <div class="sk sk1"></div><div class="sk sk2"></div><div class="sk sk3"></div><div class="sk sk4"></div>
+            </div>
+            <div class="ab-rt-foot">
+              <button class="btn ghost sm" type="button" id="rtPing">Cek ulang</button>
+              <span class="muted" id="rtNote">Data dari /api/health</span>
             </div>
           </div>
-          <div class="pcard span2">
-            <h3>▴ Privasi &amp; catatan</h3>
-            <p class="muted">Catatan, to-do, setelan, dan profil tamu disimpan di localStorage browser lu. Kalau login, profil (bio, post, XP, fav) disinkron ke server Whor'Rives. Tool yang manggil API pihak ketiga bakal ngirim input ke layanan tersebut (misal Open-Meteo buat cuaca). Password di-hash sebelum disimpan.</p>
+          <div class="pcard">
+            <div class="set-card-head"><h3>Kategori</h3><span class="set-badge" id="abCatCount">—</span></div>
+            <div class="ab-bars" id="aboutCats"></div>
+          </div>
+        </div>
+
+        <div class="pcard ab-arch">
+          <div class="set-card-head"><h3>Cara kerja</h3><span class="set-badge">static + edge</span></div>
+          <div class="ab-flow">
+            <div class="ab-node"><b>Browser</b><small>HTML · CSS · JS</small></div>
+            <div class="ab-wire"><i></i></div>
+            <div class="ab-node"><b>Edge API</b><small>/api/* serverless</small></div>
+            <div class="ab-wire"><i></i></div>
+            <div class="ab-node"><b>KV / Cache</b><small>profil · feedback</small></div>
+          </div>
+          <div class="ab-flow-note"><span id="abFlowNote">Tool lokal jalan tanpa jaringan; tool API manggil layanan publik langsung dari browser.</span></div>
+        </div>
+
+        <div class="ab-marquee" aria-hidden="true"><div class="ab-marquee-track" id="abMarquee"></div></div>
+
+        <div class="pcard" id="keysCard">
+          <div class="set-card-head"><h3>Pintasan cepat</h3><span class="set-badge">keyboard</span></div>
+          <div class="keys">
+            <div><kbd>/</kbd><span>Cari tool dari mana aja</span></div>
+            <div><kbd>Ctrl K</kbd><span>Buka command palette</span></div>
+            <div><kbd>Ctrl ↵</kbd><span>Jalankan tool di panel</span></div>
+            <div><kbd>Esc</kbd><span>Tutup panel atau palette</span></div>
+            <div><kbd>?</kbd><span>Buka daftar pintasan ini</span></div>
+          </div>
+        </div>
+
+        <div class="pgrid ab-bottom">
+          <div class="pcard">
+            <div class="set-card-head"><h3>API &amp; admin</h3></div>
+            <p class="set-info">Whor'Rives bisa dipakai dari luar lewat REST API: katalog tool, operasi teks, akun, sampai info runtime.</p>
+            <div class="row-actions">
+              <a class="btn solid" href="/api-docs.html">Buka API Docs</a>
+              <a class="btn" href="/admin.html">Panel admin</a>
+              <a class="btn ghost" href="/api/health" target="_blank" rel="noopener">Cek /api/health ↗</a>
+            </div>
+          </div>
+          <div class="pcard">
+            <div class="set-card-head"><h3>Privasi &amp; catatan</h3></div>
+            <p class="set-info">Catatan, to-do, setelan, dan profil tamu disimpan di localStorage browser lu. Kalau login, profil (bio, post, XP, favorit) disinkron ke server. Tool yang manggil API pihak ketiga ngirim input ke layanan tersebut. Password di-hash sebelum disimpan.</p>
             <div class="row-actions">
               <a class="btn" href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">Sumber API publik ↗</a>
               <button class="btn ghost" type="button" data-view="settings">Buka setelan</button>
@@ -274,9 +337,9 @@
         </div>
       </section>
 
-      <footer class="foot">
-        <span>Whor'Rives — toolbox keyless · <span id="ftCount">0</span> tool</span>
-        <span>Dibikin buat yang suka klik-klik ✦</span>
+            <footer class="foot">
+        <span>Whor'Rives — toolbox keyless · <span id="ftCount">0</span> tool · <a href="/api-docs.html">API</a> · <a href="/admin.html">Admin</a></span>
+        <span>Dibikin buat yang suka klik-klik</span>
       </footer>
     </main>
   </div>
@@ -288,7 +351,7 @@
   <button type="button" data-palette><i class="bn-search">⌕</i><span>Cari</span></button>
   <button type="button" data-view="profile"><i data-ico="user"></i><span>Profil</span></button>
   <button type="button" data-view="settings"><i data-ico="sliders"></i><span>Setelan</span></button>
-  <button type="button" data-view="about"><i>✦</i><span>Tentang</span></button>
+  <button type="button" data-view="about"><i data-ico="sparkle"></i><span>Tentang</span></button>
 </nav>
 
 <!-- floating buttons -->

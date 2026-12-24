@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>API Docs — Whor-Rives</title>
+<meta name="description" content="REST API publik Whor-Rives: katalog tool, utilitas teks, akun, feedback, runtime.">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--bg:#06080b;--panel:#0d1219;--panel2:#111823;--line:#1d2735;--text:#eef2f6;--muted:#8b99ab;--accent:#c9f74a;--blue:#7dd3fc;--violet:#c4b5fd;--radius:16px;--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1100px 520px at 90% -5%,rgba(201,247,74,.10),transparent 60%),radial-gradient(800px 420px at 0% 10%,rgba(139,123,255,.08),transparent 60%),var(--bg);color:var(--text);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:22px 16px 70px}
+a{color:var(--accent);text-decoration:none}
+code,pre{font-family:var(--mono)}
+.wrap{max-width:1060px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:#0a0f05;font-family:var(--mono);font-size:12px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);background:rgba(13,18,25,.7)}
+.hero{padding:8px 0 30px;position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow i{width:22px;height:1px;background:var(--accent);display:inline-block}
+h1{font-size:clamp(34px,7vw,62px);line-height:.98;letter-spacing:-.045em;margin:0 0 18px;font-weight:760;text-wrap:balance}
+h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--accent)}
+.sub{color:var(--muted);font-size:16px;max-width:58ch;margin:0 0 24px;text-wrap:pretty}
+.basebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px;max-width:560px}
+.basebox code{color:var(--accent);font-size:13.5px;flex:1;overflow-wrap:anywhere;min-width:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;transition:transform .15s,filter .15s,background .15s}
+button:active{transform:translateY(1px)}
+.btn{background:var(--accent);color:#0a0f05;font-weight:750;padding:10px 15px;font-size:13.5px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.sm{padding:7px 11px;font-size:12.5px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:40px 0 14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.ep{background:linear-gradient(180deg,var(--panel),rgba(13,18,25,.8));border:1px solid var(--line);border-radius:15px;padding:15px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;animation:rise .5s both}
+.ep:hover{border-color:#2a3a4f}
+.m{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px;letter-spacing:.04em}
+.m.GET{background:rgba(201,247,74,.12);color:var(--accent)}
+.m.POST{background:rgba(139,123,255,.15);color:var(--violet)}
+.ep .path{font-family:var(--mono);font-size:13.5px;color:var(--text);overflow-wrap:anywhere}
+.ep .desc{color:var(--muted);font-size:13px;margin-top:3px}
+.ep .auth{font-size:11px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+.grid{display:grid;gap:10px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h3{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+.panel p.hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+label{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;font-size:14px}
+textarea{font-family:var(--mono);font-size:13px;min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:rgba(201,247,74,.55);box-shadow:0 0 0 3px rgba(201,247,74,.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1;min-width:150px}
+.out{margin-top:14px;background:#080c11;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;color:#cbd5e1;min-height:52px}
+.out .k{color:#9adcff}.out .s{color:#c9f74a}.out .n{color:#fbbf24}.out .b{color:#c4b5fd}
+.out.flash{animation:flash .5s}
+@keyframes flash{from{background:rgba(201,247,74,.12)}to{background:#080c11}}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.op-chip{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:all .15s}
+.op-chip:hover,.op-chip.on{border-color:rgba(201,247,74,.5);color:var(--accent)}
+.note{display:flex;gap:10px;align-items:flex-start;background:rgba(201,247,74,.06);border:1px solid rgba(201,247,74,.2);border-radius:13px;padding:13px 15px;font-size:13.5px;color:#dbe7c4;margin-top:14px}
+.note b{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}.ep{grid-template-columns:auto 1fr;gap:10px}.ep .ep-act{grid-column:1/-1}.ep .ep-act .btn{width:100%}body{padding:18px 13px 56px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">WR</span>Whor-Rives <span class="pill">API v1.3.0</span></div>
+    <div class="row" style="gap:8px">
+      <a class="pill" href="/">← Beranda</a>
+      <a class="pill" href="/admin.html">Admin</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><i></i>REST API publik</div>
+    <h1>Semua tool, satu <em>endpoint.</em></h1>
+    <p class="sub">Whor-Rives bisa dipakai dari mana aja: katalog tool, utilitas teks &amp; hash, akun, feedback, sampai info runtime server. Semua balikin JSON, bebas CORS.</p>
+    <div class="basebox"><code id="baseUrl">https://whor-rives.vercel.app</code><button class="btn ghost sm" id="copyBase">Copy</button></div>
+  </section>
+
+  <h2>Playground</h2>
+  <div class="panel">
+    <h3>Coba <code>/api/run</code> langsung</h3>
+    <p class="hint">Pilih operasi, isi input, tekan Jalankan. Request asli dikirim ke <code>/api/run</code>.</p>
+    <div class="row">
+      <div style="flex:0 1 190px"><label for="op">Operasi</label><select id="op"></select></div>
+      <div><label for="opInput">Input</label><input id="opInput" value="Whor-Rives" placeholder="Teks yang mau diproses"></div>
+      <div style="flex:0 0 auto"><button class="btn" id="runBtn">Jalankan →</button></div>
+    </div>
+    <div class="ops" id="ops"></div>
+    <div class="out" id="runOut">// hasil muncul di sini</div>
+  </div>
+
+  <h2>Endpoint</h2>
+  <div class="grid" id="eps"><div class="panel" style="color:var(--muted)">Memuat dokumentasi…</div></div>
+
+  <h2>Catatan</h2>
+  <div class="panel">
+    <div class="two">
+      <div><h3>Auth user</h3><p class="hint" style="margin-bottom:0">Daftar / login lewat <code>/api/auth?action=login</code> → dapat cookie <code>wr_session</code> (HttpOnly, SameSite=Lax). Kirim pakai <code>credentials: 'include'</code>.</p></div>
+      <div><h3>Auth admin</h3><p class="hint" style="margin-bottom:0">Panel admin pakai key, bukan user/password. Kirim header <code>x-admin-key</code> atau query <code>?key=</code>. Halaman panel: <a href="/admin.html">/admin.html</a>.</p></div>
+    </div>
+    <div class="note"><span>◆</span><div><b>Batas aman:</b> input <code>/api/run</code> maksimal 60.000 karakter · feedback 6/menit per IP · percobaan admin 12/menit per IP. Data nggak disimpan buat <code>/api/run</code>.</div></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost sm" id="openapiBtn">Lihat OpenAPI JSON</button>
+      <button class="btn ghost sm" id="docsBtn">Lihat /api/docs JSON</button>
+    </div>
+    <div class="out" id="metaOut" style="display:none"></div>
+  </div>
+
+  <footer><span>Whor-Rives · API publik</span><span><a href="/">Beranda</a> · <a href="/admin.html">Admin</a></span></footer>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const base = location.protocol.startsWith('http') ? location.origin : 'https://whor-rives.vercel.app';
+$('#baseUrl').textContent = base;
+
+function hl(obj) {
+  let s = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+  s = esc(s);
+  return s.replace(/(&quot;.*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g, (m, str, colon, bool, num) => {
+    if (str) return '<span class="' + (colon ? 'k' : 's') + '">' + str + '</span>' + (colon || '');
+    if (bool) return '<span class="b">' + bool + '</span>';
+    if (num) return '<span class="n">' + num + '</span>';
+    return m;
+  });
+}
+function showOut(el, data, raw) {
+  el.style.display = 'block';
+  el.innerHTML = raw ? esc(data) : hl(data);
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+$('#copyBase').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(base); $('#copyBase').textContent = 'Tersalin ✓'; }
+  catch (e) { $('#copyBase').textContent = base; }
+  setTimeout(() => { $('#copyBase').textContent = 'Copy'; }, 1600);
+});
+
+let OPS = [];
+async function loadDocs() {
+  let d;
+  try { d = await (await fetch('/api/docs')).json(); }
+  catch (e) { $('#eps').innerHTML = '<div class="panel">Gagal memuat dokumentasi API.</div>'; return; }
+  OPS = d.ops || [];
+  const sel = $('#op');
+  sel.innerHTML = OPS.map(o => '<option value="' + esc(o.op) + '">' + esc(o.op) + ' — ' + esc(o.desc) + '</option>').join('');
+  $('#ops').innerHTML = OPS.slice(0, 16).map(o => '<button class="op-chip" data-op="' + esc(o.op) + '">' + esc(o.op) + '</button>').join('');
+  const eps = d.endpoints || [];
+  $('#eps').innerHTML = eps.map((e, i) => '<article class="ep" style="animation-delay:' + Math.min(i * 40, 400) + 'ms">'
+    + '<span class="m ' + esc(e.method) + '">' + esc(e.method) + '</span>'
+    + '<div><div class="path">' + esc(e.path) + '</div><div class="desc">' + esc(e.desc) + '</div>'
+    + '<div class="auth">' + (e.auth ? 'auth: ' + esc(e.auth) : 'tanpa auth') + (e.example ? ' · contoh: ' + esc(e.example) : '') + '</div></div>'
+    + '<div class="ep-act"><button class="btn ghost sm" data-try="' + esc(e.method) + '|' + esc(e.example || '') + '">Coba</button></div></article>').join('');
+}
+
+$('#ops').addEventListener('click', e => {
+  const b = e.target.closest('[data-op]'); if (!b) return;
+  $('#op').value = b.dataset.op;
+  document.querySelectorAll('.op-chip').forEach(x => x.classList.toggle('on', x === b));
+});
+
+async function runOp() {
+  const op = $('#op').value, input = $('#opInput').value;
+  const out = $('#runOut'); out.textContent = '// menjalankan…';
+  try {
+    const r = await fetch('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, input }) });
+    showOut(out, await r.json());
+  } catch (e) { showOut(out, '// error: ' + e.message, true); }
+}
+$('#runBtn').addEventListener('click', runOp);
+$('#opInput').addEventListener('keydown', e => { if (e.key === 'Enter') runOp(); });
+
+$('#eps').addEventListener('click', async e => {
+  const b = e.target.closest('[data-try]'); if (!b) return;
+  const [method, path] = b.dataset.try.split('|');
+  if (method !== 'GET') return;
+  b.textContent = '…';
+  try {
+    const r = await fetch(path.startsWith('/') ? path : '/' + path);
+    const d = await r.json();
+    $('#metaOut').style.display = 'block'; showOut($('#metaOut'), d);
+    $('#metaOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (err) { showOut($('#metaOut'), '// error: ' + err.message, true); }
+  b.textContent = 'Coba';
+});
+
+$('#openapiBtn').addEventListener('click', async () => {
+  try { showOut($('#metaOut'), await (await fetch('/api/docs?format=openapi')).json()); } catch (e) {}
+});
+$('#docsBtn').addEventListener('click', async () => {
+  try { showOut($('#metaOut'), await (await fetch('/api/docs')).json()); } catch (e) {}
+});
+
+loadDocs();
+</script>
+</body></html>

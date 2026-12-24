@@ -1531,11 +1531,11 @@ function renderPfTab() {
   if (state.ptab === 'pins') {
     const pins = P.pins.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
     box.innerHTML = '<div class="pf-pins-head"><span class="muted">' + pins.length + ' tool disematkan</span><button class="btn ghost sm" type="button" data-pick-pin>+ Sematkan tool</button></div>' +
-      (pins.length ? '<div class="grid pins">' + pins.map(cardHTML).join('') + '</div>' : '<div class="empty"><div class="empty-ic">⊙</div><b>Belum ada yang disematkan</b><p>Buka tool apa pun, terus pencet ikon 📌 di pojok drawer.</p><button class="btn solid" type="button" data-pick-pin>Pilih tool</button></div>');
+      (pins.length ? '<div class="grid pins">' + pins.map(cardHTML).join('') + '</div>' : '<div class="empty"><div class="empty-ic">⊙</div><b>Belum ada yang disematkan</b><p>Buka tool apa pun, terus pencet ikon pin di pojok drawer.</p><button class="btn solid" type="button" data-pick-pin>Pilih tool</button></div>');
   } else if (state.ptab === 'posts') {
     box.innerHTML = '<div class="pcard composer"><div class="comp-top">' + (P.av ? '<img class="comp-av" src="' + esc(P.av) + '" alt="">' : '<span class="comp-av">' + esc(initialOf(P)) + '</span>') +
       '<textarea id="postText" rows="2" maxlength="500" placeholder="Lagi ngapain, tool apa yang lagi ngangenin…"></textarea></div><div class="comp-bot"><span class="muted" id="postCount">0/500</span><button class="btn solid sm" type="button" id="postSend">Post</button></div></div>' +
-      (P.posts.length ? P.posts.map(p => '<div class="pcard post" data-post="' + esc(p.id) + '"><div class="post-head">' + (P.av ? '<img class="comp-av sm" src="' + esc(P.av) + '" alt="">' : '<span class="comp-av sm">' + esc(initialOf(P)) + '</span>') + '<div><b>' + esc(P.name || 'Tamu') + '</b><small>@' + esc(P.handle || 'tamu') + ' · ' + timeAgo(p.ts) + '</small></div><button class="btn ghost sm" type="button" data-del-post="' + esc(p.id) + '" title="Hapus">✕</button></div><p>' + esc(p.text) + '</p><div class="post-foot"><button class="like' + (p.liked ? ' on' : '') + '" type="button" data-like="' + esc(p.id) + '">' + (p.liked ? '❤️' : '🤍') + ' ' + nf(p.likes || 0) + '</button></div></div>').join('') : '<div class="empty"><div class="empty-ic">📝</div><b>Belum ada postingan</b><p>Tulis satu hal, biar profil lu nggak kosong.</p></div>');
+      (P.posts.length ? P.posts.map(p => '<div class="pcard post" data-post="' + esc(p.id) + '"><div class="post-head">' + (P.av ? '<img class="comp-av sm" src="' + esc(P.av) + '" alt="">' : '<span class="comp-av sm">' + esc(initialOf(P)) + '</span>') + '<div><b>' + esc(P.name || 'Tamu') + '</b><small>@' + esc(P.handle || 'tamu') + ' · ' + timeAgo(p.ts) + '</small></div><button class="btn ghost sm" type="button" data-del-post="' + esc(p.id) + '" title="Hapus">✕</button></div><p>' + esc(p.text) + '</p><div class="post-foot"><button class="like' + (p.liked ? ' on' : '') + '" type="button" data-like="' + esc(p.id) + '">' + (p.liked ? '♥' : '♡') + ' ' + nf(p.likes || 0) + '</button></div></div>').join('') : '<div class="empty"><div class="empty-ic">📝</div><b>Belum ada postingan</b><p>Tulis satu hal, biar profil lu nggak kosong.</p></div>');
   } else if (state.ptab === 'badges') {
     const got = BADGES.filter(b => b.t(P)).length;
     box.innerHTML = '<div class="muted" style="margin:0 0 10px">' + got + ' dari ' + BADGES.length + ' lencana terbuka.</div><div class="badges">' + BADGES.map(b => {
@@ -1553,10 +1553,10 @@ function renderPfTab() {
       const text = ta.value.trim();
       if (!text) { toast('Tulis dulu bre', 'warn'); ta.focus(); return; }
       P.posts.unshift({ id: String(Date.now()), text, likes: 0, liked: false, ts: Date.now() });
-      logAct('Ngepost di profil', '📝');
+      logAct('Ngepost di profil', '✎');
       touchStreak(); P.xp += 4;
       saveP(); queueSync(); renderProfile(); renderUser();
-      toast('Postingan terbit ✦');
+      toast('Postingan terbit');
     };
     ta.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('#postSend').click(); } });
   }
@@ -1605,18 +1605,171 @@ function showView(v) {
   if (v === 'about') renderAbout();
   window.scrollTo({ top: 0, behavior: S.motion ? 'smooth' : 'auto' });
 }
-function renderAbout() {
-  const ab = $('#aboutStats');
-  if (ab) {
-    const total = TOOLS.length, localN = TOOLS.filter(t => t.local).length;
-    ab.innerHTML = [['Tool', total], ['Kategori', CATS.filter(c => c.id !== 'all').length], ['Jalan offline', localN], ['Butuh internet', total - localN], ['Favorit lu', P.favs.length]].map(x => '<div class="about-row"><span>' + x[0] + '</span><b>' + nf(x[1]) + '</b></div>').join('');
+function abFmtNum(n) { return nf(Math.round(n)); }
+function abCount(el, to, dur) {
+  if (!el) return;
+  const noMotion = (document.documentElement.dataset.motion === '0') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (noMotion || to > 99999) { el.textContent = nf(to); return; }
+  const from = 0, t0 = performance.now();
+  function tick(now) {
+    const k = Math.min(1, (now - t0) / (dur || 900));
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = nf(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(tick);
   }
-  const ac = $('#aboutCats');
-  if (ac) {
+  requestAnimationFrame(tick);
+}
+function abFmtUptime(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  if (sec < 60) return sec + ' detik';
+  const m = Math.floor(sec / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d > 0) return d + 'h ' + (h % 24) + 'j ' + (m % 60) + 'm';
+  if (h > 0) return h + 'j ' + (m % 60) + 'm';
+  return m + 'm ' + (sec % 60) + 'd';
+}
+function abRow(label, value, cls) {
+  return '<div class="ab-row"><span>' + esc(label) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(value) + '</b></div>';
+}
+async function renderRuntime(manual) {
+  const body = $('#rtBody'), badge = $('#rtBadge'), note = $('#rtNote'), live = $('#abLiveText'), dot = document.querySelector('#abLive .ab-dot');
+  if (!body) return;
+  if (manual) { badge.textContent = 'memeriksa…'; }
+  try {
+    const r = await fetch('/api/health', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    if (!d || !d.ok) throw new Error('respon tidak valid');
+    const mem = d.memory || {};
+    const usedPct = mem.systemTotalMb ? Math.min(100, Math.round((mem.rssMb / mem.systemTotalMb) * 100)) : 0;
+    const rows = [
+      abRow('Runtime', d.runtime || 'Node'),
+      abRow('Hosting', d.serverless ? 'Vercel serverless · ' + (d.env || 'production') : 'Server lokal'),
+      abRow('Region', (d.region || 'lokal').toUpperCase()),
+      abRow('Versi', 'v' + (d.version || '1.3.0') + (d.commit ? ' · ' + d.commit : '')),
+      abRow('Katalog', nf(d.tools && d.tools.total || TOOLS.length) + ' tool · ' + nf(d.tools && d.tools.local || 0) + ' lokal'),
+      abRow('Penyimpanan', d.kv ? 'KV aktif' : 'KV belum diset', d.kv ? 'up' : ''),
+      abRow('Memori', (mem.rssMb != null ? mem.rssMb + ' MB RSS' : '—') + (mem.heapUsedMb != null ? ' · heap ' + mem.heapUsedMb + ' MB' : '')),
+      abRow('Uptime', abFmtUptime(d.uptimeSec))
+    ].join('');
+    body.innerHTML = rows +
+      '<div class="ab-mem"><div class="ab-mem-bar"><i id="abMemBar"></i></div><div class="ab-mem-lbl"><span>RAM fungsi ' + (mem.rssMb != null ? mem.rssMb + ' MB' : '—') + '</span><span>mesin ' + (mem.systemTotalMb || '—') + ' MB</span></div></div>';
+    requestAnimationFrame(() => { const bar = $('#abMemBar'); if (bar) bar.style.width = Math.max(4, usedPct) + '%'; });
+    badge.textContent = 'live';
+    if (note) note.textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID');
+    if (dot) dot.classList.remove('off');
+    if (live) live.textContent = 'Runtime aktif · Node ' + (d.node || '') + ' · region ' + String(d.region || 'lokal').toUpperCase() + ' · ' + nf(d.tools && d.tools.total || TOOLS.length) + ' tool';
+  } catch (e) {
+    const rows = [
+      abRow('Mode', 'statis (API belum tersambung)'),
+      abRow('Runtime', 'Browser · ' + (navigator.platform || 'web')),
+      abRow('Engine', /Chrome\/(\d+)/.test(navigator.userAgent) ? 'Chromium ' + navigator.userAgent.match(/Chrome\/(\d+)/)[1] : 'Web'),
+      abRow('Katalog', nf(TOOLS.length) + ' tool · ' + nf(TOOLS.filter(t => t.local).length) + ' lokal'),
+      abRow('Versi', 'v1.3.0'),
+      abRow('Lapisan', (navigator.onLine === false ? 'offline' : 'online') + ' · ' + (navigator.language || 'id'))
+    ].join('');
+    body.innerHTML = rows;
+    badge.textContent = 'statis';
+    if (dot) dot.classList.add('off');
+    if (live) live.textContent = 'Mode statis · API belum tersambung dari halaman ini';
+    if (note) note.textContent = 'Coba lagi saat terhubung ke server';
+  }
+}
+function abCanvasInit() {
+  const cv = $('#abCanvas'); if (!cv || abCanvasInit._done) return;
+  abCanvasInit._done = true;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  let W = 0, H = 0, dpr = 1, pts = [], raf = 0, mx = -999, my = -999, active = true;
+  function size() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(16, Math.min(34, Math.round((W * H) / 16000)));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: Math.random() * 1.3 + .6 }));
+  }
+  function accent() {
+    try { const c = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(); return c || '#c9f74a'; } catch (e) { return '#c9f74a'; }
+  }
+  function step() {
+    if (!active || !W || !H) { raf = 0; return; }
+    if (document.hidden || state.view !== 'about' || document.documentElement.dataset.motion === '0') { raf = requestAnimationFrame(step); return; }
+    ctx.clearRect(0, 0, W, H);
+    const col = accent();
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+      const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+      if (d2 < 14000 && d2 > 1) { p.x += (dx / Math.sqrt(d2)) * .35; p.y += (dy / Math.sqrt(d2)) * .35; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+      ctx.fillStyle = col; ctx.globalAlpha = .55; ctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j], ax = p.x - q.x, ay = p.y - q.y, dist = Math.sqrt(ax * ax + ay * ay);
+        if (dist < 118) {
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = col; ctx.globalAlpha = (1 - dist / 118) * .22; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(step);
+  }
+  size();
+  window.addEventListener('resize', () => { clearTimeout(abCanvasInit._rz); abCanvasInit._rz = setTimeout(size, 160); });
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  cv.addEventListener('pointerleave', () => { mx = -999; my = -999; });
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!raf) raf = requestAnimationFrame(step);
+  abCanvasInit._kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+}
+function initAbout() {
+  if (initAbout._done) return;
+  initAbout._done = true;
+  abCanvasInit();
+  const ping = $('#rtPing');
+  if (ping) ping.addEventListener('click', () => renderRuntime(true));
+  const mq = $('#abMarquee');
+  if (mq) {
+    const names = TOOLS.slice(0, 26).map(t => t.name);
+    const line = names.map(n => '<span>' + esc(n) + '</span>').join('');
+    mq.innerHTML = line + line;
+  }
+  const flow = $('#abFlowNote');
+  if (flow) flow.textContent = TOOLS.filter(t => t.local).length + ' dari ' + TOOLS.length + ' tool jalan penuh di browser; sisanya manggil API publik seperti Open-Meteo, CoinGecko, atau Wikipedia.';
+}
+function renderAbout() {
+  initAbout();
+  const wrap = $('#aboutStats');
+  if (wrap) {
+    const total = TOOLS.length, localN = TOOLS.filter(t => t.local).length, catN = CATS.filter(c => c.id !== 'all' && c.id !== 'baru').length;
+    const data = [['Tool tersedia', total], ['Kategori', catN], ['Jalan offline', localN], ['Butuh internet', total - localN]];
+    const old = wrap.dataset.sig || '';
+    const sig = data.map(x => x[0] + ':' + x[1]).join('|');
+    if (old !== sig) {
+      wrap.dataset.sig = sig;
+      wrap.innerHTML = data.map((x, i) => '<div class="ab-metric" style="animation:fadeUp .45s ' + (i * 70) + 'ms both"><b data-ab-count="' + x[1] + '">0</b><span>' + esc(x[0]) + '</span></div>').join('');
+      requestAnimationFrame(() => $$('.ab-metric', wrap).forEach(el => el.classList.add('in')));
+    }
+    $$('[data-ab-count]', wrap).forEach(el => abCount(el, +el.dataset.abCount, 850));
+  }
+  const bars = $('#aboutCats');
+  if (bars) {
     const counts = {};
     TOOLS.forEach(t => counts[t.cat] = (counts[t.cat] || 0) + 1);
-    ac.innerHTML = CATS.filter(c => c.id !== 'all').map(c => '<button class="chip" type="button" data-jump-cat="' + c.id + '">' + c.icon + ' ' + esc(c.name) + ' · ' + (counts[c.id] || 0) + '</button>').join('');
+    const cats = CATS.filter(c => c.id !== 'all' && c.id !== 'baru');
+    const max = Math.max(1, ...cats.map(c => counts[c.id] || 0));
+    const cc = $('#abCatCount'); if (cc) cc.textContent = cats.length + ' kategori';
+    bars.innerHTML = cats.map(c => {
+      const n = counts[c.id] || 0, pct = Math.max(6, Math.round((n / max) * 100));
+      return '<button class="ab-bar" type="button" data-jump-cat="' + c.id + '" aria-label="Buka ' + esc(c.name) + '"><em>' + esc(c.name) + '</em><i><b data-w="' + pct + '"></b></i><small>' + n + '</small></button>';
+    }).join('');
+    requestAnimationFrame(() => { $$('[data-w]', bars).forEach((el, i) => setTimeout(() => { el.style.width = el.dataset.w + '%'; }, i * 55)); });
+    $$('.ab-bar', bars).forEach(b => b.addEventListener('click', () => { state.cat = b.dataset.jumpCat; state.mode = 'all'; state.q = ''; state.limit = 24; showView('tools'); renderGrid(); }));
   }
+  renderRuntime();
 }
 function renderDataInfo() {
   const el = $('#dataInfo'); if (!el) return;
@@ -1821,7 +1974,7 @@ function bindEvents() {
     P.bio = $('#pfBioIn').value.trim().slice(0, 160);
     saveP(); queueSync(); $('#pfEdit').hidden = true;
     renderUser(); renderProfile(); renderGrid(); renderStories();
-    toast('Profil disimpan ✦');
+    toast('Profil disimpan');
   });
   $('#pfAvIn').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;

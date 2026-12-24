@@ -1,41 +1,277 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Feedback — Whor'Rives</title>
-<meta name="robots" content="noindex">
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin — Whor-Rives</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#06080b">
 <style>
-:root{--bg:#05070a;--bg2:#0b1220;--line:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#c9f74a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif;padding:20px}
-h1{font-size:18px;margin:0 0 14px}.bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-input,select,button{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
-button{background:var(--accent);color:#0a0f05;font-weight:700;cursor:pointer;border:0}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.card .meta{font-size:11.5px;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap}
-.tag{background:#16221a;color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px}
-.empty{color:var(--muted);padding:20px;text-align:center}
-</style></head><body>
-<h1>✉ Admin Feedback</h1>
-<div class="bar">
-  <input id="key" type="password" placeholder="ADMIN_KEY" autocomplete="off">
-  <select id="type"><option value="">Semua tipe</option><option value="bug">Bug</option><option value="ide">Ide</option><option value="pujian">Pujian</option><option value="umum">Umum</option></select>
-  <button id="load">Muat</button>
+:root{--bg:#06080b;--panel:#0d1219;--panel2:#111823;--line:#1d2735;--text:#eef2f6;--muted:#8b99ab;--accent:#c9f74a;--danger:#ff6b6b;--radius:16px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(201,247,74,.10),transparent 60%),var(--bg);color:var(--text);font:14.5px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:22px 16px 60px}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:#0a0f05;font-family:ui-monospace,monospace;font-size:12px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--muted);background:rgba(13,18,25,.7)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(201,247,74,.14)}
+.dot.off{background:var(--muted);box-shadow:none}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.05;letter-spacing:-.035em;margin:0 0 8px;font-weight:750;text-wrap:balance}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 24px;text-wrap:pretty}
+.card{background:linear-gradient(180deg,var(--panel),rgba(13,18,25,.82));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.auth{max-width:430px}
+label{display:block;font-size:12px;letter-spacing:.02em;color:var(--muted);margin:14px 0 6px}
+input,select,button,textarea{font:inherit}
+input,select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{border-color:rgba(201,247,74,.55);box-shadow:0 0 0 3px rgba(201,247,74,.12)}
+button{background:var(--accent);color:#0a0f05;font-weight:750;cursor:pointer;border:0;border-radius:11px;padding:11px 16px;transition:transform .16s,filter .16s}
+button:hover{filter:brightness(1.06)}button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
+button.danger{background:rgba(255,107,107,.12);color:#ffb3b3;border:1px solid rgba(255,107,107,.3)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:150px}
+.msg{font-size:13px;margin-top:12px;min-height:20px;color:var(--muted)}
+.msg.err{color:#ff9c9c}.msg.ok{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar input,.toolbar select{width:auto;flex:1;min-width:130px}
+.tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px;gap:2px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--muted);border:0;padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:600}
+.tabs button.on{background:var(--accent);color:#0a0f05}
+.list{display:grid;gap:9px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;animation:in .3s both}
+.item .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:7px;font-family:ui-monospace,monospace}
+.tag{border-radius:999px;padding:2px 9px;font-size:11px;font-family:ui-sans-serif,system-ui;letter-spacing:.02em;background:rgba(201,247,74,.1);color:var(--accent)}
+.tag.bug{background:rgba(255,107,107,.12);color:#ffb3b3}.tag.ide{background:rgba(139,123,255,.15);color:#c3b9ff}.tag.pujian{background:rgba(56,189,248,.13);color:#9adcff}
+.item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--muted);text-align:center;padding:34px 12px;border:1px dashed var(--line);border-radius:14px}
+.hidden{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){body{padding:16px 12px 44px}.card{padding:16px 14px}.toolbar input,.toolbar select{width:100%}}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">WR</span>Whor-Rives <span class="pill">Admin</span></div>
+    <div class="row">
+      <span class="pill" id="statusPill"><span class="dot off" id="statusDot"></span><span id="statusText">Memeriksa…</span></span>
+      <a class="pill" href="/">← Balik ke aplikasi</a>
+    </div>
+  </header>
+
+  <section id="gate">
+    <h1 id="gateTitle">Masuk panel admin</h1>
+    <p class="sub" id="gateSub">Masukkan key admin buat lihat feedback dan aktivitas. Key cuma disimpan di tab ini.</p>
+    <div class="card auth">
+      <div id="setupBlock" class="hidden">
+        <div class="pill" style="margin-bottom:6px"><span class="dot"></span>Belum ada key admin</div>
+        <p class="sub" style="margin:10px 0 0">Kamu bisa bikin key pertama sekarang. Setelah tersimpan, key itu yang dipakai buat masuk panel.</p>
+        <label for="newKey">Key baru (minimal 8 karakter)</label>
+        <input id="newKey" type="password" autocomplete="new-password" placeholder="contoh: warung-rahasia-2026">
+        <label for="newKey2">Ulangi key</label>
+        <input id="newKey2" type="password" autocomplete="new-password" placeholder="ketik ulang key">
+        <div class="row" style="margin-top:16px"><button id="setupBtn">Bikin key &amp; masuk</button></div>
+      </div>
+      <div id="loginBlock">
+        <label for="key">Key admin</label>
+        <input id="key" type="password" autocomplete="off" placeholder="Masukkan key admin">
+        <div class="row" style="margin-top:16px">
+          <button id="loginBtn">Masuk</button>
+          <span class="pill" id="sourceHint">Sumber key: —</span>
+        </div>
+      </div>
+      <div class="msg" id="gateMsg"></div>
+    </div>
+  </section>
+
+  <section id="dash" class="hidden">
+    <h1>Panel admin</h1>
+    <p class="sub">Semua feedback yang masuk ke Whor-Rives, plus kendali key admin.</p>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>Total feedback</span></div>
+      <div class="stat"><b id="stBug">0</b><span>Bug</span></div>
+      <div class="stat"><b id="stIde">0</b><span>Ide</span></div>
+      <div class="stat"><b id="stPujian">0</b><span>Pujian</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="tabs" id="typeTabs">
+        <button data-t="" class="on">Semua</button><button data-t="bug">Bug</button><button data-t="ide">Ide</button><button data-t="pujian">Pujian</button><button data-t="umum">Umum</button>
+      </div>
+      <input id="search" placeholder="Cari pesan…">
+      <button class="ghost" id="reloadBtn">↻ Muat ulang</button>
+      <button class="ghost" id="logoutBtn">Keluar</button>
+    </div>
+    <div id="out" class="list"><div class="empty">Memuat feedback…</div></div>
+
+    <div class="card" id="rotateCard" style="margin-top:22px">
+      <div class="pill" style="margin-bottom:6px">Keamanan</div>
+      <h2 style="font-size:17px;margin:8px 0 4px;letter-spacing:-.02em">Ganti key admin</h2>
+      <p class="sub" style="margin:0 0 4px;font-size:13px" id="rotateNote">Key disimpan sebagai hash di KV. Ganti kapan pun kamu mau.</p>
+      <div class="row">
+        <div class="grow"><label for="oldKey">Key lama</label><input id="oldKey" type="password" autocomplete="off"></div>
+        <div class="grow"><label for="rotKey">Key baru</label><input id="rotKey" type="password" autocomplete="new-password"></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button id="rotateBtn">Simpan key baru</button></div>
+      <div class="msg" id="rotateMsg"></div>
+    </div>
+  </section>
+
+  <footer><span>Whor-Rives Admin · akses terbatas</span><span><a href="/api-docs.html">API Docs</a> · <a href="/">Beranda</a></span></footer>
 </div>
-<div id="out" class="empty">Masukkan ADMIN_KEY terus klik Muat.</div>
+
 <script>
-const out=document.getElementById('out'),keyEl=document.getElementById('key');
-keyEl.value=sessionStorage.getItem('wr-admin')||'';
-document.getElementById('load').onclick=load;keyEl.addEventListener('keydown',e=>{if(e.key==='Enter')load()});
-async function load(){
-  const k=keyEl.value.trim();if(!k){out.textContent='Isi ADMIN_KEY dulu.';return}
-  sessionStorage.setItem('wr-admin',k);out.textContent='Memuat...';
-  try{
-    const r=await fetch('/api/feedback?limit=100&key='+encodeURIComponent(k),{headers:{'x-admin-key':k}});
-    const d=await r.json();
-    if(!r.ok){out.textContent='Error: '+(d.error||r.status);return}
-    const t=document.getElementById('type').value;
-    const items=(d.items||[]).filter(x=>!t||x.type===t);
-    if(!items.length){out.innerHTML='<div class="empty">Belum ada feedback'+(t?' untuk tipe ini':'')+'.</div>';return}
-    out.innerHTML=items.map(x=>'<div class="card"><div class="meta"><span class="tag">'+esc(x.type)+'</span><span>'+new Date(x.ts).toLocaleString('id-ID')+'</span><span>'+esc(x.page||'')+'</span></div><div>'+esc(x.msg)+'</div></div>').join('');
-  }catch(e){out.textContent='Gagal: '+e.message}
+const $ = s => document.querySelector(s);
+const state = { key: sessionStorage.getItem('wr-admin') || '', source: null, items: [], type: '', q: '' };
+const TYPES = { bug: 'Bug', ide: 'Ide', pujian: 'Pujian', umum: 'Umum' };
+
+function setMsg(el, text, cls) { el.textContent = text || ''; el.className = 'msg' + (cls ? ' ' + cls : ''); }
+function fmtTime(ts) {
+  try { return new Date(ts).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return ''; }
 }
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-</script></body></html>
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+async function api(path, opts = {}) {
+  opts.headers = Object.assign({ 'content-type': 'application/json' }, opts.headers || {});
+  if (state.key) opts.headers['x-admin-key'] = state.key;
+  const r = await fetch(path, opts);
+  let d = {};
+  try { d = await r.json(); } catch (e) {}
+  if (!r.ok) { const err = new Error(d.error || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+  return d;
+}
+
+function setStatus(configured, source) {
+  const dot = $('#statusDot'), txt = $('#statusText');
+  dot.classList.toggle('off', !configured);
+  txt.textContent = configured ? (source === 'env' ? 'Key dari Vercel env' : 'Key panel aktif') : 'Belum diatur';
+  const hint = $('#sourceHint');
+  hint.textContent = 'Sumber key: ' + (source === 'env' ? 'Vercel env ADMIN_KEY' : source === 'panel' ? 'panel (KV)' : 'belum ada');
+}
+
+async function boot() {
+  let info = { configured: false, source: null };
+  try { info = await api('/api/admin'); } catch (e) {}
+  state.source = info.source;
+  setStatus(info.configured, info.source);
+  if (!info.configured) {
+    $('#gateTitle').textContent = 'Bikin key admin pertama';
+    $('#gateSub').textContent = 'Belum ada key admin yang aktif. Bikin sekarang, lalu simpan baik-baik.';
+    $('#setupBlock').classList.remove('hidden');
+    $('#loginBlock').classList.add('hidden');
+    return;
+  }
+  $('#setupBlock').classList.add('hidden');
+  $('#loginBlock').classList.remove('hidden');
+  if (state.source === 'env') {
+    $('#gateSub').textContent = 'Key admin diatur lewat Environment Variable ADMIN_KEY di Vercel. Masukkan key itu buat masuk.';
+  } else {
+    $('#gateSub').textContent = 'Masukkan key admin yang kamu bikin saat setup panel.';
+  }
+  if (state.key) {
+    try { await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'verify', key: state.key }) }); enterDash(); }
+    catch (e) { state.key = ''; sessionStorage.removeItem('wr-admin'); }
+  }
+}
+
+function enterDash() {
+  $('#gate').classList.add('hidden');
+  $('#dash').classList.remove('hidden');
+  if (state.source === 'env') {
+    $('#rotateNote').textContent = 'Key admin diatur lewat env ADMIN_KEY di Vercel. Untuk ganti, ubah env di dashboard Vercel lalu redeploy.';
+    $('#rotateBtn').disabled = true; $('#oldKey').disabled = true; $('#rotKey').disabled = true;
+  }
+  loadFeedback();
+}
+
+async function loadFeedback() {
+  const out = $('#out');
+  out.innerHTML = '<div class="empty">Memuat feedback…</div>';
+  try {
+    const d = await api('/api/feedback?limit=100');
+    state.items = Array.isArray(d.items) ? d.items : [];
+    render();
+  } catch (e) {
+    if (e.status === 401) { logout(); setMsg($('#gateMsg'), 'Key admin salah atau sudah diganti.', 'err'); return; }
+    out.innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+  }
+}
+
+function counts(items) {
+  const c = { bug: 0, ide: 0, pujian: 0, umum: 0 };
+  items.forEach(x => { if (c[x.type] != null) c[x.type]++; });
+  return c;
+}
+
+function render() {
+  const all = state.items, c = counts(all);
+  $('#stTotal').textContent = all.length; $('#stBug').textContent = c.bug; $('#stIde').textContent = c.ide; $('#stPujian').textContent = c.pujian;
+  const q = state.q.trim().toLowerCase();
+  const items = all.filter(x => (!state.type || x.type === state.type) && (!q || (x.msg || '').toLowerCase().includes(q) || (x.page || '').toLowerCase().includes(q)));
+  const out = $('#out');
+  if (!items.length) { out.innerHTML = '<div class="empty">' + (all.length ? 'Nggak ada yang cocok sama filter.' : 'Belum ada feedback masuk.') + '</div>'; return; }
+  out.innerHTML = items.map((x, i) => '<article class="item" style="animation-delay:' + Math.min(i * 25, 300) + 'ms">'
+    + '<div class="meta"><span class="tag ' + esc(x.type) + '">' + esc(TYPES[x.type] || x.type || 'umum') + '</span>'
+    + '<span>' + esc(fmtTime(x.ts)) + '</span>' + (x.page ? '<span>· ' + esc(x.page) + '</span>' : '')
+    + (x.ua ? '<span style="opacity:.65">· ' + esc(String(x.ua).slice(0, 48)) + '</span>' : '') + '</div>'
+    + '<p>' + esc(x.msg) + '</p></article>').join('');
+}
+
+function logout() {
+  state.key = ''; state.items = []; sessionStorage.removeItem('wr-admin');
+  $('#dash').classList.add('hidden'); $('#gate').classList.remove('hidden');
+  $('#key').value = ''; setMsg($('#gateMsg'), '');
+}
+
+$('#loginBtn').addEventListener('click', async () => {
+  const k = $('#key').value.trim(); if (!k) return setMsg($('#gateMsg'), 'Isi key admin dulu.', 'err');
+  setMsg($('#gateMsg'), 'Memeriksa…');
+  try {
+    await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'login', key: k }) });
+    state.key = k; sessionStorage.setItem('wr-admin', k); setMsg($('#gateMsg'), ''); enterDash();
+  } catch (e) { setMsg($('#gateMsg'), e.message || 'Gagal masuk.', 'err'); }
+});
+$('#key').addEventListener('keydown', e => { if (e.key === 'Enter') $('#loginBtn').click(); });
+
+$('#setupBtn').addEventListener('click', async () => {
+  const a = $('#newKey').value.trim(), b = $('#newKey2').value.trim();
+  if (a.length < 8) return setMsg($('#gateMsg'), 'Key minimal 8 karakter.', 'err');
+  if (a !== b) return setMsg($('#gateMsg'), 'Dua key belum sama.', 'err');
+  setMsg($('#gateMsg'), 'Menyimpan key…');
+  try {
+    await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'setup', key: a }) });
+    state.key = a; state.source = 'panel'; sessionStorage.setItem('wr-admin', a);
+    setStatus(true, 'panel'); setMsg($('#gateMsg'), ''); enterDash();
+  } catch (e) { setMsg($('#gateMsg'), e.message || 'Gagal bikin key.', 'err'); }
+});
+
+$('#rotateBtn').addEventListener('click', async () => {
+  const msg = $('#rotateMsg'); const oldK = $('#oldKey').value.trim(), newK = $('#rotKey').value.trim();
+  if (!oldK || newK.length < 8) return setMsg(msg, 'Isi key lama dan key baru (min 8 karakter).', 'err');
+  setMsg(msg, 'Menyimpan…');
+  try {
+    await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'rotate', key: oldK, newKey: newK }) });
+    state.key = newK; sessionStorage.setItem('wr-admin', newK); $('#oldKey').value = ''; $('#rotKey').value = '';
+    setMsg(msg, 'Key admin berhasil diganti. Pakai key baru buat masuk berikutnya.', 'ok');
+  } catch (e) { setMsg(msg, e.message || 'Gagal ganti key.', 'err'); }
+});
+
+$('#typeTabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  state.type = b.dataset.t;
+  document.querySelectorAll('#typeTabs button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+$('#search').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('#reloadBtn').addEventListener('click', loadFeedback);
+$('#logoutBtn').addEventListener('click', logout);
+
+boot();
+</script>
+</body></html>

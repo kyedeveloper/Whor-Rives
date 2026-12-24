@@ -91,7 +91,7 @@ function pfActionBar() {
   if (!cover || !profView || document.getElementById('pfActs')) return;
   const bar = document.createElement('div');
   bar.id = 'pfActs'; bar.className = 'pf-acts';
-  bar.innerHTML = '<button class="btn sm" data-a="av">Avatar</button><button class="btn sm" data-a="cover">Cover</button><button class="btn sm" data-a="story">Kartu story</button><button class="btn sm" data-a="lb">🏆 Papan lokal</button>';
+  bar.innerHTML = '<button class="btn sm" data-a="av">Avatar</button><button class="btn sm" data-a="cover">Cover</button><button class="btn sm" data-a="story">Kartu story</button><button class="btn sm" data-a="lb">Papan lokal</button>';
   cover.parentNode.insertBefore(bar, cover.nextSibling);
   bar.querySelector('[data-a="av"]').onclick = () => {
     P.avStyle = ((P.avStyle == null ? 0 : P.avStyle) + 1) % AV_STYLES.length;

@@ -1,0 +1,1830 @@
+{
+ "tools": [
+  {
+   "id": "base64",
+   "name": "Base64",
+   "cat": "teks",
+   "desc": "Encode atau decode teks Base64, otomatis atau manual.",
+   "local": true,
+   "fields": [
+    "mode",
+    "v"
+   ]
+  },
+  {
+   "id": "urlcode",
+   "name": "URL Encode / Decode",
+   "cat": "teks",
+   "desc": "Bikin teks aman buat URL, atau balikin lagi.",
+   "local": true,
+   "fields": [
+    "mode",
+    "v"
+   ]
+  },
+  {
+   "id": "case",
+   "name": "Ubah Huruf",
+   "cat": "teks",
+   "desc": "UPPER, lower, Title Case, sentence, sampai terbalik.",
+   "local": true,
+   "fields": [
+    "mode",
+    "v"
+   ]
+  },
+  {
+   "id": "count",
+   "name": "Hitung Kata",
+   "cat": "teks",
+   "desc": "Jumlah kata, karakter, kalimat, baris, dan estimasi baca.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "json",
+   "name": "JSON Formatter",
+   "cat": "teks",
+   "desc": "Rapikan, minify, atau validasi JSON sekalian ketemu error-nya.",
+   "local": true,
+   "fields": [
+    "mode",
+    "v"
+   ]
+  },
+  {
+   "id": "hash",
+   "name": "Hash SHA",
+   "cat": "teks",
+   "desc": "Hitung hash SHA-256 / SHA-1 / SHA-512 dari teks.",
+   "local": true,
+   "fields": [
+    "algo",
+    "v"
+   ]
+  },
+  {
+   "id": "password",
+   "name": "Generator Password",
+   "cat": "teks",
+   "desc": "Bikin password kuat atau PIN acak.",
+   "local": true,
+   "fields": [
+    "len",
+    "mode"
+   ]
+  },
+  {
+   "id": "uuid",
+   "name": "UUID Generator",
+   "cat": "teks",
+   "desc": "Bikin UUID v4 buat ID unik.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "slug",
+   "name": "Slug Generator",
+   "cat": "teks",
+   "desc": "Ubah judul jadi slug URL yang rapi.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "diff",
+   "name": "Diff Dua Teks",
+   "cat": "teks",
+   "desc": "Bandingin dua teks baris-per-baris.",
+   "local": true,
+   "fields": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "regex",
+   "name": "Regex Tester",
+   "cat": "teks",
+   "desc": "Tes regex dan lihat semua match + posisinya.",
+   "local": true,
+   "fields": [
+    "p",
+    "f",
+    "v"
+   ]
+  },
+  {
+   "id": "tts",
+   "name": "Text to Speech",
+   "cat": "teks",
+   "desc": "Bacain teks pakai suara browser.",
+   "local": true,
+   "fields": [
+    "v",
+    "voice",
+    "rate"
+   ]
+  },
+  {
+   "id": "wiki",
+   "name": "Wikipedia",
+   "cat": "teks",
+   "desc": "Cari artikel dan ringkasan dari Wikipedia Indonesia.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "terjemah",
+   "name": "Terjemahan",
+   "cat": "teks",
+   "desc": "Terjemahin kalimat ke belasan bahasa.",
+   "local": false,
+   "fields": [
+    "a",
+    "b",
+    "v"
+   ]
+  },
+  {
+   "id": "kamus",
+   "name": "Kamus Inggris",
+   "cat": "teks",
+   "desc": "Arti, contoh, dan pengucapan kata Inggris.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "font",
+   "name": "Font Keren",
+   "cat": "teks",
+   "desc": "Gaya huruf unik buat bio IG, TikTok, dan nick game.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "morse",
+   "name": "Kode Morse",
+   "cat": "teks",
+   "desc": "Teks ke Morse atau sebaliknya, otomatis.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "biner",
+   "name": "Teks ke Biner",
+   "cat": "teks",
+   "desc": "Teks jadi 0 dan 1, atau balikin lagi.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "baris",
+   "name": "Rapikan Baris",
+   "cat": "teks",
+   "desc": "Urutkan, hapus duplikat, acak, atau beri nomor.",
+   "local": true,
+   "fields": [
+    "m",
+    "v"
+   ]
+  },
+  {
+   "id": "ganti",
+   "name": "Cari & Ganti",
+   "cat": "teks",
+   "desc": "Ganti semua kata dalam teks sekaligus.",
+   "local": true,
+   "fields": [
+    "a",
+    "b",
+    "v"
+   ]
+  },
+  {
+   "id": "frekuensi",
+   "name": "Frekuensi Kata",
+   "cat": "teks",
+   "desc": "Kata yang paling sering muncul di tulisan.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "lorem",
+   "name": "Lorem Ipsum",
+   "cat": "teks",
+   "desc": "Teks contoh buat ngisi desain.",
+   "local": true,
+   "fields": [
+    "n"
+   ]
+  },
+  {
+   "id": "sandi",
+   "name": "Sandi Caesar",
+   "cat": "teks",
+   "desc": "Geser huruf buat pesan rahasia ringan.",
+   "local": true,
+   "fields": [
+    "n",
+    "v"
+   ]
+  },
+  {
+   "id": "wa",
+   "name": "Link WhatsApp",
+   "cat": "teks",
+   "desc": "Chat nomor WA tanpa simpan kontak.",
+   "local": true,
+   "fields": [
+    "p",
+    "v"
+   ]
+  },
+  {
+   "id": "qr",
+   "name": "QR Code",
+   "cat": "gambar",
+   "desc": "Bikin QR code dari teks, link, atau apa aja.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "jpg",
+   "name": "PNG ke JPG",
+   "cat": "gambar",
+   "desc": "Konversi gambar PNG/WebP ke JPG, langsung di browser.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "resize",
+   "name": "Resize Gambar",
+   "cat": "gambar",
+   "desc": "Ubah lebar gambar, rasio tetap aman.",
+   "local": true,
+   "fields": [
+    "f",
+    "w",
+    "fmt"
+   ]
+  },
+  {
+   "id": "compress",
+   "name": "Kompres Gambar",
+   "cat": "gambar",
+   "desc": "Kecilin ukuran gambar tanpa upload ke server.",
+   "local": true,
+   "fields": [
+    "f",
+    "q"
+   ]
+  },
+  {
+   "id": "img2pdf",
+   "name": "Gambar ke PDF",
+   "cat": "gambar",
+   "desc": "Bikin PDF satu halaman dari gambar.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "ascii",
+   "name": "Image to ASCII",
+   "cat": "gambar",
+   "desc": "Ubah gambar jadi seni teks ASCII.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "img2b64",
+   "name": "Gambar ke Base64",
+   "cat": "gambar",
+   "desc": "Dapat data URL Base64 dari gambar (buat CSS/embed).",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "ssweb",
+   "name": "Screenshot Web",
+   "cat": "gambar",
+   "desc": "Ambil screenshot halaman web dari URL-nya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "webp",
+   "name": "Gambar ke WebP",
+   "cat": "gambar",
+   "desc": "Format modern, ukuran jauh lebih kecil.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "topng",
+   "name": "Gambar ke PNG",
+   "cat": "gambar",
+   "desc": "JPG, WebP, atau SVG jadi PNG.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "putar",
+   "name": "Putar & Balik",
+   "cat": "gambar",
+   "desc": "Rotasi 90°, 180°, atau cermin.",
+   "local": true,
+   "fields": [
+    "f",
+    "m"
+   ]
+  },
+  {
+   "id": "crop",
+   "name": "Potong Rasio",
+   "cat": "gambar",
+   "desc": "Pas buat feed, story, atau thumbnail.",
+   "local": true,
+   "fields": [
+    "f",
+    "r"
+   ]
+  },
+  {
+   "id": "fit",
+   "name": "Foto Tanpa Crop",
+   "cat": "gambar",
+   "desc": "Jadi kotak 1:1 dengan latar blur otomatis.",
+   "local": true,
+   "fields": [
+    "f",
+    "r"
+   ]
+  },
+  {
+   "id": "filter",
+   "name": "Filter Foto",
+   "cat": "gambar",
+   "desc": "Hitam putih, sepia, vintage, cerah, kontras, invert.",
+   "local": true,
+   "fields": [
+    "f",
+    "m"
+   ]
+  },
+  {
+   "id": "pixel",
+   "name": "Pixelate",
+   "cat": "gambar",
+   "desc": "Efek kotak-kotak ala game retro.",
+   "local": true,
+   "fields": [
+    "f",
+    "n"
+   ]
+  },
+  {
+   "id": "watermark",
+   "name": "Watermark Teks",
+   "cat": "gambar",
+   "desc": "Tempel nama lu biar foto nggak dicolong.",
+   "local": true,
+   "fields": [
+    "f",
+    "t",
+    "p"
+   ]
+  },
+  {
+   "id": "memegen",
+   "name": "Bikin Meme",
+   "cat": "gambar",
+   "desc": "Teks atas dan bawah di gambar lu sendiri.",
+   "local": true,
+   "fields": [
+    "f",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "bulat",
+   "name": "Foto Bulat",
+   "cat": "gambar",
+   "desc": "Potong jadi lingkaran, latar transparan.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "stiker",
+   "name": "Stiker WhatsApp",
+   "cat": "gambar",
+   "desc": "WebP 512×512 siap dijadiin stiker.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "favicon",
+   "name": "Favicon",
+   "cat": "gambar",
+   "desc": "Ikon website dari logo lu.",
+   "local": true,
+   "fields": [
+    "f",
+    "n"
+   ]
+  },
+  {
+   "id": "hapusbg",
+   "name": "Hapus Latar Polos",
+   "cat": "gambar",
+   "desc": "Bikin transparan latar satu warna (logo, tanda tangan).",
+   "local": true,
+   "fields": [
+    "f",
+    "n"
+   ]
+  },
+  {
+   "id": "palet",
+   "name": "Palet Warna Foto",
+   "cat": "gambar",
+   "desc": "Ambil warna dominan dari gambar.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "imginfo",
+   "name": "Info Gambar",
+   "cat": "gambar",
+   "desc": "Dimensi, rasio, format, dan ukuran file.",
+   "local": true,
+   "fields": [
+    "f"
+   ]
+  },
+  {
+   "id": "fotobebas",
+   "name": "Cari Foto Gratis",
+   "cat": "gambar",
+   "desc": "Jutaan foto lisensi Creative Commons.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ip",
+   "name": "Info IP",
+   "cat": "web",
+   "desc": "Lihat info IP publik lu sekarang juga.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "cuaca",
+   "name": "Cuaca & Prakiraan",
+   "cat": "web",
+   "desc": "Cek cuaca sekarang dan 4 hari ke depan buat kota mana pun.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "kurs",
+   "name": "Kurs Mata Uang",
+   "cat": "web",
+   "desc": "Konversi valuta asing pakai kurs referensi harian.",
+   "local": false,
+   "fields": [
+    "amt",
+    "from",
+    "to"
+   ]
+  },
+  {
+   "id": "kripto",
+   "name": "Harga Kripto",
+   "cat": "web",
+   "desc": "Harga coin terkini plus perubahan 24 jam.",
+   "local": false,
+   "fields": [
+    "coin",
+    "fiat"
+   ]
+  },
+  {
+   "id": "github",
+   "name": "Profil GitHub",
+   "cat": "web",
+   "desc": "Lihat profil GitHub orang dari username-nya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "rute",
+   "name": "Rute & Jarak",
+   "cat": "web",
+   "desc": "Hitung jarak dan estimasi waktu tempuh antara dua tempat.",
+   "local": false,
+   "fields": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "tempat",
+   "name": "Cari Tempat",
+   "cat": "web",
+   "desc": "Cari tempat/alamat dan dapat koordinatnya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "stack",
+   "name": "Cari di Stack Overflow",
+   "cat": "web",
+   "desc": "Cari jawaban pertanyaan pemrograman.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "negara",
+   "name": "Info Negara",
+   "cat": "web",
+   "desc": "Ibukota, mata uang, dan populasi sebuah negara.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "satuan",
+   "name": "Konversi Satuan",
+   "cat": "data",
+   "desc": "Panjang, berat, suhu, data, kecepatan, waktu — tulis \"5 km ke mil\".",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "bmi",
+   "name": "Kalkulator BMI",
+   "cat": "data",
+   "desc": "Cek indeks massa tubuh dan kategorinya.",
+   "local": true,
+   "fields": [
+    "bb",
+    "tb"
+   ]
+  },
+  {
+   "id": "umur",
+   "name": "Hitung Umur",
+   "cat": "data",
+   "desc": "Dari tanggal lahir: umur, total hari, ulang tahun berikutnya.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "cicilan",
+   "name": "Simulasi Cicilan",
+   "cat": "data",
+   "desc": "Hitung cicilan bulanan pinjaman (anuitas).",
+   "local": true,
+   "fields": [
+    "p",
+    "b",
+    "n"
+   ]
+  },
+  {
+   "id": "zakat",
+   "name": "Kalkulator Zakat",
+   "cat": "data",
+   "desc": "Hitung zakat mal 2,5% dari harta simpanan.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "tanggal",
+   "name": "Selisih Tanggal",
+   "cat": "data",
+   "desc": "Hitung berapa hari antara dua tanggal.",
+   "local": true,
+   "fields": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "diskon",
+   "name": "Hitung Diskon",
+   "cat": "data",
+   "desc": "Harga setelah diskon dan jumlah hematnya.",
+   "local": true,
+   "fields": [
+    "h",
+    "d"
+   ]
+  },
+  {
+   "id": "terbilang",
+   "name": "Angka ke Terbilang",
+   "cat": "data",
+   "desc": "Ubah angka jadi kalimat (buat kuitansi/invoice).",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "quote",
+   "name": "Quote Random",
+   "cat": "seru",
+   "desc": "Kutipan hari ini buat mood booster.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "kanye",
+   "name": "Quote Kanye",
+   "cat": "seru",
+   "desc": "Kalimat random ala Kanye West.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "advice",
+   "name": "Saran Random",
+   "cat": "seru",
+   "desc": "Nasihat acak (kadang lucu, kadang nyata).",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "dadjoke",
+   "name": "Dad Joke",
+   "cat": "seru",
+   "desc": "Jokes bapak-bapak Bahasa Inggris.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "chuck",
+   "name": "Chuck Norris Joke",
+   "cat": "seru",
+   "desc": "Jokes Chuck Norris yang absurd.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "fact",
+   "name": "Fakta Unik",
+   "cat": "seru",
+   "desc": "Fakta acak yang kadang nggak kepake tapi seru.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "trivia",
+   "name": "Kuis Trivia",
+   "cat": "seru",
+   "desc": "Satu soal trivia acak plus jawabannya.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "dog",
+   "name": "Foto Anjing",
+   "cat": "seru",
+   "desc": "Anjing random, siapa tau lagi butuh.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "cat",
+   "name": "Foto Kucing",
+   "cat": "seru",
+   "desc": "Kucing random dari cataas.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "fox",
+   "name": "Foto Rubah",
+   "cat": "seru",
+   "desc": "Rubah random yang lucu.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "meme",
+   "name": "Meme Random",
+   "cat": "seru",
+   "desc": "Meme fresh dari Reddit.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "wallpaper",
+   "name": "Gambar Acak",
+   "cat": "seru",
+   "desc": "Foto estetik acak buat wallpaper.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "user",
+   "name": "Orang Acak",
+   "cat": "seru",
+   "desc": "Identitas palsu buat testing (randomuser.me).",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "agify",
+   "name": "Tebak Umur Nama",
+   "cat": "seru",
+   "desc": "Prediksi umur dari sebuah nama (agify.io).",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "iss",
+   "name": "Posisi ISS",
+   "cat": "seru",
+   "desc": "Lokasi Stasiun Antariksa Internasional saat ini.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "quran",
+   "name": "Al-Quran",
+   "cat": "seru",
+   "desc": "Baca satu surah: Arab + terjemahan Indonesia.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "sholat",
+   "name": "Jadwal Sholat",
+   "cat": "seru",
+   "desc": "Jadwal sholat harian buat kota di Indonesia.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "catfact",
+   "name": "Fakta Kucing",
+   "cat": "seru",
+   "desc": "Fakta tentang kucing, random.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "aiimg",
+   "name": "Bikin Gambar AI",
+   "cat": "ai",
+   "desc": "Generate gambar dari deskripsi, tanpa API key.",
+   "local": false,
+   "fields": [
+    "v",
+    "s"
+   ]
+  },
+  {
+   "id": "aiwall",
+   "name": "Wallpaper AI",
+   "cat": "ai",
+   "desc": "Bikin wallpaper 16:9 dari deskripsi, tanpa API key.",
+   "local": false,
+   "fields": [
+    "v",
+    "s"
+   ]
+  },
+  {
+   "id": "aio",
+   "name": "All-in-One Downloader",
+   "cat": "dl",
+   "desc": "Tempel link apa aja, platformnya dideteksi otomatis.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok Video",
+   "cat": "dl",
+   "desc": "Video HD tanpa watermark, atau slide fotonya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "tiktokmp3",
+   "name": "TikTok ke MP3",
+   "cat": "dl",
+   "desc": "Ambil sound dari video TikTok.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ig",
+   "name": "Instagram",
+   "cat": "dl",
+   "desc": "Foto, video, dan reels dari akun publik.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "fb",
+   "name": "Facebook Video",
+   "cat": "dl",
+   "desc": "Video publik Facebook, HD kalau ada.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ytmp4",
+   "name": "YouTube MP4",
+   "cat": "dl",
+   "desc": "Video YouTube dan Shorts jadi MP4.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ytmp3",
+   "name": "YouTube MP3",
+   "cat": "dl",
+   "desc": "Ambil audio dari video YouTube.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ytthumb",
+   "name": "Thumbnail YouTube",
+   "cat": "dl",
+   "desc": "Gambar sampul video ukuran penuh.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "xdl",
+   "name": "X / Twitter",
+   "cat": "dl",
+   "desc": "Video, GIF, dan foto dari postingan X.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify Track",
+   "cat": "dl",
+   "desc": "Satu lagu dari link track Spotify.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "soundcloud",
+   "name": "SoundCloud",
+   "cat": "dl",
+   "desc": "Track SoundCloud jadi MP3.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "pinterest",
+   "name": "Pinterest",
+   "cat": "dl",
+   "desc": "Gambar atau video dari sebuah pin.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "capcut",
+   "name": "CapCut Template",
+   "cat": "dl",
+   "desc": "Video dari template CapCut.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "mediafire",
+   "name": "MediaFire",
+   "cat": "dl",
+   "desc": "Link langsung tanpa halaman iklan.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "gdrive",
+   "name": "Google Drive",
+   "cat": "dl",
+   "desc": "Ubah link share jadi link unduh langsung.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ghzip",
+   "name": "GitHub ke ZIP",
+   "cat": "dl",
+   "desc": "Unduh satu repo GitHub sebagai ZIP.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "jwt",
+   "name": "JWT Decoder",
+   "cat": "dev",
+   "desc": "Baca isi token JWT, nggak dikirim ke mana pun.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "epoch",
+   "name": "Unix Timestamp",
+   "cat": "dev",
+   "desc": "Timestamp ke tanggal dan sebaliknya.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "warna",
+   "name": "Konversi Warna",
+   "cat": "dev",
+   "desc": "HEX ke RGB, HSL, dan CMYK.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "skema",
+   "name": "Skema Warna",
+   "cat": "dev",
+   "desc": "Kombinasi serasi dari satu warna.",
+   "local": true,
+   "fields": [
+    "v",
+    "m"
+   ]
+  },
+  {
+   "id": "kontras",
+   "name": "Cek Kontras",
+   "cat": "dev",
+   "desc": "Teks lu kebaca nggak? Standar WCAG.",
+   "local": true,
+   "fields": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "gradien",
+   "name": "CSS Gradient",
+   "cat": "dev",
+   "desc": "Racik gradien dan salin CSS-nya.",
+   "local": true,
+   "fields": [
+    "a",
+    "b",
+    "d"
+   ]
+  },
+  {
+   "id": "basis",
+   "name": "Konversi Bilangan",
+   "cat": "dev",
+   "desc": "Desimal, biner, oktal, dan heksa.",
+   "local": true,
+   "fields": [
+    "v",
+    "b"
+   ]
+  },
+  {
+   "id": "csvjson",
+   "name": "CSV ⇄ JSON",
+   "cat": "dev",
+   "desc": "Tabel jadi JSON atau sebaliknya, otomatis.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "htmlesc",
+   "name": "HTML Escape",
+   "cat": "dev",
+   "desc": "Amankan kode biar tampil di halaman.",
+   "local": true,
+   "fields": [
+    "m",
+    "v"
+   ]
+  },
+  {
+   "id": "cssmin",
+   "name": "Minify CSS",
+   "cat": "dev",
+   "desc": "Buang spasi dan komentar dari CSS.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "metatag",
+   "name": "Meta Tag SEO",
+   "cat": "dev",
+   "desc": "Tag SEO dan Open Graph buat website lu.",
+   "local": true,
+   "fields": [
+    "t",
+    "d",
+    "u",
+    "i"
+   ]
+  },
+  {
+   "id": "chmod",
+   "name": "Chmod",
+   "cat": "dev",
+   "desc": "Terjemahin izin file Linux, misal 755.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "npm",
+   "name": "Info Paket npm",
+   "cat": "dev",
+   "desc": "Versi terbaru, lisensi, dan dependensi.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "device",
+   "name": "Info Perangkat",
+   "cat": "dev",
+   "desc": "Layar, browser, dan kemampuan HP/PC lu.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "dns",
+   "name": "DNS Lookup",
+   "cat": "web",
+   "desc": "Cek record A, AAAA, MX, TXT, NS, CNAME.",
+   "local": false,
+   "fields": [
+    "v",
+    "t"
+   ]
+  },
+  {
+   "id": "whois",
+   "name": "Whois Domain",
+   "cat": "web",
+   "desc": "Kapan domain dibuat dan kapan habis.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "wayback",
+   "name": "Arsip Website",
+   "cat": "web",
+   "desc": "Lihat tampilan lama sebuah website.",
+   "local": false,
+   "fields": [
+    "v",
+    "d"
+   ]
+  },
+  {
+   "id": "gempa",
+   "name": "Gempa Terkini",
+   "cat": "web",
+   "desc": "Info gempa terbaru langsung dari BMKG.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "udara",
+   "name": "Kualitas Udara",
+   "cat": "web",
+   "desc": "AQI dan polusi PM2.5 kota lu.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "hn",
+   "name": "Berita Teknologi",
+   "cat": "web",
+   "desc": "Yang lagi ramai di Hacker News.",
+   "local": false,
+   "fields": []
+  },
+  {
+   "id": "lirik",
+   "name": "Lirik Lagu",
+   "cat": "hibur",
+   "desc": "Cari lirik dari judul atau penyanyi.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "lagu",
+   "name": "Cari Lagu",
+   "cat": "hibur",
+   "desc": "Dengar cuplikan 30 detik dan cek albumnya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "radio",
+   "name": "Radio Online",
+   "cat": "hibur",
+   "desc": "Putar radio Indonesia langsung di sini.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "serial",
+   "name": "Info Serial TV",
+   "cat": "hibur",
+   "desc": "Rating, genre, dan sinopsis serial.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "buku",
+   "name": "Cari Buku",
+   "cat": "hibur",
+   "desc": "Jutaan buku dari Open Library.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "resep",
+   "name": "Resep Masakan",
+   "cat": "hibur",
+   "desc": "Cari resep, atau kosongin buat ide acak.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "pokemon",
+   "name": "Pokédex",
+   "cat": "hibur",
+   "desc": "Tipe, statistik, dan gambar Pokémon.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "kalkulator",
+   "name": "Kalkulator Ilmiah",
+   "cat": "data",
+   "desc": "Ketik rumusnya: akar, pangkat, sin, log.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "persen",
+   "name": "Hitung Persen",
+   "cat": "data",
+   "desc": "X% dari Y, dan kenaikan dari X ke Y.",
+   "local": true,
+   "fields": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "patungan",
+   "name": "Bagi Tagihan",
+   "cat": "data",
+   "desc": "Patungan makan plus pajak dan servis.",
+   "local": true,
+   "fields": [
+    "t",
+    "n",
+    "p"
+   ]
+  },
+  {
+   "id": "bbm",
+   "name": "Biaya Bensin",
+   "cat": "data",
+   "desc": "Perkiraan ongkos bensin perjalanan.",
+   "local": true,
+   "fields": [
+    "j",
+    "k",
+    "h"
+   ]
+  },
+  {
+   "id": "kalori",
+   "name": "Kebutuhan Kalori",
+   "cat": "data",
+   "desc": "BMR dan kalori harian (Mifflin-St Jeor).",
+   "local": true,
+   "fields": [
+    "g",
+    "u",
+    "b",
+    "t",
+    "a"
+   ]
+  },
+  {
+   "id": "statistik",
+   "name": "Rata-rata & Statistik",
+   "cat": "data",
+   "desc": "Mean, median, modus, dan simpangan baku.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "investasi",
+   "name": "Bunga Majemuk",
+   "cat": "data",
+   "desc": "Simulasi nabung rutin dengan imbal hasil.",
+   "local": true,
+   "fields": [
+    "a",
+    "m",
+    "r",
+    "y"
+   ]
+  },
+  {
+   "id": "romawi",
+   "name": "Angka Romawi",
+   "cat": "data",
+   "desc": "Angka biasa ke Romawi dan sebaliknya.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "catatan",
+   "name": "Catatan",
+   "cat": "produktif",
+   "desc": "Nulis cepat, otomatis tersimpan di perangkat.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "todo",
+   "name": "To-Do List",
+   "cat": "produktif",
+   "desc": "Daftar tugas simpel yang bisa dicentang.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "stopwatch",
+   "name": "Stopwatch",
+   "cat": "produktif",
+   "desc": "Hitung waktu sampai seperseratus detik.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "timer",
+   "name": "Timer",
+   "cat": "produktif",
+   "desc": "Hitung mundur, bunyi kalau selesai.",
+   "local": true,
+   "fields": [
+    "n"
+   ]
+  },
+  {
+   "id": "pomodoro",
+   "name": "Pomodoro",
+   "cat": "produktif",
+   "desc": "Fokus 25 menit, istirahat 5 menit.",
+   "local": true,
+   "fields": [
+    "n"
+   ]
+  },
+  {
+   "id": "jamdunia",
+   "name": "Jam Dunia",
+   "cat": "produktif",
+   "desc": "Waktu sekarang di kota-kota besar.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "libur",
+   "name": "Hari Libur Nasional",
+   "cat": "produktif",
+   "desc": "Tanggal merah Indonesia per tahun.",
+   "local": false,
+   "fields": [
+    "y"
+   ]
+  },
+  {
+   "id": "mundur",
+   "name": "Hitung Mundur Tanggal",
+   "cat": "produktif",
+   "desc": "Berapa lama lagi ke hari penting lu.",
+   "local": true,
+   "fields": [
+    "d"
+   ]
+  },
+  {
+   "id": "undian",
+   "name": "Undian Nama",
+   "cat": "seru",
+   "desc": "Pilih pemenang giveaway secara acak.",
+   "local": true,
+   "fields": [
+    "v",
+    "n"
+   ]
+  },
+  {
+   "id": "dadu",
+   "name": "Lempar Dadu",
+   "cat": "seru",
+   "desc": "Satu sampai enam dadu sekaligus.",
+   "local": true,
+   "fields": [
+    "n"
+   ]
+  },
+  {
+   "id": "koin",
+   "name": "Lempar Koin",
+   "cat": "seru",
+   "desc": "Angka atau gambar? Biar koin yang mutusin.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "acak",
+   "name": "Angka Acak",
+   "cat": "seru",
+   "desc": "Angka random di rentang yang lu mau.",
+   "local": true,
+   "fields": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "bantupilih",
+   "name": "Bantu Pilih",
+   "cat": "seru",
+   "desc": "Bingung? Tulis pilihannya, dipilihin.",
+   "local": true,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ailogo",
+   "name": "Logo AI",
+   "cat": "ai",
+   "desc": "Ide logo minimalis buat brand lu.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "aianime",
+   "name": "Anime AI",
+   "cat": "ai",
+   "desc": "Karakter atau adegan gaya anime.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "aistiker",
+   "name": "Stiker AI",
+   "cat": "ai",
+   "desc": "Gambar lucu gaya stiker.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "bmi",
+   "name": "BMI",
+   "cat": "data",
+   "desc": "Indeks Massa Tubuh dan kategorinya.",
+   "local": true,
+   "fields": [
+    "bb",
+    "tb"
+   ]
+  },
+  {
+   "id": "kalori",
+   "name": "Kalkulator Kalori",
+   "cat": "data",
+   "desc": "Perkiraan kebutuhan kalori harian (Mifflin-St Jeor).",
+   "local": true,
+   "fields": [
+    "bb",
+    "tb",
+    "u",
+    "jk",
+    "a"
+   ]
+  },
+  {
+   "id": "diskon",
+   "name": "Hitung Diskon",
+   "cat": "data",
+   "desc": "Harga akhir dan tabungan kalau ada diskon.",
+   "local": true,
+   "fields": [
+    "h",
+    "p"
+   ]
+  },
+  {
+   "id": "tip",
+   "name": "Hitung Tip & Split",
+   "cat": "data",
+   "desc": "Total tip dan pembagian per orang.",
+   "local": true,
+   "fields": [
+    "b",
+    "p",
+    "o"
+   ]
+  },
+  {
+   "id": "suhu",
+   "name": "Konversi Suhu",
+   "cat": "data",
+   "desc": "Celsius, Fahrenheit, dan Kelvin.",
+   "local": true,
+   "fields": [
+    "v",
+    "d",
+    "k"
+   ]
+  },
+  {
+   "id": "paswwod",
+   "name": "Generate Password",
+   "cat": "dev",
+   "desc": "Password acak kuat dari karakter aman.",
+   "local": true,
+   "fields": [
+    "n"
+   ]
+  },
+  {
+   "id": "uuid",
+   "name": "Generate UUID",
+   "cat": "dev",
+   "desc": "UUID v4 baru untuk ID atau token.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "timestamp",
+   "name": "Waktu & Timestamp",
+   "cat": "produktif",
+   "desc": "ISO, epoch, dan format lokal sekarang.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "konversi",
+   "name": "Konversi Ukuran",
+   "cat": "data",
+   "desc": "Panjang, berat, dan suhu sederhana.",
+   "local": true,
+   "fields": [
+    "v",
+    "d",
+    "k"
+   ]
+  },
+  {
+   "id": "md2html",
+   "name": "Markdown ke HTML",
+   "cat": "teks",
+   "desc": "Ubah catatan Markdown jadi HTML rapi atau pratinjau langsung.",
+   "local": true,
+   "fields": [
+    "mode",
+    "md"
+   ]
+  },
+  {
+   "id": "jsonfmt",
+   "name": "JSON Rapi + Validasi",
+   "cat": "dev",
+   "desc": "Format, minify, sekaligus cek JSON-nya valid atau nggak.",
+   "local": true,
+   "fields": [
+    "mode",
+    "src"
+   ]
+  },
+  {
+   "id": "csv2xls",
+   "name": "CSV ke Excel",
+   "cat": "data",
+   "desc": "Tempel CSV, langsung jadi file Excel (.xls), JSON, atau tabel Markdown.",
+   "local": true,
+   "fields": [
+    "mode",
+    "src"
+   ]
+  },
+  {
+   "id": "gzipb64",
+   "name": "Gzip + Base64",
+   "cat": "dev",
+   "desc": "Kompres teks jadi gzip base64 atau buka lagi gzip base64 ke teks asli.",
+   "local": true,
+   "fields": [
+    "dir",
+    "src"
+   ]
+  },
+  {
+   "id": "tilang",
+   "name": "Cek Denda Tilang",
+   "cat": "data",
+   "desc": "Perkirakan denda maksimum tilang sesuai UU Lalu Lintas + jumlah pelanggaran.",
+   "local": true,
+   "fields": [
+    "jenis",
+    "n"
+   ]
+  },
+  {
+   "id": "pajak",
+   "name": "Hitung Pajak Praktis",
+   "cat": "data",
+   "desc": "PPN 11%, PPh final UMKM 0,5%, atau PPh 23 2% — langsung lihat rinciannya.",
+   "local": true,
+   "fields": [
+    "jenis",
+    "nominal"
+   ]
+  },
+  {
+   "id": "liburnas",
+   "name": "Libur Nasional Tetap",
+   "cat": "produktif",
+   "desc": "Daftar libur nasional tanggal tetap + hitung mundur ke libur berikutnya.",
+   "local": true,
+   "fields": [
+    "y"
+   ]
+  },
+  {
+   "id": "waris",
+   "name": "Kalkulator Warisan",
+   "cat": "data",
+   "desc": "Hitung bagian ahli waris (faraid ringkas) + lihat rumusnya.",
+   "local": true,
+   "fields": [
+    "harta",
+    "pasangan",
+    "anakL",
+    "anakP",
+    "ibu",
+    "ayah"
+   ]
+  },
+  {
+   "id": "promptlib",
+   "name": "Prompt Library",
+   "cat": "produktif",
+   "desc": "Kumpulan template prompt siap tempel buat AI — tinggal salin dan isi.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "ocr",
+   "name": "Baca Teks dari Gambar (OCR)",
+   "cat": "gambar",
+   "desc": "Foto dokumen/brosur → jadi teks yang bisa disalin. Mesin OCR dimuat cuma pas dipakai.",
+   "local": false,
+   "fields": [
+    "img",
+    "lang"
+   ]
+  },
+  {
+   "id": "qroff",
+   "name": "QR Generator Offline",
+   "cat": "gambar",
+   "desc": "Bikin QR dari teks/link tanpa internet. SVG tajam, bisa diunduh.",
+   "local": true,
+   "fields": [
+    "teks",
+    "ecc"
+   ]
+  },
+  {
+   "id": "bundel",
+   "name": "Bundel: Link WA + QR",
+   "cat": "produktif",
+   "desc": "Sekali isi: langsung dapat link wa.me siap klik, QR-nya, dan teks pesan rapi.",
+   "local": true,
+   "fields": []
+  },
+  {
+   "id": "ttsmp3",
+   "name": "TTS ke MP3",
+   "cat": "teks",
+   "desc": "Ubah teks jadi file MP3 yang bisa diunduh (server TTS, tanpa API key).",
+   "local": true,
+   "fields": [
+    "v",
+    "tl"
+   ]
+  }
+ ],
+ "cats": [
+  {
+   "id": "all",
+   "name": "Semua"
+  },
+  {
+   "id": "teks",
+   "name": "Teks"
+  },
+  {
+   "id": "gambar",
+   "name": "Gambar"
+  },
+  {
+   "id": "web",
+   "name": "Web"
+  },
+  {
+   "id": "data",
+   "name": "Hitung"
+  },
+  {
+   "id": "seru",
+   "name": "Seru"
+  },
+  {
+   "id": "ai",
+   "name": "AI"
+  },
+  {
+   "id": "dl",
+   "name": "Unduh"
+  },
+  {
+   "id": "dev",
+   "name": "Dev"
+  },
+  {
+   "id": "produktif",
+   "name": "Produktif"
+  },
+  {
+   "id": "hibur",
+   "name": "Hiburan"
+  },
+  {
+   "id": "baru",
+   "name": "Baru"
+  }
+ ]
+}
