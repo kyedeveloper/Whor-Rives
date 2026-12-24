@@ -379,12 +379,15 @@
 
 <!-- bottom nav mobile -->
 <nav class="bnav" id="bnav" aria-label="Navigasi bawah">
-  <button class="on" type="button" data-view="tools"><i data-ico="home"></i><span>Jelajah</span></button>
-  <button type="button" data-palette><i class="bn-search">⌕</i><span>Cari</span></button>
-  <button type="button" data-view="scriptbot"><i data-ico="file"></i><span>Script Bot</span></button>
-  <button type="button" data-view="profile"><i data-ico="user"></i><span>Profil</span></button>
-  <button type="button" data-view="settings"><i data-ico="sliders"></i><span>Setelan</span></button>
-  <button type="button" data-view="about"><i data-ico="sparkle"></i><span>Tentang</span></button>
+  <div class="bn-pill">
+    <button class="bn-item on" type="button" data-view="tools" aria-label="Beranda"><i data-ico="home"></i><span>Beranda</span></button>
+    <button class="bn-item" type="button" data-view="about" aria-label="Info web"><i data-ico="info"></i><span>Info</span></button>
+    <button class="bn-item bn-x" type="button" data-palette aria-label="Cari tool" title="Cari tool"><i data-ico="search"></i></button>
+    <button class="bn-item bn-x" type="button" data-view="scriptbot" aria-label="Script Bot" title="Script Bot"><i data-ico="file"></i></button>
+    <button class="bn-item bn-x" type="button" data-view="profile" aria-label="Profil" title="Profil"><i data-ico="user"></i></button>
+    <button class="bn-item bn-x" type="button" data-view="settings" aria-label="Setelan" title="Setelan"><i data-ico="sliders"></i></button>
+    <button class="bn-item bn-toggle" type="button" id="bnToggle" aria-label="Menu lainnya" aria-expanded="false"><i data-ico="plus"></i><span>Lainnya</span></button>
+  </div>
 </nav>
 
 <!-- floating buttons -->

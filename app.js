@@ -5,6 +5,7 @@
 const _sv = d => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const ICO = {
   home: _sv('<path d="M3.5 10.6 12 3.5l8.5 7.1V20a1 1 0 0 1-1 1h-4.6v-6.3H9.1V21H4.5a1 1 0 0 1-1-1z"/>'),
+  info: _sv('<circle cx="12" cy="12" r="9"/><path d="M12 11.2v5"/><circle cx="12" cy="7.7" r=".8" fill="currentColor" stroke="none"/>'),
   user: _sv('<circle cx="12" cy="8" r="3.5"/><path d="M4.6 20.2c.9-3.5 3.8-5.5 7.4-5.5s6.5 2 7.4 5.5"/>'),
   sliders: _sv('<path d="M4 7h8M17.5 7H20M4 17h3M12.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.7" cy="17" r="2.2"/>'),
   sparkle: _sv('<path d="M11 3.5l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'),
@@ -4095,6 +4096,58 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localh
 let ipBtn = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ipBtn = e; toast('Bisa di-install jadi app — buka Pengaturan ya'); });
 window.W5 = W5;
+
+
+/* ---------- v6: dock 3 tab + progress bar ---------- */
+(function () {
+  const nav = document.getElementById('bnav');
+  const toggle = document.getElementById('bnToggle');
+  if (!nav || !toggle) return;
+  const setOpen = o => {
+    nav.classList.toggle('open', o);
+    toggle.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (!o) sync();
+  };
+  toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', e => {
+    if (e.target.closest('[data-view],[data-palette]')) setTimeout(() => setOpen(false), 90);
+  });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  // geser ke bawah = tutup dock
+  let ly = 0;
+  window.addEventListener('scroll', () => {
+    if (nav.classList.contains('open') && window.scrollY > ly + 70) setOpen(false);
+    ly = window.scrollY;
+  }, { passive: true });
+
+  // titik penanda kalau view yang aktif ada di dalam menu melebar
+  const sync = () => {
+    const v = document.body.dataset.view;
+    const inMore = !!nav.querySelector('.bn-x[data-view="' + v + '"]');
+    toggle.classList.toggle('has-on', inMore && !nav.classList.contains('open'));
+  };
+  const syncOpen = () => { toggle.classList.remove('has-on'); if (!nav.classList.contains('open')) sync(); };
+  new MutationObserver(() => { sync(); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  toggle.addEventListener('click', () => setTimeout(sync, 0));
+  sync();
+})();
+
+(function () {
+  const bar = document.createElement('div');
+  bar.id = 'wrProg'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 40 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', upd, { passive: true });
+  upd();
+})();
 
 initSocial();
 }, 60);

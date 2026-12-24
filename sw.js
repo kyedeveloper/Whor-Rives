@@ -1,5 +1,5 @@
 /* Whor'Rives service worker — offline shell (network-first, cache fallback) */
-const VER = 'wr-v5-12';
+const VER = 'wr-v5-13';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './vendor/qrcode.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './api-docs', './admin'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));

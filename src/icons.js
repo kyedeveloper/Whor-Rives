@@ -5,6 +5,7 @@
 const _sv = d => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const ICO = {
   home: _sv('<path d="M3.5 10.6 12 3.5l8.5 7.1V20a1 1 0 0 1-1 1h-4.6v-6.3H9.1V21H4.5a1 1 0 0 1-1-1z"/>'),
+  info: _sv('<circle cx="12" cy="12" r="9"/><path d="M12 11.2v5"/><circle cx="12" cy="7.7" r=".8" fill="currentColor" stroke="none"/>'),
   user: _sv('<circle cx="12" cy="8" r="3.5"/><path d="M4.6 20.2c.9-3.5 3.8-5.5 7.4-5.5s6.5 2 7.4 5.5"/>'),
   sliders: _sv('<path d="M4 7h8M17.5 7H20M4 17h3M12.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.7" cy="17" r="2.2"/>'),
   sparkle: _sv('<path d="M11 3.5l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'),
