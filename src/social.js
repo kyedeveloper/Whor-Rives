@@ -349,7 +349,7 @@ function injectSocial() {
       </select>
       <label class="soc-lbl" for="sbFile">File script</label>
       <input id="sbFile" class="inp" type="file" accept=".js,.mjs,.cjs,.ts,.py,.json,.zip,.txt,.sh,.md,.yml,.yaml,.php,.lua,.java,.cs,.go,.rb,.env,.conf,.toml,.xml,.html,.css">
-      <small class="soc-hint" id="sbFileHint">Maksimal 600 KB. File bisa berupa .js, .zip, .py, .json, atau teks lain.</small>
+      <small class="soc-hint" id="sbFileHint">Maksimal 15 MB. File bisa berupa .js, .zip, .py, .json, atau teks lain.</small>
       <label class="soc-lbl" for="sbFname">Nama file</label>
       <input id="sbFname" class="inp" type="text" maxlength="80" placeholder="otomatis dari file, contoh: echo.py">
       <label class="soc-lbl" for="sbDesc">Deskripsi bot</label>
@@ -658,12 +658,45 @@ function dataUrlToBlob(dataUrl) {
   return new Blob([arr], { type: mime });
 }
 
+function bufToB64(u8) {
+  let s = '';
+  const step = 0x8000;
+  for (let i = 0; i < u8.length; i += step) s += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+  return btoa(s);
+}
+
+async function sbChunk(id, i) {
+  const r = await fetch('/api/social?k=scripts&id=' + encodeURIComponent(id) + '&chunk=' + i, { credentials: 'same-origin' });
+  if (!r.ok) throw new Error(await socErr(r));
+  const d = await r.json();
+  const bin = atob(d.data || '');
+  const u = new Uint8Array(bin.length);
+  for (let j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
+  return u;
+}
+
+async function sbBlob(s) {
+  if (s.data) return dataUrlToBlob(s.data);
+  if (s.chunks) {
+    const parts = [];
+    for (let i = 0; i < s.chunks; i++) parts.push(await sbChunk(s.id, i));
+    return new Blob(parts, { type: s.mime || 'application/octet-stream' });
+  }
+  throw new Error('Data script kosong');
+}
+
+async function sbPreviewText(s) {
+  if (s.data) return (await dataUrlToBlob(s.data).text());
+  if (s.chunks) return new TextDecoder().decode(await sbChunk(s.id, 0));
+  return '';
+}
+
 async function sbAction(act, id) {
   if (!id) return;
   try {
     if (act === 'dl') {
       const s = await sbGet(id);
-      const blob = dataUrlToBlob(s.data);
+      const blob = await sbBlob(s);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = s.filename || 'script.txt';
@@ -680,7 +713,7 @@ async function sbAction(act, id) {
       if (s.desc) body += '<p class="soc-p">' + esc(s.desc) + '</p>';
       if (isText) {
         let txt = '';
-        try { txt = await dataUrlToBlob(s.data).text(); } catch (e) {}
+        try { txt = await sbPreviewText(s); } catch (e) {}
         body += '<pre class="sbx-code">' + esc(txt.slice(0, 20000)) + (txt.length > 20000 ? '\n\n... (dipotong, unduh file buat lihat semua)' : '') + '</pre>';
       } else {
         body += '<div class="sbx-bin">File biner ' + esc(s.filename) + ' (' + socFmtSize(s.size) + '). Unduh aja buat lihat isinya.</div>';
@@ -772,7 +805,7 @@ function sbOpenForm(s) {
     sbState.editData = s.data;
     if (hint) hint.dataset.oldname = s.filename || 'script.txt';
     if (hint) hint.textContent = 'File sekarang: ' + s.filename + ' (' + socFmtSize(s.size) + '). Pilih file baru kalau mau ganti, atau biarin kosong.';
-  } else if (hint) hint.textContent = 'Maksimal 600 KB. File bisa berupa .js, .zip, .py, .json, atau teks lain.';
+  } else if (hint) hint.textContent = 'Maksimal 15 MB. File bisa berupa .js, .zip, .py, .json, atau teks lain.';
   ov.classList.add('show');
   setTimeout(() => { const i = $('#sbName'); if (i) i.focus(); }, 100);
 }
@@ -784,33 +817,51 @@ function sbSave(f) {
   const id = $('#sbEditId').value;
   const fileIn = $('#sbFile');
   const file = fileIn && fileIn.files && fileIn.files[0];
+  const fnInput = $('#sbFname') && $('#sbFname').value.trim();
+  const hint = $('#sbFileHint');
+  const filename = fnInput || (file && file.name) || (hint && hint.dataset.oldname) || 'script.txt';
   if (name.length < 2) { toast('Nama script minimal 2 karakter'); return; }
-  if (!file && !sbState.editData) { toast('Pilih file script dulu'); return; }
-  if (file && file.size > 600 * 1024) { toast('File kegedean, maksimal 600 KB', 'err'); return; }
+  if (!file && !id) { toast('Pilih file script dulu'); return; }
+  if (file && file.size > 15 * 1024 * 1024) { toast('File kegedean, maksimal 15 MB', 'err'); return; }
   const btn = $('#sbSaveBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Nyimpen...'; }
   const done = () => { if (btn) { btn.disabled = false; btn.textContent = 'Simpan script'; } };
-  const send = data => {
-    fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'save', id: id || undefined, name, cat, desc, filename: (($('#sbFname') && $('#sbFname').value.trim()) || (file && file.name) || (sbState.editData && $('#sbFileHint').dataset.oldname) || 'script.txt'), data }) })
-      .then(async r => {
-        if (!r.ok) { toast(await socErr(r), 'err'); done(); return; }
-        await r.json();
-        f.closest('.soc-ov').classList.remove('show');
-        toast(id ? 'Script diupdate' : 'Script berhasil diupload');
-        sbState.editData = null;
-        sbState.list = [];
-        await sbLoad();
-        done();
-      })
-      .catch(() => { toast('Gagal nyimpen script', 'err'); done(); });
+  const finish = async (msg) => {
+    f.closest('.soc-ov').classList.remove('show');
+    toast(msg || (id ? 'Script diupdate' : 'Script berhasil diupload'));
+    sbState.editData = null;
+    sbState.list = [];
+    await sbLoad();
+    done();
   };
-  if (file) {
-    const rd = new FileReader();
-    rd.onload = () => send(String(rd.result || ''));
-    rd.onerror = () => { toast('File gagal dibaca', 'err'); done(); };
-    rd.readAsDataURL(file);
-  } else {
-    send(sbState.editData);
-  }
+  const call = async (payload) => {
+    const r = await fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error(await socErr(r));
+    return r.json();
+  };
+  (async () => {
+    try {
+      if (!file) {
+        await call({ action: 'meta', id, name, cat, desc, filename });
+        await finish();
+        return;
+      }
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const mime = file.type || 'application/octet-stream';
+      const init = await call({ action: 'init', id: id || undefined, name, cat, desc, filename, mime, size: buf.length });
+      const chunkSize = init.chunkSize || (512 * 1024);
+      const total = init.chunks || Math.ceil(buf.length / chunkSize);
+      for (let i = 0; i < total; i++) {
+        const part = buf.subarray(i * chunkSize, (i + 1) * chunkSize);
+        await call({ action: 'chunk', uploadId: init.uploadId, i, data: bufToB64(part) });
+        if (btn) btn.textContent = 'Nyimpen... ' + Math.round(((i + 1) / total) * 100) + '%';
+      }
+      await call({ action: 'commit', uploadId: init.uploadId });
+      await finish();
+    } catch (e) {
+      toast(e.message || 'Gagal nyimpen script', 'err');
+      done();
+    }
+  })();
 }
 
 /* ============================ WHOR CS ============================ */
