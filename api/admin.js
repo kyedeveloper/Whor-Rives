@@ -62,13 +62,13 @@ export default async function handler(req, res) {
 
   if (req.method === 'POST') {
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || 'unknown';
-    if (limited(ip)) return res.status(429).json({ error: 'Kebanyakan percobaan. Coba lagi sebentar.' });
     let b = req.body;
-    if (limited(ip, 30, 60 * 1000)) return res.status(429).json({ error: 'Terlalu banyak request.' });
     if (typeof b === 'string') { try { b = JSON.parse(b || '{}'); } catch (e) { b = {}; } }
     b = b || {};
     const action = String(b.action || '');
     const key = String(b.key || req.headers['x-admin-key'] || '');
+    const limit = action === 'login' || action === 'verify' || action === 'setup' ? 12 : 30;
+    if (limited(ip, limit, 60 * 1000)) return res.status(429).json({ error: 'Terlalu banyak request. Coba lagi sebentar.' });
 
     if (action === 'setup') {
       const r = await adminSetup(key);
