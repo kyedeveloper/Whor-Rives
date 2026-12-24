@@ -321,10 +321,10 @@ async function findSelected() {
 }
 
 async function saveAccount() {
-  const u = await findSelected();
-  if (!u) return;
+  const username = $('#acctUsername').value.trim().toLowerCase();
+  if (!username) return setMsg($('#acctResult'), 'Masukkan username dulu.', 'err');
   const mode = $('#acctMode').value;
-  const body = { action: 'setUser', username: u.username, mode };
+  const body = { action: 'setUser', username, mode };
   if (mode === 'level') {
     const lvl = Math.floor(Number($('#acctLevel').value));
     if (!Number.isFinite(lvl) || lvl < 1 || lvl > 100) return setMsg($('#acctResult'), 'Level harus 1–100.', 'err');
