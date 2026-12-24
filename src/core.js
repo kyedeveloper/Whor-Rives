@@ -810,6 +810,7 @@ const link = ph => [{ k: 'v', type: 'url', label: 'Link', ph, paste: true }];
 const RX = {
   tt: /tiktok\.com/i, ig: /instagram\.com/i, fb: /facebook\.com|fb\.watch/i, yt: /youtube\.com|youtu\.be/i, x: /(^|\/\/|\.)(x|twitter)\.com/i,
   sp: /open\.spotify\.com/i, sc: /soundcloud\.com/i, pin: /pinterest\.|pin\.it/i, cc: /capcut\.com/i, mf: /mediafire\.com/i, gd: /drive\.google\.com|docs\.google\.com/i,
+  vm: /vimeo\.com/i, th: /threads\.(com|net)/i, igs: /instagram\.com\/stories\//i,
 };
 const spotify = u => async () => {
   const d = (await JT(NX + 'spotify/?url=' + enc(u))).data || {};
@@ -828,14 +829,72 @@ const gdrive = u => async () => {
   if (!id) throw new Error('ID file Drive nggak ketemu di link itu');
   return { title: 'File Google Drive', sub: 'File harus dibagikan ke "siapa saja yang punya link"', items: [{ kind: 'file', direct: true, url: 'https://drive.usercontent.google.com/download?id=' + id + '&export=download&confirm=t', name: 'drive', label: 'File' }] };
 };
+const uniqU = a => [...new Set(a)];
+const pinDl = u => async () => {
+  const d = (await JT(NX + 'pin/?url=' + enc(u))).data || {}, c2 = d.content || {}, t = (d.post && d.post.title) || 'pinterest';
+  const vs = uniqU([].concat(c2.videos || [], d.video_url || d.video || []).filter(x => typeof x === 'string' && safeUrl(x)));
+  const is = uniqU([].concat(c2.images || [], d.image_url || d.image || []).filter(x => typeof x === 'string' && safeUrl(x)));
+  const items = [];
+  vs.forEach((x, i) => items.push({ kind: 'video', url: x, name: fname('pinterest ' + (i + 1), 'mp4'), label: 'Video ' + (i + 1) }));
+  is.forEach((x, i) => items.push({ kind: 'image', url: x, name: fname('pinterest ' + (i + 1), 'jpg'), label: 'Gambar ' + (i + 1) }));
+  const un = d.user && d.user.username && d.user.username !== '(unknown)' ? '@' + d.user.username : '';
+  return { title: t === '(no title)' ? 'Pinterest' : t, sub: [un, is.length + vs.length + ' media'].filter(Boolean).join(' · '), thumb: is[0] || '', items };
+};
+const igPost = u => async () => {
+  const d = await JT(NX + 'ig/?url=' + enc(u)), r = d.result || d.data || d;
+  const urls = uniqU([].concat(r.urls || r.url || []).map(x => typeof x === 'string' ? x : x && (x.url || x.download_url)).filter(safeUrl));
+  const tt = String((r.title || (r.post && r.post.title) || '')).replace(/^\(no title\)$/, '');
+  return { title: tt || 'Instagram', sub: urls.length + ' file siap diunduh', thumb: r.thumbnail || r.thumb || '', items: urls.map((x, i) => ({ kind: 'file', url: x, name: fname('instagram ' + (i + 1), 'mp4'), label: 'Media ' + (i + 1) })) };
+};
+const fbDl = u => async () => {
+  const d = await JT(NX + 'fb/?url=' + enc(u)), arr = Array.isArray(d.data) ? d.data : Array.isArray(d.result) ? d.result : [];
+  const seen = new Set(), items = [];
+  arr.forEach(x => {
+    const url = x && (x.url || x.link);
+    if (!safeUrl(url) || seen.has(url)) return;
+    seen.add(url);
+    const q = strip(x.quality || 'video').toLowerCase() || 'video';
+    items.push({ kind: 'video', url, name: fname('facebook ' + q, 'mp4'), label: (x.quality ? strip(x.quality) : 'Video') + (items.length ? ' ' + (items.length + 1) : '') });
+  });
+  const tt = String(d.title || '').replace(/^\(no title\)$/, '');
+  return { title: tt || 'Facebook', sub: items.length + ' kualitas tersedia', items };
+};
+const snapTik = u => async () => {
+  const d = await JT(NX + 'snaptik/?url=' + enc(u)), links = d.download_links || [], t = d.title || 'tiktok';
+  const items = links.filter(x => x && safeUrl(x.url)).map((x, i) => {
+    const ty = strip(x.type || ''), au = /mp3|audio|music/i.test(ty + ' ' + x.url);
+    return { kind: au ? 'audio' : 'video', url: x.url, name: fname(t, au ? 'mp3' : 'mp4'), label: ty || (au ? 'Audio MP3' : 'Video ' + (i + 1)) };
+  });
+  return { title: d.title, sub: 'snaptik', thumb: d.thumbnail, items };
+};
+const igStory = name => async () => {
+  const d = await JT(NX + 'igstories/?username=' + enc(name)), arr = Array.isArray(d.data) ? d.data : Array.isArray(d.result) ? d.result : [];
+  const items = arr.filter(x => x && safeUrl(x.url)).map((x, i) => {
+    const isv = /mp4|video/i.test(x.type || '') || /\.mp4/i.test(x.url);
+    return { kind: isv ? 'video' : 'image', url: x.url, name: fname(name + ' ' + (i + 1), isv ? 'mp4' : 'jpg'), label: (isv ? 'Video ' : 'Foto ') + (i + 1) };
+  });
+  return { title: 'Story @' + name, sub: items.length + ' story aktif', items };
+};
+const spSearch = q => async () => {
+  const d = (await JT(NX + 'spotifyplay/?q=' + enc(q))).data || {};
+  return { title: d.title, sub: [d.artist, d.album, d.duration].filter(Boolean).join(' · '), thumb: d.cover, items: d.mp3_url ? [{ kind: 'audio', url: d.mp3_url, name: fname(d.title + ' - ' + (d.artist || ''), 'mp3'), label: 'Audio MP3' + (d.size ? ' · ' + (Math.round(d.size / 104857.6) / 10) + ' MB' : '') }] : [] };
+};
+const ytSearch = q => async () => {
+  const d = await JT(NX + 'ytplay/?q=' + enc(q)), x = d.data || {};
+  return { title: d.title, sub: [d.channel, d.duration, d.views && d.views + ' tayangan'].filter(Boolean).join(' · '), thumb: d.thumbnail, items: x.url ? [{ kind: 'audio', url: x.url, name: x.filename || fname(d.title, 'mp3'), label: ['Audio ' + (x.quality || 'MP3'), x.size].filter(Boolean).join(' · ') }] : [] };
+};
 function route(u) {
-  if (RX.tt.test(u)) return [tikwm(u), aio(u)];
-  if (RX.ig.test(u) || RX.fb.test(u)) return [snapsave(u), aio(u)];
+  if (RX.tt.test(u)) return [tikwm(u), snapTik(u), aio(u)];
+  if (RX.ig.test(u)) return [snapsave(u), igPost(u), aio(u)];
+  if (RX.fb.test(u)) return [snapsave(u), fbDl(u), aio(u)];
   if (RX.x.test(u)) return [tweet(u), aio(u)];
   if (RX.sp.test(u)) return [spotify(u), aio(u)];
   if (RX.cc.test(u)) return [capcut(u)];
   if (RX.mf.test(u)) return [mediafire(u)];
   if (RX.gd.test(u)) return [gdrive(u)];
+  if (RX.pin.test(u)) return [pinDl(u), aio(u)];
+  if (RX.th.test(u)) return [snapsave(u), aio(u)];
+  if (RX.sc.test(u) || RX.vm.test(u)) return [aio(u)];
   return [aio(u)];
 }
 tool('aio', 'dl', 'All-in-One Downloader', 'Tempel link apa aja, platformnya dideteksi otomatis.', '⚡', link('TikTok, IG, YouTube, FB, X, Spotify…'), ({ v }) => firstOk(route(needUrl(v))));
@@ -861,6 +920,20 @@ tool('pinterest', 'dl', 'Pinterest', 'Gambar atau video dari sebuah pin.', '📌
 tool('capcut', 'dl', 'CapCut Template', 'Video dari template CapCut.', '✂️', link('https://www.capcut.com/tv2/…'), ({ v }) => firstOk(route(needUrl(v, RX.cc, 'CapCut'))));
 tool('mediafire', 'dl', 'MediaFire', 'Link langsung tanpa halaman iklan.', '🔥', link('https://www.mediafire.com/file/…'), ({ v }) => firstOk(route(needUrl(v, RX.mf, 'MediaFire'))));
 tool('gdrive', 'dl', 'Google Drive', 'Ubah link share jadi link unduh langsung.', '📁', link('https://drive.google.com/file/d/…'), ({ v }) => firstOk(route(needUrl(v, RX.gd, 'Google Drive'))));
+tool('igstory', 'dl', 'Instagram Story', 'Story aktif dari username publik, foto atau video.', '📸', [{ k: 'v', type: 'text', label: 'Username Instagram', ph: 'instagram' }], ({ v }) => {
+  const n = String(v || '').trim().replace(/^@/, '').replace(/^https?:\/\/[^/]+\//i, '').split(/[/?#]/)[0];
+  if (!/^[\w.]{1,40}$/.test(n)) throw new Error('Tulis username Instagram-nya aja, contoh: instagram');
+  return firstOk([igStory(n), snapsave('https://www.instagram.com/stories/' + n + '/'), aio('https://www.instagram.com/stories/' + n + '/')]);
+});
+tool('spsearch', 'dl', 'Cari Lagu Spotify', 'Ketik judul atau nama artis, langsung dapat MP3-nya.', '🎵', [{ k: 'v', type: 'text', label: 'Judul lagu atau artis', ph: 'karna kamu' }], ({ v }) => {
+  if (!String(v || '').trim()) throw new Error('Tulis judul lagu atau nama artisnya');
+  return firstOk([spSearch(v.trim())]);
+});
+tool('ytsearch', 'dl', 'Cari Lagu di YouTube', 'Ketik judul, dapat audio MP3 dari YouTube.', '🎧', [{ k: 'v', type: 'text', label: 'Judul lagu atau video', ph: 'alone' }], ({ v }) => {
+  if (!String(v || '').trim()) throw new Error('Tulis judul lagu atau videonya');
+  return firstOk([ytSearch(v.trim())]);
+});
+tool('vimeo', 'dl', 'Vimeo', 'Video publik Vimeo jadi MP4.', '🎬', link('https://vimeo.com/…'), ({ v }) => firstOk(route(needUrl(v, RX.vm, 'Vimeo'))));
 tool('ghzip', 'dl', 'GitHub ke ZIP', 'Unduh satu repo GitHub sebagai ZIP.', '🗂️', link('https://github.com/user/repo'), ({ v }) => {
   const m = needUrl(v).match(/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:\/tree\/([^?#]+))?(?:[\/?#]|$)/i); if (!m) throw new Error('Formatnya https://github.com/user/repo');
   return { type: 'media', title: m[1] + '/' + m[2], items: [{ kind: 'file', direct: true, url: 'https://codeload.github.com/' + m[1] + '/' + m[2] + '/zip/' + (m[3] || 'HEAD'), name: m[2] + '.zip', label: 'Source ZIP' }] };
@@ -1595,7 +1668,7 @@ function readAsDataURL(file, maxW, q) {
 
 /* ---------- view switching ---------- */
 function showView(v) {
-  if (!['tools', 'profile', 'settings', 'about'].includes(v)) v = 'tools';
+  if (!['tools', 'profile', 'settings', 'about', 'scriptbot'].includes(v)) v = 'tools';
   state.view = v;
   $$('.view').forEach(s => { s.hidden = s.id !== 'view-' + v; });
   $$('[data-view]').forEach(b => { if (b.tagName === 'BUTTON') b.classList.toggle('on', b.dataset.view === v); });
@@ -1603,6 +1676,7 @@ function showView(v) {
   if (v === 'profile') renderProfile();
   if (v === 'settings') { syncSettingUI(); renderDataInfo(); renderFb(); }
   if (v === 'about') renderAbout();
+  if (v === 'scriptbot') { try { renderScriptBot(); } catch (e) {} }
   window.scrollTo({ top: 0, behavior: S.motion ? 'smooth' : 'auto' });
 }
 function abFmtNum(n) { return nf(Math.round(n)); }

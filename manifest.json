@@ -1,7 +1,7 @@
 {
   "name": "Whor'Rives — warung tool online",
   "short_name": "Whor'Rives",
-  "description": "174 tool gratis dalam satu tempat: konversi, hitung, gambar, teks. Jalan di browser, bisa offline.",
+  "description": "178 tool gratis dalam satu tempat: konversi, hitung, gambar, teks. Jalan di browser, bisa offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

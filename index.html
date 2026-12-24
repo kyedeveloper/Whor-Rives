@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Whor'Rives — warung tool online</title>
-<meta name="description" content="Whor'Rives: 174 tool gratis buat kerja, ngonten, dan iseng. Profil lu, level, streak, favorit, postingan — semua satu klik.">
+<meta name="description" content="Whor'Rives: 178 tool gratis buat kerja, ngonten, dan iseng. Profil lu, level, streak, favorit, postingan — semua satu klik.">
 <meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c9f74a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%230b0c10'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,7 @@
     <nav class="nav" aria-label="Menu utama">
       <button class="nav-btn on" data-view="tools"><i data-ico="home"></i><span>Jelajah</span><kbd>H</kbd></button>
       <button class="nav-btn" data-view="profile"><i data-ico="user"></i><span>Profil</span></button>
+      <button class="nav-btn" data-view="scriptbot"><i data-ico="file"></i><span>Script Bot</span></button>
       <button class="nav-btn" data-view="settings"><i data-ico="sliders"></i><span>Setelan</span></button>
       <button class="nav-btn" data-view="about"><i data-ico="sparkle"></i><span>Tentang</span></button>
     </nav>
@@ -67,6 +68,7 @@
         <input id="q" type="search" placeholder="Cari tool… coba &quot;qris&quot; atau &quot;cuaca&quot;" autocomplete="off" spellcheck="false">
         <kbd>/</kbd>
       </label>
+      <button class="icbtn dm-top" id="dmBtn" type="button" title="Pesan" aria-label="Pesan"><i data-ico="mail"></i><b id="dmBadge" hidden>0</b></button>
       <button class="icbtn" id="themeBtn" type="button" title="Ganti tema" aria-label="Ganti tema">☾</button>
       <button class="icbtn m-only" id="profChip" type="button" title="Profil" aria-label="Profil"><span id="pcAvM">T</span></button>
     </header>
@@ -75,6 +77,7 @@
 
       <!-- ===== TOOLS / HOME ===== -->
       <section class="view" id="view-tools">
+        <div class="sry-bar" id="storyBar" aria-label="Cerita pengguna"></div>
         <div class="stories" id="stories" aria-label="Sorotan"></div>
 
         <section class="hero2">
@@ -254,6 +257,26 @@
         </div>
       </section>
 
+      <!-- ===== SCRIPT BOT ===== -->
+      <section class="view" id="view-scriptbot" hidden>
+        <div class="sbx-wrap">
+          <div class="sbx-hero">
+            <div class="eyebrow"><i></i>komunitas · publik · gratis diunduh</div>
+            <h1>Script Bot</h1>
+            <p class="sub">Kumpulan script bot Telegram, WhatsApp, dan Discord. Semua orang bisa lihat dan unduh; unggah dan kelola cuma lewat akun khusus.</p>
+          </div>
+          <div class="sbx-bar">
+            <div class="sbx-chips" id="sbxChips" role="tablist" aria-label="Kategori script"></div>
+            <div class="sbx-actions">
+              <button class="btn ghost sm" id="sbxLogin" type="button"><i data-ico="lock"></i><span>Login akun khusus</span></button>
+              <button class="btn sm" id="sbxAdd" type="button" hidden><i data-ico="upload"></i><span>Upload script</span></button>
+            </div>
+          </div>
+          <div class="sbx-note" id="sbxNote" hidden></div>
+          <div class="sbx-grid" id="sbGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
       <!-- ===== ABOUT ===== -->
       <section class="view about-view" id="view-about" hidden>
         <div class="ab-hero">
@@ -349,6 +372,7 @@
 <nav class="bnav" id="bnav" aria-label="Navigasi bawah">
   <button class="on" type="button" data-view="tools"><i data-ico="home"></i><span>Jelajah</span></button>
   <button type="button" data-palette><i class="bn-search">⌕</i><span>Cari</span></button>
+  <button type="button" data-view="scriptbot"><i data-ico="file"></i><span>Script Bot</span></button>
   <button type="button" data-view="profile"><i data-ico="user"></i><span>Profil</span></button>
   <button type="button" data-view="settings"><i data-ico="sliders"></i><span>Setelan</span></button>
   <button type="button" data-view="about"><i data-ico="sparkle"></i><span>Tentang</span></button>

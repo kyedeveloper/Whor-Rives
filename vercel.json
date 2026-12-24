@@ -35,6 +35,9 @@
     },
     "api/health.js": {
       "includeFiles": "tools.json"
+    },
+    "api/chat.js": {
+      "includeFiles": "tools.json"
     }
   }
 }

@@ -32,7 +32,13 @@ const ICO = {
   upload: _sv('<path d="M12 16V5M7.5 9 12 4.5 16.5 9M5 20h14"/>'),
   share: _sv('<path d="M14 4h5v5M19 4l-8 8"/><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'),
   target: _sv('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
-  flame: _sv('<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2 2 2.5 0-3-1-5 1-8z"/>')
+  flame: _sv('<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2 2 2.5 0-3-1-5 1-8z"/>'),
+  trash: _sv('<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M10 11v6M14 11v6"/>'),
+  eye: _sv('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  edit: _sv('<path d="M4 20h4l10-10-4-4L4 16v4zM14 6l4 4"/>'),
+  back: _sv('<path d="M15 5l-7 7 7 7"/>'),
+  send: _sv('<path d="M4 12l16-8-6 16-3-6-7-2z"/>'),
+  plus: _sv('<path d="M12 5v14M5 12h14"/>')
 };
 function hydrateIcons(root = document) {
   root.querySelectorAll('[data-ico]').forEach(el => {

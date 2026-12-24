@@ -1,4 +1,54 @@
 {
+ "cats": [
+  {
+   "id": "all",
+   "name": "Semua"
+  },
+  {
+   "id": "teks",
+   "name": "Teks"
+  },
+  {
+   "id": "gambar",
+   "name": "Gambar"
+  },
+  {
+   "id": "web",
+   "name": "Web"
+  },
+  {
+   "id": "data",
+   "name": "Hitung"
+  },
+  {
+   "id": "seru",
+   "name": "Seru"
+  },
+  {
+   "id": "ai",
+   "name": "AI"
+  },
+  {
+   "id": "dl",
+   "name": "Unduh"
+  },
+  {
+   "id": "dev",
+   "name": "Dev"
+  },
+  {
+   "id": "produktif",
+   "name": "Produktif"
+  },
+  {
+   "id": "hibur",
+   "name": "Hiburan"
+  },
+  {
+   "id": "baru",
+   "name": "Baru"
+  }
+ ],
  "tools": [
   {
    "id": "base64",
@@ -1010,6 +1060,46 @@
    ]
   },
   {
+   "id": "igstory",
+   "name": "Instagram Story",
+   "cat": "dl",
+   "desc": "Story aktif dari username publik, foto atau video.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "spsearch",
+   "name": "Cari Lagu Spotify",
+   "cat": "dl",
+   "desc": "Ketik judul atau nama artis, langsung dapat MP3-nya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "ytsearch",
+   "name": "Cari Lagu di YouTube",
+   "cat": "dl",
+   "desc": "Ketik judul, dapat audio MP3 dari YouTube.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "vimeo",
+   "name": "Vimeo",
+   "cat": "dl",
+   "desc": "Video publik Vimeo jadi MP4.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
    "id": "ghzip",
    "name": "GitHub ke ZIP",
    "cat": "dl",
@@ -1775,56 +1865,6 @@
     "v",
     "tl"
    ]
-  }
- ],
- "cats": [
-  {
-   "id": "all",
-   "name": "Semua"
-  },
-  {
-   "id": "teks",
-   "name": "Teks"
-  },
-  {
-   "id": "gambar",
-   "name": "Gambar"
-  },
-  {
-   "id": "web",
-   "name": "Web"
-  },
-  {
-   "id": "data",
-   "name": "Hitung"
-  },
-  {
-   "id": "seru",
-   "name": "Seru"
-  },
-  {
-   "id": "ai",
-   "name": "AI"
-  },
-  {
-   "id": "dl",
-   "name": "Unduh"
-  },
-  {
-   "id": "dev",
-   "name": "Dev"
-  },
-  {
-   "id": "produktif",
-   "name": "Produktif"
-  },
-  {
-   "id": "hibur",
-   "name": "Hiburan"
-  },
-  {
-   "id": "baru",
-   "name": "Baru"
   }
  ]
 }

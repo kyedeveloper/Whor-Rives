@@ -4,7 +4,7 @@ const BASE = 'https://whor-rives.vercel.app';
 
 export const ENDPOINTS = [
   { method: 'GET', path: '/api/health', desc: 'Status server, runtime, region, memori, versi, jumlah tool.', auth: false, example: '/api/health' },
-  { method: 'GET', path: '/api/tools', desc: 'Katalog 174 tool. Filter dengan cat, q, limit, offset.', auth: false, params: ['cat', 'q', 'limit', 'offset'], example: '/api/tools?cat=teks&limit=5' },
+  { method: 'GET', path: '/api/tools', desc: 'Katalog 178 tool. Filter dengan cat, q, limit, offset.', auth: false, params: ['cat', 'q', 'limit', 'offset'], example: '/api/tools?cat=teks&limit=5' },
   { method: 'GET', path: '/api/docs', desc: 'Dokumentasi API ini (JSON).', auth: false, example: '/api/docs' },
   { method: 'GET', path: '/api/run', desc: 'Jalankan operasi teks/data. Query: op, input, options.', auth: false, params: ['op', 'input', 'length', 'count'], example: '/api/run?op=base64&input=halo' },
   { method: 'POST', path: '/api/run', desc: 'Sama seperti GET, body JSON { op, input, options }.', auth: false, body: { op: 'sha256', input: 'halo' }, example: '/api/run' },
