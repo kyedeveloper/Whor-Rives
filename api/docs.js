@@ -18,7 +18,7 @@ export const ENDPOINTS = [
   { method: 'GET', path: '/api/feedback?key=…', desc: 'Daftar feedback masuk.', auth: 'x-admin-key atau ?key=' },
   { method: 'POST', path: '/api/tts', desc: 'Proxy teks ke suara (MP3). Body { text, lang }.', auth: false },
   { method: 'GET', path: '/api/admin', desc: 'Status admin: configured, source, kv.', auth: false },
-  { method: 'POST', path: '/api/admin', desc: 'Admin: { action: setup | login | verify | rotate, key }', auth: 'key admin' },
+  { method: 'POST', path: '/api/admin', desc: 'Admin: { action: setup | login | verify | rotate, key } / { action: listUsers, key } / { action: getUser, username, key } / { action: setUser, username, mode: xp|level, xp|level, key }', auth: 'key admin' },
   { method: 'POST', path: '/api/chat', desc: 'Chatbot AI customer service. Body { messages: [{ role, content }] }. Balasan { reply, source }.', auth: false, body: { messages: [{ role: 'user', content: 'halo' }] } },
   { method: 'GET', path: '/api/social?k=stories', desc: 'Daftar story global (24 jam terakhir).', auth: false },
   { method: 'POST', path: '/api/social?k=stories', desc: 'Posting story baru { text, color }.', auth: 'akun khusus' },

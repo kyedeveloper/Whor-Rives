@@ -297,6 +297,48 @@
 
         <div class="ab-metrics" id="aboutStats"></div>
 
+        <div class="ab-gallery">
+          <div class="pcard ab-thumb">
+            <div class="ab-thumb-media">
+              <img src="/assets/media/37.jpg" alt="37 dari Reverse: 1999" loading="eager" fetchpriority="high">
+              <span class="ab-online"><i></i>Online</span>
+            </div>
+            <div class="ab-thumb-body">
+              <span class="eyebrow">Karakter</span>
+              <h3>37</h3>
+              <p>Dari <b>Reverse: 1999</b> · thumbnail online</p>
+            </div>
+          </div>
+          <div class="pcard ab-thumb">
+            <div class="ab-thumb-media">
+              <img src="/assets/media/sophia.jpg" alt="Sophia" loading="eager" fetchpriority="high">
+              <span class="ab-online"><i></i>Online</span>
+            </div>
+            <div class="ab-thumb-body">
+              <span class="eyebrow">Karakter</span>
+              <h3>Sophia</h3>
+              <p>Dari <b>Reverse: 1999</b> · thumbnail online</p>
+            </div>
+          </div>
+          <div class="pcard ab-film">
+            <div class="ab-film-head">
+              <div>
+                <div class="eyebrow">Video</div>
+                <h3>Trailer 2026</h3>
+              </div>
+              <span class="set-badge">Catbox</span>
+            </div>
+            <div class="ab-film-stage">
+              <video id="filmVideo" controls playsinline preload="metadata" poster="/assets/media/video-poster.jpg" autoplay muted loop>
+                <source src="https://files.catbox.moe/zuwt0q.mp4" type="video/mp4">
+                Browser kamu tidak mendukung video ini.
+              </video>
+              <button class="ab-film-play" id="filmPlay" type="button" hidden>▶ Putar</button>
+            </div>
+            <p class="set-info">Video auto-play (muted + loop) buat tampilan seperti gif. Kalau browser nolak auto-play, klik tombol putar.</p>
+          </div>
+        </div>
+
         <div class="ab-grid">
           <div class="pcard ab-runtime" id="rtCard">
             <div class="set-card-head"><h3>Runtime &amp; server</h3><span class="set-badge" id="rtBadge">live</span></div>
@@ -434,6 +476,20 @@
 </div>
 
 <div class="toasts" id="toasts"></div>
+
+<script>
+(function () {
+  const v = document.getElementById('filmVideo');
+  const b = document.getElementById('filmPlay');
+  if (!v || !b) return;
+  const sync = () => { b.hidden = !v.paused && !v.ended; };
+  v.addEventListener('play', sync);
+  v.addEventListener('pause', sync);
+  v.addEventListener('ended', sync);
+  b.addEventListener('click', () => { v.play(); });
+  v.play().catch(() => { b.hidden = false; });
+})();
+</script>
 
 <script src="vendor/qrcode.js" defer></script>
 <script src="app.js" defer></script>

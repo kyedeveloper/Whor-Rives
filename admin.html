@@ -33,6 +33,24 @@ button.danger{background:rgba(255,107,107,.12);color:#ffb3b3;border:1px solid rg
 .grow{flex:1;min-width:150px}
 .msg{font-size:13px;margin-top:12px;min-height:20px;color:var(--muted)}
 .msg.err{color:#ff9c9c}.msg.ok{color:var(--accent)}
+.acct-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:760px){.acct-grid{grid-template-columns:1fr}}
+.acct-grid label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+.acct-grid input,.acct-grid select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);padding:11px 12px;font:inherit;outline:none}
+.acct-grid input:focus,.acct-grid select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,255,208,.12)}
+.hidden{display:none!important}
+.acct-current{margin-top:12px;font-size:13px;color:var(--muted);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.acct-current b{color:var(--ink)}
+.acct-list{margin-top:14px;border-top:1px solid var(--line)}
+.acct-list .empty{padding:16px 2px;color:var(--muted);font-size:13px}
+.acct-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.acct-item:last-child{border-bottom:0}
+.acct-item>div:first-child b{display:block;font-size:14px}
+.acct-item>div:first-child span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.acct-item .row{flex-wrap:nowrap;gap:6px}
+.set-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.set-head h3{margin:0;font-size:15px}
+.set-head .ghost{font-size:12px;padding:7px 10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -109,7 +127,43 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-
     </div>
     <div id="out" class="list"><div class="empty">Memuat feedback…</div></div>
 
-    <div class="card" id="rotateCard" style="margin-top:22px">
+    <div class="card" id="accountsCard" style="margin-top:22px">
+          <div class="pill"><span class="dot"></span>Akun</div>
+          <h2 style="margin-top:12px">Set XP / Level</h2>
+          <p class="sub">Pilih username yang sudah ada, lalu ubah XP atau level. Kalau isi level, XP otomatis disesuaikan dengan rumus game.</p>
+          <div class="acct-grid">
+            <div>
+              <label for="acctUsername">Username</label>
+              <input id="acctUsername" type="text" autocomplete="off" placeholder="misal: zunis3">
+              <div class="row" style="margin-top:10px">
+                <button class="ghost" id="acctFind" type="button">Cari akun</button>
+                <button class="ghost" id="acctRefresh" type="button">↻ Muat daftar</button>
+              </div>
+              <div class="msg" id="acctMsg">Pilih atau cari akun dulu.</div>
+              <div class="acct-current" id="acctCurrent">Belum ada akun dipilih.</div>
+            </div>
+            <div>
+              <label for="acctMode">Yang mau diubah</label>
+              <select id="acctMode">
+                <option value="xp">XP</option>
+                <option value="level">Level</option>
+              </select>
+              <label id="acctXpLabel" for="acctXp">XP baru</label>
+              <input id="acctXp" type="number" min="0" step="1" value="0">
+              <label id="acctLevelLabel" class="hidden" for="acctLevel">Level baru (1–100)</label>
+              <input id="acctLevel" class="hidden" type="number" min="1" max="100" step="1" value="1">
+              <div class="row" style="margin-top:14px"><button id="acctSave" type="button">Simpan perubahan</button></div>
+              <div class="msg" id="acctResult"></div>
+            </div>
+          </div>
+          <div class="set-head">
+            <h3>Daftar akun</h3>
+            <button class="ghost sm" id="acctReload" type="button">Muat ulang</button>
+          </div>
+          <div class="acct-list" id="acctList"><div class="empty">Belum ada data.</div></div>
+        </div>
+
+        <div class="card" id="logsCard" style="margin-top:22px">
       <div class="pill" style="margin-bottom:6px">Keamanan</div>
       <h2 style="font-size:17px;margin:8px 0 4px;letter-spacing:-.02em">Ganti key admin</h2>
       <p class="sub" style="margin:0 0 4px;font-size:13px" id="rotateNote">Key disimpan sebagai hash di KV. Ganti kapan pun kamu mau.</p>
@@ -127,7 +181,7 @@ footer{margin-top:26px;display:flex;justify-content:space-between;gap:10px;flex-
 
 <script>
 const $ = s => document.querySelector(s);
-const state = { key: sessionStorage.getItem('wr-admin') || '', source: null, items: [], type: '', q: '' };
+const state = { key: sessionStorage.getItem('wr-admin') || '', source: null, items: [], type: '', q: '', users: [], selected: null };
 const TYPES = { bug: 'Bug', ide: 'Ide', pujian: 'Pujian', umum: 'Umum' };
 
 function setMsg(el, text, cls) { el.textContent = text || ''; el.className = 'msg' + (cls ? ' ' + cls : ''); }
@@ -188,6 +242,109 @@ function enterDash() {
     $('#rotateBtn').disabled = true; $('#oldKey').disabled = true; $('#rotKey').disabled = true;
   }
   loadFeedback();
+  loadUsers();
+}
+
+function levelOfClient(xp) {
+  let l = 1, need = 90, left = Math.max(0, Math.floor(Number(xp) || 0));
+  while (left >= need && l < 100) { left -= need; l++; need = Math.round(need * 1.12); }
+  return l;
+}
+
+function fmtXp(n) { return Number(n || 0).toLocaleString('id-ID'); }
+
+function setAcctMode(mode) {
+  $('#acctMode').value = mode;
+  const isLevel = mode === 'level';
+  $('#acctXpLabel').classList.toggle('hidden', isLevel);
+  $('#acctXp').classList.toggle('hidden', isLevel);
+  $('#acctLevelLabel').classList.toggle('hidden', !isLevel);
+  $('#acctLevel').classList.toggle('hidden', !isLevel);
+  if (isLevel) {
+    const u = state.selected;
+    $('#acctLevel').value = u ? levelOfClient(u.xp) : 1;
+  } else {
+    const u = state.selected;
+    $('#acctXp').value = u ? (u.xp || 0) : 0;
+  }
+}
+
+function selectUser(u) {
+  if (!u) return;
+  state.selected = u;
+  $('#acctUsername').value = u.username;
+  setAcctMode('xp');
+  $('#acctXp').value = u.xp || 0;
+  setMsg($('#acctMsg'), 'Akun terpilih: ' + u.username + ' · ' + fmtXp(u.xp || 0) + ' XP · level ' + levelOfClient(u.xp), 'ok');
+  $('#acctCurrent').innerHTML = '<b>' + esc(u.username) + '</b><br>' + fmtXp(u.xp || 0) + ' XP · level ' + levelOfClient(u.xp) + ' · dipost ' + (u.posts || 0);
+}
+
+function renderUsers() {
+  const box = $('#acctList');
+  if (!state.users.length) { box.innerHTML = '<div class="empty">Belum ada akun terdaftar.</div>'; return; }
+  const rows = state.users.slice(0, 100).map(u => '<div class="acct-item"><div><b>' + esc(u.username) + '</b><span>' + fmtXp(u.xp || 0) + ' XP · level ' + levelOfClient(u.xp) + ' · dipost ' + (u.posts || 0) + '</span></div><div class="row"><button class="ghost sm" data-user="' + esc(u.username) + '">Edit</button></div></div>').join('');
+  box.innerHTML = rows;
+}
+
+async function loadUsers() {
+  const box = $('#acctList');
+  if (box) box.innerHTML = '<div class="empty">Memuat akun…</div>';
+  try {
+    const d = await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'listUsers' }) });
+    state.users = Array.isArray(d.users) ? d.users : [];
+    renderUsers();
+  } catch (e) {
+    if (box) box.innerHTML = '<div class="empty">' + esc(e.message || 'Gagal memuat akun.') + '</div>';
+  }
+}
+
+async function findSelected() {
+  const username = $('#acctUsername').value.trim().toLowerCase();
+  if (!username) { setMsg($('#acctMsg'), 'Masukkan username dulu.', 'err'); return null; }
+  const local = state.users.find(x => x.username === username);
+  if (local) { selectUser(local); return local; }
+  setMsg($('#acctMsg'), 'Mencari akun "' + username + '"…');
+  try {
+    const d = await api('/api/admin', { method: 'POST', body: JSON.stringify({ action: 'getUser', username }) });
+    if (d && d.user) {
+      state.users = [d.user, ...state.users.filter(x => x.username !== d.user.username)];
+      renderUsers();
+      selectUser(d.user);
+      return d.user;
+    }
+    setMsg($('#acctMsg'), 'Akun "' + username + '" tidak ditemukan.', 'err');
+    return null;
+  } catch (e) {
+    setMsg($('#acctMsg'), e.message || 'Gagal mencari akun.', 'err');
+    return null;
+  }
+}
+
+async function saveAccount() {
+  const u = await findSelected();
+  if (!u) return;
+  const mode = $('#acctMode').value;
+  const body = { action: 'setUser', username: u.username, mode };
+  if (mode === 'level') {
+    const lvl = Math.floor(Number($('#acctLevel').value));
+    if (!Number.isFinite(lvl) || lvl < 1 || lvl > 100) return setMsg($('#acctResult'), 'Level harus 1–100.', 'err');
+    body.level = lvl;
+  } else {
+    const xp = Math.floor(Number($('#acctXp').value));
+    if (!Number.isFinite(xp) || xp < 0) return setMsg($('#acctResult'), 'XP harus angka 0 atau lebih.', 'err');
+    body.xp = xp;
+  }
+  setMsg($('#acctResult'), 'Menyimpan…');
+  api('/api/admin', { method: 'POST', body: JSON.stringify(body) })
+    .then(d => {
+      if (d && d.user) {
+        state.users = state.users.map(x => x.username === d.user.username ? d.user : x);
+        renderUsers();
+        selectUser(d.user);
+        setMsg($('#acctResult'), 'Berhasil. ' + d.user.username + ' sekarang ' + fmtXp(d.user.xp) + ' XP (level ' + levelOfClient(d.user.xp) + ').', 'ok');
+      }
+    })
+    .catch(e => setMsg($('#acctResult'), e.message, 'err'));
 }
 
 async function loadFeedback() {
@@ -271,6 +428,19 @@ $('#typeTabs').addEventListener('click', e => {
 $('#search').addEventListener('input', e => { state.q = e.target.value; render(); });
 $('#reloadBtn').addEventListener('click', loadFeedback);
 $('#logoutBtn').addEventListener('click', logout);
+$('#acctMode').addEventListener('change', () => setAcctMode($('#acctMode').value));
+$('#acctSave').addEventListener('click', saveAccount);
+$('#acctRefresh').addEventListener('click', loadUsers);
+$('#acctReload').addEventListener('click', loadUsers);
+$('#acctFind').addEventListener('click', () => {
+  if (!state.users.length) loadUsers().then(findSelected);
+  else findSelected();
+});
+$('#acctList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-user]'); if (!b) return;
+  const u = state.users.find(x => x.username === b.dataset.user);
+  if (u) selectUser(u);
+});
 
 boot();
 </script>
