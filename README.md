@@ -96,6 +96,7 @@ vendor/qrcode.js  ── QR generator offline, gak perlu CDN
 tests/
   smoke.mjs       ── Playwright: semua tool dibuka
   live.mjs        ── cek promptlib, bundel
+  prod.mjs        ── smoke khusus production (174 tool, PWA, TTS, share)
 ```
 
 Tanpa framework, tanpa bundler berat — cuma Node buat build:
@@ -134,6 +135,7 @@ npx playwright@1.49.1 install chromium
 python3 -m http.server 8099 &      # atau: vercel dev
 node tests/smoke.mjs
 node tests/live.mjs
+node tests/prod.mjs                    # opsional: cek yang live
 ```
 
 ---
