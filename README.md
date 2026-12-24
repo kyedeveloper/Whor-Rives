@@ -20,7 +20,7 @@
    ╚══════════════════════════════════════════╝
 ```
 
-Bukan startup. Bukan SaaS. Ini **warung**: satu halaman, **174 tool**, 12 kategori, 104 di antaranya jalan **100% di browser** — offline pun bisa. Sisanya cuma butuh internet buat ngambil data (kurs, cuaca, Wikipedia, dll).
+Bukan startup. Bukan SaaS. Ini **warung**: satu halaman, **174 tool**, 11 kategori + filter **Baru**, 104 di antaranya jalan **100% di browser** — offline pun bisa. Sisanya cuma butuh internet buat ngambil data (kurs, cuaca, Wikipedia, dll).
 
 Live: **https://whor-rives.vercel.app**
 
@@ -40,7 +40,6 @@ Live: **https://whor-rives.vercel.app**
 | 🛠️ Dev | 18 | Base64, hash, UUID, regex, JSON, diff, timestamp |
 | 💼 Produktif | 12 | Tilang, pajak, waris, libur nasional, zakat |
 | 🎪 Hibur | 7 | Truth or dare, random ngobrol, dll. |
-| 🆕 Baru | 12 | 12 tool hasil update v5 (promptlib, qroff, bundel, …) |
 
 Daftar lengkap ada di dalam app — tekan **Ctrl+K**, ketik namanya, Enter. Atau buka `#t=<id-tool>` langsung dari URL.
 
@@ -118,11 +117,11 @@ Warung tetap buka walau backend mati; tool lokal tetap jalan. Kalau mau profil, 
 Hasil `tests/smoke.mjs` terakhir:
 
 ```
-registry: 174 tool, 12 kategori, 24 kartu di grid
+registry: 174 tool, 12 kategori (11 + filter Baru), 24 kartu di grid
 buka semua tool: 174/174 lolos
 jalankan 12 tool sampling: 12 ngeluarin output
 palette Ctrl+K: kebuka (40 item)
-kategori Baru: 12 kartu
+filter Baru: 12 kartu
 profil: 7 tombol aksi, avatar ada
 tool lolos: 174/174 — gagal: 0
 ```

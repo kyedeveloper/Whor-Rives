@@ -182,7 +182,7 @@ span.ic, .ic { display: inline-flex; align-items: center; justify-content: cente
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
 }
 .search {
-  flex: 1; max-width: 620px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+  flex: 1; min-width: 0; max-width: 620px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
   border-radius: 12px; border: 1px solid var(--line); background: var(--card); transition: border-color .2s, box-shadow .2s;
 }
 .search:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
@@ -633,6 +633,9 @@ html[data-theme="light"] .pf-cover::after { background: linear-gradient(180deg, 
   .fabs { display: flex; }
   .btxt { display: none; }
   .topbar { padding: 0 14px; height: 60px; gap: 8px; }
+  .search { padding: 0 10px; gap: 6px; }
+  .search kbd { display: none; }
+  .search .s-ic { font-size: 17px; }
   .content { padding: 16px 14px 104px; }
   .hero2 { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
   .hero2-r { grid-template-columns: repeat(4, 1fr); }
