@@ -189,17 +189,20 @@ tool('regex', 'teks', 'Regex Tester', 'Tes regex dan lihat semua match + posisin
 let ttsVoices = [];
 if ('speechSynthesis' in window) { const loadV = () => { ttsVoices = speechSynthesis.getVoices(); }; loadV(); speechSynthesis.onvoiceschanged = loadV; }
 tool('tts', 'teks', 'Text to Speech', 'Bacain teks pakai suara browser.', '🔊',
-  [{ k: 'v', type: 'textarea', ph: 'Tulis kalimat yang mau dibacakan…', def: '' }],
-  ({ v }) => {
+  [{ k: 'v', type: 'textarea', ph: 'Tulis kalimat yang mau dibacakan…', def: '' },
+   { k: 'voice', label: 'Suara', type: 'select', opts: 'voices', def: '' },
+   { k: 'rate', label: 'Kecepatan', type: 'select', opts: [['0.7', 'Lambat (0.7×)'], ['1', 'Normal (1×)'], ['1.3', 'Cepat (1.3×)']], def: '1' }],
+  ({ v, voice, rate }) => {
     if (!v) throw new Error('Tulis teksnya dulu');
     if (!('speechSynthesis' in window)) throw new Error('Browser ini tidak mendukung text-to-speech');
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(v);
-    u.lang = 'id-ID'; u.rate = 1; u.pitch = 1;
-    const idv = ttsVoices.find(x => /^id/i.test(x.lang));
-    if (idv) u.voice = idv;
+    const pick = voice !== undefined && voice !== '' ? ttsVoices[+voice] : ttsVoices.find(x => /^id/i.test(x.lang));
+    u.lang = pick && pick.lang ? pick.lang : 'id-ID';
+    if (pick) u.voice = pick;
+    u.rate = parseFloat(rate) || 1; u.pitch = 1;
     speechSynthesis.speak(u);
-    return { type: 'text', text: v, note: 'Dibacakan di speaker — klik lagi buat ulang' };
+    return { type: 'text', text: v, note: 'Dibacakan pakai ' + (pick ? pick.name : 'suara default') + ' — klik lagi buat ulang' };
   }, { local: true });
 
 tool('wiki', 'teks', 'Wikipedia', 'Cari artikel dan ringkasan dari Wikipedia Indonesia.', '📚',
@@ -1251,12 +1254,12 @@ function togglePin(id) {
 /* ---------- drawer ---------- */
 const drawer = $('#drawer'), scrim = $('#scrim'), drForm = $('#drForm'), drOut = $('#drOut'), drRun = $('#drRun');
 function fieldsHTML(t) {
-  const fields = (t.fields && t.fields.length) ? t.fields : (t.type === 'live' ? [] : [{ k: 'v', type: 'textarea', ph: 'Tulis di sini…' }]);
+  const fields = (t.fields && t.fields.length) ? t.fields : ((t.type === 'live' || t.live) ? [] : [{ k: 'v', type: 'textarea', ph: 'Tulis di sini…' }]);
   if (!fields.length) return '';
   return fields.map(fd => {
     const label = fd.label ? '<span>' + esc(fd.label) + '</span>' : '';
     if (fd.type === 'textarea') return '<label class="fld">' + label + '<textarea data-k="' + fd.k + '" rows="' + (fd.rows || 4) + '" placeholder="' + esc(fd.ph || '') + '">' + esc(fd.def || '') + '</textarea></label>';
-    if (fd.type === 'select') return '<label class="fld">' + label + '<select data-k="' + fd.k + '">' + fd.opts.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === fd.def ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
+    if (fd.type === 'select') { const oo = fd.opts === 'voices' ? ((ttsVoices && ttsVoices.length) ? ttsVoices.map((v, i) => [String(i), v.name + ' · ' + v.lang]) : [['', 'Suara default browser']]) : fd.opts; return '<label class="fld">' + label + '<select data-k="' + fd.k + '">' + oo.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === fd.def ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>'; }
     if (fd.type === 'image') return '<label class="fld">' + label + '<div class="drop" data-k="' + fd.k + '" tabindex="0" role="button"><input type="file" accept="image/*" hidden><div class="drop-in"><b>Pilih gambar</b><small>atau tarik ke sini · JPG/PNG/WebP</small></div></div></label>';
     return '<label class="fld">' + label + '<input data-k="' + fd.k + '" type="' + (fd.type || 'text') + '" value="' + esc(fd.def || '') + '" placeholder="' + esc(fd.ph || '') + '" autocomplete="off" spellcheck="false"></label>';
   }).join('');
@@ -1289,7 +1292,7 @@ function openTool(id) {
   $('#drDesc').textContent = t.desc;
   drForm.innerHTML = fieldsHTML(t);
   drOut.innerHTML = '';
-  drRun.hidden = !drForm.innerHTML;
+  drRun.hidden = !drForm.innerHTML && !t.live;
   drRun.disabled = false;
   drRun.innerHTML = 'Jalankan <kbd>Ctrl ↵</kbd>';
   bindFields();
@@ -1642,6 +1645,12 @@ function saveFeedback() {
 }
 
 /* ---------- backend helpers ---------- */
+async function apiReq(path, opts) {
+  const r = await api(path, opts);
+  if (r.status >= 400) throw new Error((r.data && r.data.error) || ('HTTP ' + r.status));
+  return r.data || {};
+}
+
 async function api(path, opts) {
   const o = Object.assign({ credentials: 'same-origin' }, opts || {});
   if (o.body && !o.headers) o.headers = { 'content-type': 'application/json' };
@@ -1931,5 +1940,869 @@ function boot() {
   applyHash();
 }
 function syncProfileRemote() { refreshSession(); }
+
+/* Whor'Rives v5 — tool tambahan (dimuat sebelum app.js, digabung ke TOOLS oleh app.js) */
+(function () {
+  const R = [];
+  const add = o => { o.local = true; R.push(o); };
+
+  /* ---------- Markdown → HTML ---------- */
+  function mdToHtml(src) {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const inline = s => esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
+      .replace(/~~([^~]+)~~/g, '<del>$1</del>')
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2" style="max-width:100%;border-radius:10px">')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    const lines = String(src || '').replace(/\r/g, '').split('\n');
+    let out = '', inCode = false, list = '';
+    const closeList = () => { if (list) { out += '</' + list + '>'; list = ''; } };
+    for (const raw of lines) {
+      if (/^```/.test(raw)) { closeList(); out += inCode ? '</code></pre>' : '<pre><code>'; inCode = !inCode; continue; }
+      if (inCode) { out += esc(raw) + '\n'; continue; }
+      const l = raw.trimEnd();
+      if (!l.trim()) { closeList(); continue; }
+      let m;
+      if ((m = l.match(/^(#{1,6})\s+(.*)$/))) { closeList(); out += '<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'; }
+      else if (/^\s*([-*_])\s*\1\s*\1[\s*_-]*$/.test(l)) { closeList(); out += '<hr>'; }
+      else if ((m = l.match(/^>\s?(.*)$/))) { closeList(); out += '<blockquote>' + inline(m[1]) + '</blockquote>'; }
+      else if ((m = l.match(/^\s*[-*+]\s+(.*)$/))) { if (list !== 'ul') { closeList(); out += '<ul>'; list = 'ul'; } out += '<li>' + inline(m[1]) + '</li>'; }
+      else if ((m = l.match(/^\s*\d+[.)]\s+(.*)$/))) { if (list !== 'ol') { closeList(); out += '<ol>'; list = 'ol'; } out += '<li>' + inline(m[1]) + '</li>'; }
+      else { closeList(); out += '<p>' + inline(l) + '</p>'; }
+    }
+    if (inCode) out += '</code></pre>';
+    closeList();
+    return out;
+  }
+  add({
+    id: 'md2html', cat: 'teks', name: 'Markdown ke HTML', desc: 'Ubah catatan Markdown jadi HTML rapi atau pratinjau langsung.', icon: '📝',
+    fields: [
+      { k: 'mode', type: 'select', label: 'Keluaran', opts: [['preview', 'Pratinjau'], ['code', 'Kode HTML']], def: 'preview' },
+      { k: 'md', type: 'textarea', label: 'Markdown', rows: 8, def: '# Judul\n\nTulis **tebal**, *miring*, `kode`.\n\n- poin satu\n- poin dua\n\n> kutipan\n\n[link](https://example.com)', ph: '# Judul…' }
+    ],
+    run: v => {
+      const html = mdToHtml(v.md);
+      if (v.mode === 'code') return html;
+      return { type: 'html', html };
+    }
+  });
+
+  /* ---------- JSON formatter + validator ---------- */
+  add({
+    id: 'jsonfmt', cat: 'dev', name: 'JSON Rapi + Validasi', desc: 'Format, minify, sekaligus cek JSON-nya valid atau nggak.', icon: '{ }',
+    fields: [
+      { k: 'mode', type: 'select', label: 'Aksi', opts: [['pretty', 'Rapikan'], ['min', 'Minify']], def: 'pretty' },
+      { k: 'src', type: 'textarea', label: 'JSON', rows: 8, ph: '{"nama":"Whor","aktif":true}' }
+    ],
+    run: v => {
+      let d;
+      try { d = JSON.parse(v.src); }
+      catch (e) {
+        const pos = /position (\d+)/.exec(e.message);
+        let info = '';
+        if (pos) { const i = +pos[1]; const before = v.src.slice(0, i); info = ' (baris ' + (before.split('\n').length) + ', kolom ' + (i - before.lastIndexOf('\n')) + ')'; }
+        throw new Error('JSON nggak valid' + info + ': ' + e.message);
+      }
+      if (v.mode === 'min') return JSON.stringify(d);
+      return { type: 'text', text: JSON.stringify(d, null, 2), note: '✓ JSON valid' + (Array.isArray(d) ? ' · array ' + d.length + ' item' : typeof d === 'object' && d ? ' · object ' + Object.keys(d).length + ' key' : '') };
+    }
+  });
+
+  /* ---------- CSV ↔ Excel / JSON / Markdown ---------- */
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',' ) { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); cell = ''; rows.push(row); row = []; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.length > 1 || (r[0] || '').trim() !== '');
+  }
+  add({
+    id: 'csv2xls', cat: 'data', name: 'CSV ke Excel', desc: 'Tempel CSV, langsung jadi file Excel (.xls), JSON, atau tabel Markdown.', icon: '📊',
+    fields: [
+      { k: 'mode', type: 'select', label: 'Keluaran', opts: [['xls', 'File Excel (.xls)'], ['json', 'JSON'], ['md', 'Tabel Markdown']], def: 'xls' },
+      { k: 'src', type: 'textarea', label: 'CSV (baris pertama = judul kolom)', rows: 8, def: 'nama,nilai\nApel,12\nJeruk,8\nMangga,15', ph: 'nama,nilai\nApel,12' }
+    ],
+    run: v => {
+      const rows = parseCSV(v.src);
+      if (rows.length < 1) throw new Error('CSV kosong');
+      if (v.mode === 'json') {
+        const head = rows[0];
+        const out = rows.slice(1).map(r => { const o = {}; head.forEach((h, i) => o[h.trim()] = (r[i] || '').trim()); return o; });
+        return JSON.stringify(out, null, 2);
+      }
+      if (v.mode === 'md') {
+        const e = s => String(s || '').replace(/\|/g, '\\|');
+        const head = rows[0], body = rows.slice(1);
+        return '| ' + head.map(e).join(' | ') + ' |\n| ' + head.map(() => '---').join(' | ') + ' |\n' + body.map(r => '| ' + head.map((_, i) => e(r[i])).join(' | ') + ' |').join('\n');
+      }
+      const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><style>td,th{border:1px solid #ccc;padding:4px 8px;font-family:Arial}th{background:#c9f74a}</style></head><body><table>' +
+        rows.map((r, i) => '<tr>' + r.map(c => i === 0 ? '<th>' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table></body></html>';
+      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
+      return { type: 'file', blob, name: 'tabel-' + Date.now() + '.xls', note: rows.length - 1 + ' baris data · ' + rows[0].length + ' kolom' };
+    }
+  });
+
+  /* ---------- gzip/base64 ---------- */
+  add({
+    id: 'gzipb64', cat: 'dev', name: 'Gzip + Base64', desc: 'Kompres teks jadi gzip base64 atau buka lagi gzip base64 ke teks asli.', icon: '🗜️',
+    fields: [
+      { k: 'dir', type: 'select', label: 'Arah', opts: [['enc', 'Teks → Gzip Base64'], ['dec', 'Gzip Base64 → Teks']], def: 'enc' },
+      { k: 'src', type: 'textarea', label: 'Isi', rows: 6, ph: 'teks atau base64…' }
+    ],
+    run: async v => {
+      const b64 = buf => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+      if (v.dir === 'enc') {
+        const data = new TextEncoder().encode(v.src);
+        const cs = new CompressionStream('gzip');
+        const w = cs.writable.getWriter(); w.write(data); w.close();
+        const buf = await new Response(cs.readable).arrayBuffer();
+        return { type: 'text', text: b64(buf), note: v.src.length + ' karakter → ' + buf.byteLength + ' byte gzip (' + Math.max(1, Math.round(buf.byteLength / Math.max(1, v.src.length) * 100)) + '%)' };
+      }
+      const raw = atob(v.src.trim());
+      const u = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+      const cs = new DecompressionStream('gzip');
+      const w = cs.writable.getWriter(); w.write(u); w.close();
+      let txt;
+      try { txt = await new Response(cs.readable).text(); } catch (e) { throw new Error('Bukan gzip base64 yang valid'); }
+      return txt;
+    }
+  });
+
+  /* ---------- tilang ---------- */
+  const TILANG = [
+    ['helm', 'Tidak pakai helm', 250000, 'Pasal 291 UU 22/2009'],
+    ['lampu', 'Menerobos lampu merah', 500000, 'Pasal 287 UU 22/2009'],
+    ['cepat', 'Melebihi batas kecepatan', 500000, 'Pasal 287 UU 22/2009'],
+    ['sabuk', 'Tidak pakai sabuk pengaman', 250000, 'Pasal 289 UU 22/2009'],
+    ['hp', 'Main HP saat nyetir', 750000, 'Pasal 283 UU 22/2009'],
+    ['sim', 'Tidak punya SIM', 1000000, 'Pasal 281 UU 22/2009'],
+    ['stnk', 'STNK mati / tidak punya', 500000, 'Pasal 288 UU 22/2009'],
+    ['arus', 'Melawan arus', 500000, 'Pasal 287 UU 22/2009'],
+    ['atap', 'Angkut orang di atap/bak', 500000, 'Pasal 303 UU 22/2009'],
+    ['plat', 'Plat nomor tidak terpasang/resmi', 500000, 'Pasal 280 UU 22/2009']
+  ];
+  add({
+    id: 'tilang', cat: 'data', name: 'Cek Denda Tilang', desc: 'Perkirakan denda maksimum tilang sesuai UU Lalu Lintas + jumlah pelanggaran.', icon: '🚦',
+    fields: [
+      { k: 'jenis', type: 'select', label: 'Pelanggaran', opts: TILANG.map(t => [t[0], t[1]]), def: 'helm' },
+      { k: 'n', type: 'number', label: 'Berapa kali', def: '1' }
+    ],
+    run: v => {
+      const t = TILANG.find(x => x[0] === v.jenis);
+      const n = Math.max(1, Math.min(99, parseInt(v.n, 10) || 1));
+      const tot = t[2] * n;
+      const rp = x => 'Rp ' + x.toLocaleString('id-ID');
+      return { type: 'text', note: t[3], text: t[1] + '\nDenda maksimum: ' + rp(t[2]) + (n > 1 ? ' × ' + n + ' = ' + rp(tot) : '') + '\n\nCatatan: angka ini batas maksimum di undang-undang. Hakim di sidang bisa menjatuhkan denda lebih rendah, atau putusan lain (tilang ditempat, denda + kurungan).' };
+    }
+  });
+
+  /* ---------- pajak praktis ---------- */
+  add({
+    id: 'pajak', cat: 'data', name: 'Hitung Pajak Praktis', desc: 'PPN 11%, PPh final UMKM 0,5%, atau PPh 23 2% — langsung lihat rinciannya.', icon: '🧾',
+    fields: [
+      { k: 'jenis', type: 'select', label: 'Jenis pajak', opts: [['ppn', 'PPN 11% (tambah ke harga)'], ['umkm', 'PPh final UMKM 0,5%'], ['ph23', 'PPh 23 2% (jasa/royalti)']], def: 'ppn' },
+      { k: 'nominal', type: 'number', label: 'Nilai (Rp)', def: '100000' }
+    ],
+    run: v => {
+      const x = Math.max(0, +v.nominal || 0);
+      const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      let t = [], out = '';
+      if (v.jenis === 'ppn') { const p = x * 0.11; out = rp(x + p); t = ['Dasar pengenaan: ' + rp(x), 'PPN 11%: ' + rp(p), 'Total bayar: ' + rp(x + p)]; }
+      else if (v.jenis === 'umkm') { const p = x * 0.005; out = rp(p); t = ['Peredaran bruto: ' + rp(x), 'PPh final 0,5%: ' + rp(p), 'Sisa bersih: ' + rp(x - p)]; }
+      else { const p = x * 0.02; out = rp(p); t = ['Nilai bruto: ' + rp(x), 'PPh 23 (2%): ' + rp(p), 'Dibayarkan ke penerima: ' + rp(x - p)]; }
+      return { type: 'text', note: 'Estimasi cepat, bukan pengganti hitungan konsultan pajak.', text: t.join('\n') + '\n\nIntinya: ' + out };
+    }
+  });
+
+  /* ---------- hari libur tetap + hitung mundur ---------- */
+  add({
+    id: 'liburnas', cat: 'produktif', name: 'Libur Nasional Tetap', desc: 'Daftar libur nasional tanggal tetap + hitung mundur ke libur berikutnya.', icon: '📅',
+    fields: [{ k: 'y', type: 'select', label: 'Tahun', opts: [['0', 'Tahun ini'], ['1', 'Tahun depan']], def: '0' }],
+    run: v => {
+      const H = [[1, 1, 'Tahun Baru Masehi'], [5, 1, 'Hari Buruh Internasional'], [6, 1, 'Hari Lahir Pancasila'], [8, 17, 'Hari Kemerdekaan RI'], [12, 25, 'Hari Natal']];
+      const now = new Date(); const year = now.getFullYear() + (+v.y || 0);
+      const pad = n => String(n).padStart(2, '0');
+      const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const rows = H.map(([m, d, n]) => { const dt = new Date(year, m - 1, d); const left = Math.ceil((dt - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000); return { dt, n, left }; });
+      const next = rows.filter(r => r.left >= 0).sort((a, b) => a.left - b.left)[0];
+      const list = rows.map(r => '• ' + HARI[r.dt.getDay()] + ', ' + r.dt.getDate() + ' ' + BLN[r.dt.getMonth()] + ' ' + year + ' — ' + r.n + (r.left >= 0 ? ' (' + r.left + ' hari lagi)' : ' (lewat)')).join('\n');
+      return { type: 'text', note: 'Libur keagamaan & cuti bersama (Idul Fitri, Nyepi, Imlek, dll) tanggalnya ikut kalender & SKB pemerintah — cek situs resmi biar nggak salah cuti.', text: (next ? '⏳ Libur tetap terdekat: ' + next.n + ' — ' + next.left + ' hari lagi\n\n' : '') + 'Libur nasional tanggal tetap ' + year + ':\n' + list };
+    }
+  });
+
+  /* ---------- warisan (faraid ringkas) ---------- */
+  add({
+    id: 'waris', cat: 'data', name: 'Kalkulator Warisan', desc: 'Hitung bagian ahli waris (faraid ringkas) + lihat rumusnya.', icon: '🕌',
+    fields: [
+      { k: 'harta', type: 'number', label: 'Harta bersih (Rp, setelah utang & wasiat)', def: '100000000' },
+      { k: 'pasangan', type: 'select', label: 'Pasangan', opts: [['none', 'Tidak ada'], ['suami', 'Suami'], ['istri', 'Istri']], def: 'istri' },
+      { k: 'anakL', type: 'number', label: 'Anak laki-laki', def: '1' },
+      { k: 'anakP', type: 'number', label: 'Anak perempuan', def: '1' },
+      { k: 'ibu', type: 'select', label: 'Ibu', opts: [['ada', 'Ada'], ['tidak', 'Tidak ada']], def: 'ada' },
+      { k: 'ayah', type: 'select', label: 'Ayah', opts: [['ada', 'Ada'], ['tidak', 'Tidak ada']], def: 'ada' }
+    ],
+    run: v => {
+      const H = Math.max(0, +v.harta || 0);
+      const L = Math.max(0, parseInt(v.anakL, 10) || 0), Pn = Math.max(0, parseInt(v.anakP, 10) || 0);
+      const anakAda = L + Pn > 0;
+      const parts = []; let total = 0; const add = (n, f, why) => { parts.push({ n, f, why }); total += f; };
+      if (v.pasangan === 'suami') add('Suami', anakAda ? 1 / 4 : 1 / 2, anakAda ? '1/4 karena ada anak' : '1/2 karena tidak ada anak');
+      if (v.pasangan === 'istri') add('Istri', anakAda ? 1 / 8 : 1 / 4, anakAda ? '1/8 karena ada anak' : '1/4 karena tidak ada anak');
+      if (v.ibu === 'ada') add('Ibu', anakAda ? 1 / 6 : 1 / 3, anakAda ? '1/6 karena ada anak' : '1/3 karena tidak ada anak');
+      if (v.ayah === 'ada') add('Ayah', anakAda ? 1 / 6 : 0, anakAda ? '1/6 karena ada anak' : 'sisa (asabah)');
+      if (anakAda) {
+        const sisa = Math.max(0, 1 - total);
+        const unit = sisa / (L * 2 + Pn);
+        if (L) add(L + ' anak laki-laki', unit * 2 * L, 'sisa dibagi 2:1, tiap anak laki 2 bagian');
+        if (Pn) add(Pn + ' anak perempuan', unit * Pn, 'sisa dibagi 2:1, tiap anak perempuan 1 bagian');
+      } else if (v.ayah === 'ada') {
+        const sisa = Math.max(0, 1 - total);
+        add('Ayah (sisa)', sisa, 'asabah, ambil sisa setelah bagian tetap');
+      } else {
+        const sisa = Math.max(0, 1 - total);
+        if (sisa > 0.0001) add('Sisa (radd/ahli waris lain)', sisa, 'tidak ada anak & ayah — sisa untuk radd atau ahli waris lain (saudara/kakek)');
+      }
+      const scale = total > 1 ? 1 / total : 1;
+      const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      const lines = parts.map(p => '• ' + p.n + ': ' + (Math.round(p.f * scale * 10000) / 100) + '% = ' + rp(H * p.f * scale) + '  (' + p.why + ')');
+      return { type: 'text', note: total > 1 ? 'Total bagian di atas 1 → di-aul (dibagi proporsional).' : 'Versi ringkas: belum menghitung kakek/nenek, saudara, wasiat, hibah, dan kasus khusus lain.', text: 'Total harta: ' + rp(H) + '\n\n' + lines.join('\n') };
+    }
+  });
+
+  /* ---------- prompt library ---------- */
+  const PROMPTS = [
+    ['Coding', [['Debug error', 'Aku punya error ini: [tempel pesan error]. Kodenya: [tempel kode]. Jelaskan penyebabnya, tunjukkan baris yang salah, lalu kasih perbaikan paling minimal.'], ['Review kode', 'Review kode ini dari sisi bug, keamanan, dan keterbacaan. Kasih daftar perbaikan urut prioritas: [tempel kode]'], ['Bikin fungsi', 'Buat fungsi [bahasa] untuk [tugas]. Sertakan contoh pemakaian dan kasus tepi yang ditangani.']]],
+    ['Tulis', [['Caption sosmed', 'Buat 5 caption [platform] untuk [topik], gaya santai, maksimal 2 kalimat, ada hook di awal.'], ['Rapikan tulisan', 'Rapikan teks ini tanpa mengubah arti: [tempel teks]. Perbaiki ejaan, tanda baca, dan alurnya.'], ['Ide konten', 'Kasih 10 ide konten [niche] yang belum banyak dipakai, masing-masing 1 kalimat hook + alasan kenapa menarik.']]],
+    ['Belajar', [['Jelasin simpel', 'Jelaskan [konsep] seperti ngobrol ke teman yang baru mulai. Pakai analogi sehari-hari, lalu kasih 1 contoh salah dan 1 contoh benar.'], ['Rencana belajar', 'Bikin rencana belajar [topik] 14 hari, 30 menit sehari, dengan target harian yang bisa dicek.']]],
+    ['Bisnis', [['Riset kompetitor', 'Bandingkan [produk A] dan [produk B]: target, harga, kelebihan, kekurangan, dan posisi jual masing-masing.']]],
+    ['Desain', [['Brief desain', 'Tulis brief desain untuk [produk]: tujuan, audiens, pesan utama, gaya visual, dan 3 elemen wajib.']]]
+  ];
+  R.push({
+    id: 'promptlib', cat: 'produktif', name: 'Prompt Library', desc: 'Kumpulan template prompt siap tempel buat AI — tinggal salin dan isi.', icon: '📚', local: true, live: true,
+    fields: [],
+    run: () => ({
+      type: 'live', mount(host) {
+        host.innerHTML = PROMPTS.map(g => '<div class="pl-group"><h4>' + g[0] + '</h4>' + g[1].map(p =>
+          '<div class="pl-item"><div class="pl-top"><b>' + p[0] + '</b><button class="btn sm" type="button" data-pl="' + encodeURIComponent(p[1]) + '">Salin</button></div><p>' + p[1] + '</p></div>').join('') + '</div>').join('');
+        host.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) copyText(decodeURIComponent(b.dataset.pl), 'Prompt disalin'); });
+      }
+    })
+  });
+
+  /* ---------- OCR (Tesseract dimuat pas dipakai) ---------- */
+  function loadScript(src) {
+    return new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = src; s.async = true;
+      s.onload = () => ok(); s.onerror = () => no(new Error('Gagal memuat ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  R.push({
+    id: 'ocr', cat: 'gambar', name: 'Baca Teks dari Gambar (OCR)', desc: 'Foto dokumen/brosur → jadi teks yang bisa disalin. Mesin OCR dimuat cuma pas dipakai.', icon: '🔍', local: false,
+    fields: [
+      { k: 'img', type: 'image', label: 'Gambar' },
+      { k: 'lang', type: 'select', label: 'Bahasa', opts: [['ind', 'Indonesia'], ['eng', 'Inggris'], ['ind+eng', 'Indonesia + Inggris']], def: 'ind' }
+    ],
+    run: async (v, t) => {
+      if (!window.Tesseract) {
+        if (!t._ocrLoading) t._ocrLoading = loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+        await t._ocrLoading;
+      }
+      const worker = await window.Tesseract.createWorker(v.lang);
+      try {
+        const { data } = await worker.recognize(v.img);
+        const text = (data.text || '').trim();
+        if (!text) throw new Error('Nggak ada teks yang kebaca. Coba foto yang lebih terang dan tegak.');
+        return { type: 'text', text, note: 'Keyakinan rata-rata: ' + Math.round(data.confidence || 0) + '%' };
+      } finally { await worker.terminate(); }
+    }
+  });
+
+  /* ---------- QR generator offline (lib vendor dimuat pas dipakai) ---------- */
+  let qrReady = null;
+  function loadQrLib() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrReady) qrReady = loadScript('vendor/qrcode.js').then(() => { if (!window.qrcode) throw new Error('Pustaka QR gagal dimuat'); });
+    return qrReady;
+  }
+  function qrSvg(text, ecc, cell) {
+    const q = window.qrcode(0, ecc || 'M');
+    q.addData(String(text)); q.make();
+    return q.createSvgTag({ cellSize: cell || 6, margin: 4 * (cell || 6), scalable: true });
+  }
+  R.push({
+    id: 'qroff', cat: 'gambar', name: 'QR Generator Offline', desc: 'Bikin QR dari teks/link tanpa internet. SVG tajam, bisa diunduh.', icon: '▦', local: true,
+    fields: [
+      { k: 'teks', type: 'textarea', label: 'Isi QR (teks/link)', rows: 3, def: 'https://example.com' },
+      { k: 'ecc', type: 'select', label: 'Koreksi error', opts: [['L', 'L (paling ringkas)'], ['M', 'M (standar)'], ['Q', 'Q (tahan rusak)'], ['H', 'H (paling tahan)']], def: 'M' }
+    ],
+    run: async v => {
+      await loadQrLib();
+      const svg = qrSvg(v.teks, v.ecc, 8);
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      return { type: 'image', url: URL.createObjectURL(blob), caption: 'QR untuk: ' + v.teks.slice(0, 60) + (v.teks.length > 60 ? '…' : '') };
+    }
+  });
+
+  /* ---------- bundel: link WA + QR + format pesan ---------- */
+  R.push({
+    id: 'bundel', cat: 'produktif', name: 'Bundel: Link WA + QR', desc: 'Sekali isi: langsung dapat link wa.me siap klik, QR-nya, dan teks pesan rapi.', icon: '📦', local: true, live: true,
+    fields: [],
+    run: () => ({ type: 'live', mount(host) {
+      host.innerHTML = '<div class="fld"><span>Toko / nama</span><input id="bdNama" placeholder="Warung Rives"></div>' +
+        '<div class="fld"><span>Nomor WA (08… atau 62…)</span><input id="bdNo" inputmode="numeric" placeholder="08123456789"></div>' +
+        '<div class="fld"><span>Pesan</span><textarea id="bdPesan" rows="3" placeholder="Halo kak, mau order…"></textarea></div>' +
+        '<div class="fld"><span>Harga / info (opsional)</span><input id="bdHarga" placeholder="Rp 25.000"></div>' +
+        '<button class="btn solid" type="button" id="bdGo">Bikin link + QR</button><div id="bdOut" style="margin-top:12px"></div>';
+      const G = id => host.querySelector('#' + id);
+      G('bdGo').onclick = async () => {
+        let no = G('bdNo').value.replace(/\D/g, '');
+        if (!no) { toast('Isi nomor WA dulu', 'warn'); return; }
+        if (no.startsWith('0')) no = '62' + no.slice(1);
+        const nama = G('bdNama').value.trim() || 'Toko';
+        const pesan = G('bdPesan').value.trim() || 'Halo, aku mau tanya-tanya dulu ya.';
+        const harga = G('bdHarga').value.trim();
+        const text = 'Halo *' + nama + '* 👋\n' + pesan + (harga ? '\n\n💰 ' + harga : '');
+        const link = 'https://wa.me/' + no + '?text=' + encodeURIComponent(text);
+        try {
+          await loadQrLib();
+          const svg = qrSvg(link, 'M', 7);
+          G('bdOut').innerHTML = '<div class="out-text" style="white-space:pre-wrap">' + text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
+            '<div class="out-actions"><button class="btn solid" data-b="link">Salin link WA</button><button class="btn" data-b="text">Salin pesan</button><a class="btn" href="' + link + '" target="_blank" rel="noopener">Buka WA</a></div>' +
+            '<div class="bd-qr" style="background:#fff;padding:10px;border-radius:14px;margin-top:10px;max-width:240px">' + svg + '</div>';
+          G('bdOut').querySelectorAll('[data-b]').forEach(b => b.onclick = () => copyText(b.dataset.b === 'link' ? link : text, b.dataset.b === 'link' ? 'Link WA disalin' : 'Pesan disalin'));
+        } catch (e) { toast(e.message, 'err'); }
+      };
+    } })
+  });
+
+  /* ---------- TTS ke MP3 (via /api/tts) ---------- */
+  add({
+    id: 'ttsmp3', cat: 'teks', name: 'TTS ke MP3', desc: 'Ubah teks jadi file MP3 yang bisa diunduh (server TTS, tanpa API key).',
+    icon: '🎙️', fields: [
+      { k: 'v', type: 'textarea', label: 'Teks (maks 190 karakter)', ph: 'Halo, ini pesan suara dari Whor\'Rives…', rows: 4 },
+      { k: 'tl', label: 'Bahasa', type: 'select', opts: [['id', 'Indonesia'], ['jv', 'Jawa'], ['su', 'Sunda'], ['en', 'English']], def: 'id' }
+    ],
+    run: ({ v, tl }) => {
+      const q = String(v || '').trim();
+      if (!q) throw new Error('Tulis teksnya dulu');
+      if (q.length > 190) throw new Error('Maksimal 190 karakter — pecah jadi beberapa bagian');
+      const lang = ['id', 'jv', 'su', 'en'].includes(tl) ? tl : 'id';
+      return {
+        type: 'media', title: 'Hasil TTS', sub: q.slice(0, 40) + (q.length > 40 ? '…' : ''),
+        items: [{ kind: 'audio', url: '/api/tts?tl=' + lang + '&q=' + encodeURIComponent(q), name: 'tts-' + lang + '.mp3', label: 'Audio MP3', direct: true }]
+      };
+    }
+  });
+
+  window.WR_EXTRA = R;
+})();
+
+/* =========================================================
+   Whor'Rives v5 — fitur lanjutan (tempel di akhir app.js)
+   ========================================================= */
+const W5 = { replay: false };
+W5.NEW = ['md2html', 'jsonfmt', 'csv2xls', 'gzipb64', 'tilang', 'pajak', 'liburnas', 'waris', 'promptlib', 'ocr', 'qroff', 'bundel'];
+if (!CATS.some(c => c.id === 'baru')) CATS.push({ id: 'baru', name: 'Baru', icon: '🆕' });
+['#4ade80', '#22d3ee', '#f87171', '#e879f9', '#facc15', '#818cf8'].forEach(c => { if (!ACCENTS.includes(c)) ACCENTS.push(c); });
+const LVLOCK = { '#4ade80': 3, '#22d3ee': 5, '#f87171': 8, '#e879f9': 12, '#facc15': 18, '#818cf8': 25 };
+const WKEY_ALIAS = {
+  qr: ['qr', 'qris', 'barcode', 'qrcode'], qris: ['qr'], barcode: ['qr'], wa: ['wa', 'whatsapp', 'chat'],
+  foto: ['gambar', 'foto', 'image', 'img'], gambar: ['gambar', 'foto', 'img'], teks: ['teks', 'text', 'tulis'],
+  text: ['teks', 'text'], uang: ['duit', 'hitung', 'kalkulator', 'pajak'], zakat: ['zakat', 'sedekah'],
+  hari: ['tanggal', 'libur', 'hari'], waris: ['warisan', 'faraid', 'ahli waris'], excel: ['excel', 'xls', 'csv', 'tabel'],
+  json: ['json', 'rapi', 'format'], foto2: ['foto'], md: ['markdown', 'md'], ocr: ['ocr', 'foto', 'teks', 'scan'],
+  ai: ['ai', 'prompt'], prompt: ['prompt', 'ai'], suara: ['tts', 'suara', 'audio'], gambar2: ['gambar']
+};
+function lev1(a, b) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+  }
+  return diff + (a.length - i) + (b.length - j) <= 1;
+}
+function smartScore(t, q) {
+  const hay = (t.name + ' ' + t.desc + ' ' + t.id + ' ' + catName(t.cat)).toLowerCase();
+  const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let score = 0;
+  for (const tk of toks) {
+    const alts = WKEY_ALIAS[tk] || [tk];
+    let hit = 0;
+    for (const a of alts) {
+      if (hay.includes(a)) { hit = Math.max(hit, a === tk ? 3 : 2); continue; }
+      if (a.length >= 4) for (const w of hay.split(/[^a-z0-9]+/)) if (w.length >= 3 && lev1(w, a)) { hit = Math.max(hit, 1); break; }
+    }
+    if (!hit) return 0;
+    score += hit;
+    if (t.name.toLowerCase().includes(tk)) score += 2;
+  }
+  return score + Math.min(3, (t.id.startsWith(toks[0]) ? 2 : 0));
+}
+const _filtered5 = filtered;
+filtered = function () {
+  const q = (state.q || '').trim();
+  if (!q) {
+    if (state.cat === 'baru') return TOOLS.filter(t => W5.NEW.includes(t.id));
+    return _filtered5();
+  }
+  const sv = state.q; let base;
+  state.q = '';
+  try { base = state.cat === 'baru' ? TOOLS.filter(t => W5.NEW.includes(t.id)) : _filtered5(); } finally { state.q = sv; }
+  return base.map(t => ({ t, s: smartScore(t, q) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s || (a.t.name > b.t.name ? 1 : -1)).map(x => x.t);
+};
+const _rg5 = renderGrid;
+renderGrid = function () {
+  _rg5();
+  $$('#grid .card').forEach(c => {
+    const id = c.dataset.open || c.dataset.id || (c.querySelector('[data-open]') || {}).dataset?.open;
+    if (id && W5.NEW.includes(id)) c.classList.add('is-new');
+  });
+};
+const _buildCats5 = buildCats;
+buildCats = function () {
+  _buildCats5();
+  const b = $('#cats .cat[data-cat="baru"]');
+  if (b) { const cnt = b.querySelector('b'); if (cnt) cnt.textContent = W5.NEW.length; }
+};
+const _palRender5 = palRender;
+palRender = function () {
+  const q = palQ.value.trim().toLowerCase();
+  if (!q) { _palRender5(); markPalNums(); return; }
+  palItems = TOOLS.map(t => ({ t, s: smartScore(t, q) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 40).map(x => x.t);
+  palIdx = Math.max(0, Math.min(palIdx, palItems.length - 1));
+  palList.innerHTML = palItems.length ? palItems.map((t, i) =>
+    '<button class="pal-item' + (i === palIdx ? ' on' : '') + '" type="button" data-id="' + t.id + '"><span class="pal-num">' + (i < 9 ? i + 1 : '·') + '</span><span class="pi">' + t.icon + '</span><b>' + esc(t.name) + (W5.NEW.includes(t.id) ? ' <em class="newb">🆕</em>' : '') + '</b><small>' + esc(catName(t.cat)) + '</small><kbd>↵</kbd></button>'
+  ).join('') : '<div class="pal-empty">Nggak ketemu. Coba kata lain — "qr", "foto", "pajak"…</div>';
+  markPalNums();
+};
+function markPalNums() {
+  $$('#palList .pal-item').forEach((el, i) => {
+    if (!el.querySelector('.pal-num')) el.insertAdjacentHTML('afterbegin', '<span class="pal-num">' + (i < 9 ? i + 1 : '·') + '</span>');
+    if (i < 9) el.querySelector('.pal-num').textContent = i + 1;
+  });
+}
+document.addEventListener('keydown', e => {
+  if (!palette.classList.contains('show')) return;
+  if (/^[1-9]$/.test(e.key) && document.activeElement === palQ && !palQ.value.trim()) { /* number typed in empty query = jump */ }
+  if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && (!palQ.value.trim() || document.activeElement === palQ)) {
+    const t = palItems[+e.key - 1];
+    if (t) { e.preventDefault(); closePalette(); openTool(t.id); }
+  }
+}, true);
+
+/* ---------- riwayat hasil + share + statistik pemakaian ---------- */
+const HKEY = id => 'wr-hist-' + id;
+function readHist(id) { try { return JSON.parse(localStorage.getItem(HKEY(id)) || '[]'); } catch { return []; } }
+function saveHistItem(t, res) {
+  if (!t) return;
+  const it = { ts: Date.now(), type: res.type };
+  if (res.type === 'text') it.text = (res.text || '').slice(0, 4000);
+  else if (res.type === 'html') it.html = (res.html || '').slice(0, 6000);
+  else if (res.type === 'image') { if (res.url && res.url.startsWith('data:')) it.url = res.url.slice(0, 60000); it.caption = res.caption || ''; }
+  else if (res.type === 'file') { it.name = res.name; it.size = res.blob ? res.blob.size : 0; }
+  else return;
+  const list = readHist(t.id).filter(x => !(x.type === it.type && x.text === it.text && x.caption === it.caption));
+  list.unshift(it);
+  const keep = list.slice(0, 5);
+  try { localStorage.setItem(HKEY(t.id), JSON.stringify(keep)); } catch { try { localStorage.setItem(HKEY(t.id), JSON.stringify(keep.map(x => { if (x.url) delete x.url; return x; }))); } catch {} }
+}
+function drawHist(t) {
+  let box = document.getElementById('drHist');
+  if (!box) { box = document.createElement('div'); box.id = 'drHist'; drOut.appendChild(box); }
+  const list = readHist(t.id);
+  if (!list.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="hist-head"><span>Riwayat hasil</span><button class="linkbtn" type="button" id="histClr">Bersihkan</button></div><div class="hist-row">' +
+    list.map((x, i) => {
+      const pv = x.type === 'text' ? (x.text || '').replace(/\s+/g, ' ').slice(0, 34) : x.type === 'html' ? 'HTML' : x.type === 'image' ? '🖼️ ' + (x.caption || 'gambar').slice(0, 24) : '📎 ' + (x.name || 'file');
+      return '<button type="button" class="hist-chip" data-h="' + i + '"><b>' + esc(pv) + '</b><small>' + timeAgo(x.ts) + '</small></button>';
+    }).join('') + '</div>';
+  const clr = box.querySelector('#histClr');
+  if (clr) clr.onclick = () => { localStorage.removeItem(HKEY(t.id)); drawHist(t); toast('Riwayat dibersihkan'); };
+  box.querySelectorAll('[data-h]').forEach(b => b.onclick = () => {
+    const it = list[+b.dataset.h]; if (!it) return;
+    W5.replay = true;
+    try {
+      if (it.type === 'text') _rr5orig({ type: 'text', text: it.text });
+      else if (it.type === 'html') _rr5orig({ type: 'html', html: it.html });
+      else if (it.type === 'image' && it.url) _rr5orig({ type: 'image', url: it.url, caption: it.caption });
+      else toast('Hasil ini nggak bisa ditampilin ulang', 'warn');
+    } finally { W5.replay = false; }
+    drawHist(t);
+  });
+}
+function topKey(id) { return 'wr-top'; }
+function bumpTop(id) {
+  try {
+    const o = JSON.parse(localStorage.getItem('wr-top') || '{}');
+    o[id] = (o[id] || 0) + 1;
+    localStorage.setItem('wr-top', JSON.stringify(o));
+  } catch {}
+}
+function renderTop() {
+  let wrap = document.getElementById('topWrap');
+  if (!wrap) {
+    const anchor = document.querySelector('.recent-wrap') || $('#grid');
+    if (!anchor) return;
+    wrap = document.createElement('section');
+    wrap.id = 'topWrap'; wrap.className = 'recent-wrap top-wrap';
+    anchor.parentNode.insertBefore(wrap, anchor);
+  }
+  let o = {}; try { o = JSON.parse(localStorage.getItem('wr-top') || '{}'); } catch {}
+  const top = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => ({ t: TOOLS.find(x => x.id === id), n })).filter(x => x.t);
+  if (!top.length) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+  wrap.style.display = '';
+  wrap.innerHTML = '<div class="recent-head"><span>🔥 Paling rame kamu pakai</span></div><div class="recent-row">' +
+    top.map(x => '<button class="r-chip" type="button" data-top="' + x.t.id + '"><i>' + x.t.icon + '</i>' + esc(x.t.name) + ' <small>' + x.n + '×</small></button>').join('') + '</div>';
+  wrap.querySelectorAll('[data-top]').forEach(b => b.onclick = () => openTool(b.dataset.top));
+}
+const _rr5orig = renderResult;
+renderResult = function (res) {
+  _rr5orig(res);
+  if (W5.replay || !cur || !res) return;
+  bumpTop(cur.id);
+  if (res.type === 'text' || res.type === 'html' || res.type === 'image' || res.type === 'file') saveHistItem(cur, res);
+  const acts = drOut.querySelector('.out-actions');
+  if (acts && !acts.querySelector('[data-share]')) {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button'; b.dataset.share = '1'; b.textContent = '↗ Bagikan';
+    b.onclick = async () => {
+      const txt = res.type === 'text' ? res.text : res.type === 'image' ? (res.caption || 'QR') : res.type === 'html' ? drOut.innerText.trim() : (res.name || 'file');
+      try {
+        if (res.type === 'file' && res.blob && navigator.canShare && navigator.canShare({ files: [new File([res.blob], res.name, { type: res.blob.type })] })) {
+          await navigator.share({ files: [new File([res.blob], res.name, { type: res.blob.type })], title: cur ? cur.name : 'Whor\'Rives' });
+        } else if (navigator.share) await navigator.share({ title: cur ? cur.name : 'Whor\'Rives', text: String(txt || '').slice(0, 1500) });
+        else { await copyText(String(txt || ''), 'Hasil disalin — tempel di chat'); }
+      } catch (e) { if (e && e.name !== 'AbortError') toast('Share gagal, hasil disalin', 'warn'); }
+    };
+    acts.appendChild(b);
+  }
+  if (acts && !acts.querySelector('[data-wa]')) {
+    const txtOf = () => res.type === 'text' ? res.text : res.type === 'html' ? drOut.innerText.trim() : (res.caption || res.name || 'Cek hasil dari Whor\'Rives');
+    const mk = (key, label, fn) => {
+      const x = document.createElement('button');
+      x.className = 'btn'; x.type = 'button'; x.dataset[key] = '1'; x.textContent = label;
+      x.onclick = fn; acts.appendChild(x);
+    };
+    if (res.type === 'text' || res.type === 'html') {
+      mk('wa', 'WA', () => window.open('https://wa.me/?text=' + encodeURIComponent(String(txtOf()).slice(0, 1800)), '_blank', 'noopener'));
+      mk('tg', 'TG', () => window.open('https://t.me/share/url?url=' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent(String(txtOf()).slice(0, 1500)), '_blank', 'noopener'));
+    }
+  }
+  const live = drOut.querySelector('.live-host');
+  if (live === null) drawHist(cur);
+  else drawHist(cur);
+  renderTop();
+};
+
+/* ---------- ripple + hold feedback ---------- */
+document.addEventListener('pointerdown', e => {
+  if (S.motion === false) return;
+  const el = e.target.closest('.btn,.card,.chip,.rel-chip,.r-chip,.cat,.pal-item,.dr-run,#drRun,.fab,.nav-btn,.story,.ic-btn');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const s = document.createElement('span');
+  s.className = 'rip';
+  const size = Math.max(r.width, r.height) * 1.7;
+  s.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - r.left - size / 2) + 'px;top:' + (e.clientY - r.top - size / 2) + 'px';
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  el.appendChild(s);
+  setTimeout(() => s.remove(), 620);
+}, { passive: true });
+
+/* ---------- mode fokus ---------- */
+(function focusMode() {
+  const tb = document.querySelector('.topbar');
+  if (!tb) return;
+  const href = document.getElementById('themeBtn');
+  const b = document.createElement('button');
+  b.id = 'focusBtn'; b.type = 'button'; b.title = 'Mode fokus (F)';
+  b.className = href ? href.className : 'ic-btn';
+  b.innerHTML = '🎯';
+  tb.insertBefore(b, href || null);
+  const set = on => {
+    document.body.classList.toggle('focusmode', on);
+    b.classList.toggle('on', on);
+    if (S) { S.focus = on; try { saveS(); } catch {} }
+    toast(on ? 'Mode fokus nyala — tinggal cari tool' : 'Mode fokus mati');
+  };
+  b.onclick = () => set(!document.body.classList.contains('focusmode'));
+  if (S && S.focus) set(true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'f' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !palette.classList.contains('show') && !document.querySelector('.modal.show')) set(!document.body.classList.contains('focusmode'));
+  });
+})();
+
+/* ---------- drag & drop file ke mana aja ---------- */
+(function dnd() {
+  const ov = document.createElement('div');
+  ov.id = 'dropOv'; ov.innerHTML = '<div class="drop-card"><b>🎯 Lepas di sini</b><small>Gambar → resize/kompres · .json → JSON rapi · .csv → Excel · .md/.txt → Markdown</small></div>';
+  document.body.appendChild(ov);
+  let depth = 0;
+  window.addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')) { depth++; ov.classList.add('on'); } });
+  window.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+  window.addEventListener('dragleave', e => { if (--depth <= 0) { depth = 0; ov.classList.remove('on'); } });
+  window.addEventListener('drop', async e => {
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    e.preventDefault(); depth = 0; ov.classList.remove('on');
+    const dropIn = el => { const dt = new DataTransfer(); dt.items.add(f); el.files = dt.files; el._file = f; el.dispatchEvent(new Event('change', { bubbles: true })); };
+    const open = id => new Promise(r => { openTool(id); setTimeout(r, 260); });
+    if (f.type.startsWith('image/')) {
+      const existing = document.querySelector('#drForm input[type=file]');
+      if (existing && drawer.classList.contains('open')) { dropIn(existing); toast('Gambar masuk ke ' + (cur ? cur.name : 'tool')); return; }
+      await open('resize');
+      const inp = document.querySelector('#drForm input[type=file]');
+      if (inp) { dropIn(inp); toast('Gambar kebuka di tool gambar'); }
+      return;
+    }
+    const nm = (f.name || '').toLowerCase();
+    if (nm.endsWith('.json')) { await open('jsonfmt'); const ta = document.querySelector('#drForm textarea'); if (ta) { ta.value = await f.text(); } return; }
+    if (nm.endsWith('.csv')) { await open('csv2xls'); const ta = document.querySelector('#drForm textarea'); if (ta) { ta.value = await f.text(); } return; }
+    if (nm.endsWith('.md') || nm.endsWith('.txt')) { await open('md2html'); const ta = document.querySelector('#drForm textarea'); if (ta) { ta.value = await f.text(); } return; }
+    await open('hash');
+  });
+})();
+
+/* ---------- avatar generator + cover preset + kartu story + papan lokal ---------- */
+const AV_STYLES = [
+  ['blob', '#c9f74a', '#0f172a'], ['ring', '#8b7bff', '#1e1b4b'], ['grid', '#38bdf8', '#082f49'], ['wave', '#fbbf24', '#3b1d00'], ['beam', '#f472b6', '#3d0d2b'], ['dot', '#4ade80', '#062e1c']
+];
+function makeAvatar(name, styleIdx) {
+  const ini = (name || 'Tamu').trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'T';
+  const st = AV_STYLES[(styleIdx == null ? (P.avStyle || 0) : styleIdx) % AV_STYLES.length];
+  const [mode, c1, c2] = st;
+  let deco = '';
+  if (mode === 'blob') deco = '<circle cx="200" cy="70" r="120" fill="' + c1 + '" opacity=".35"/><circle cx="60" cy="230" r="90" fill="' + c1 + '" opacity=".25"/>';
+  else if (mode === 'ring') deco = '<circle cx="128" cy="128" r="150" fill="none" stroke="' + c1 + '" stroke-width="36" opacity=".5"/><circle cx="128" cy="128" r="98" fill="none" stroke="' + c1 + '" stroke-width="10" opacity=".5"/>';
+  else if (mode === 'grid') deco = Array.from({ length: 36 }, (_, i) => '<rect x="' + ((i % 6) * 52) + '" y="' + (Math.floor(i / 6) * 52) + '" width="44" height="44" rx="10" fill="' + c1 + '" opacity="' + (0.08 + ((i * 7) % 5) / 30) + '"/>').join('');
+  else if (mode === 'wave') deco = '<path d="M0 180 Q64 130 128 180 T256 180 V256 H0Z" fill="' + c1 + '" opacity=".35"/><path d="M0 210 Q64 160 128 210 T256 210 V256 H0Z" fill="' + c1 + '" opacity=".25"/>';
+  else if (mode === 'beam') deco = '<polygon points="0,0 256,0 200,256 0,180" fill="' + c1 + '" opacity=".3"/><polygon points="60,0 180,0 120,256 0,256" fill="' + c1 + '" opacity=".18"/>';
+  else deco = Array.from({ length: 60 }, (_, i) => '<circle cx="' + ((i * 53) % 256) + '" cy="' + ((i * 97) % 256) + '" r="' + (2 + (i % 4) * 2) + '" fill="' + c1 + '" opacity=".3"/>').join('');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c2 + '"/><stop offset="1" stop-color="#0b0f14"/></linearGradient></defs><rect width="256" height="256" fill="url(#g)"/>' + deco + '<text x="128" y="128" text-anchor="middle" dominant-baseline="central" font-family="Instrument Serif,Georgia,serif" font-size="118" font-weight="700" fill="' + c1 + '">' + ini + '</text></svg>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+function makeCover(i) {
+  const presets = [['#c9f74a', '#0a3b1f', '#020617'], ['#8b7bff', '#2a1e6b', '#05040f'], ['#38bdf8', '#0c3050', '#020617'], ['#fbbf24', '#4a2c00', '#120a00'], ['#f472b6', '#48103a', '#0d0209'], ['#22d3ee', '#083b45', '#001014']];
+  const [a, b, c] = presets[i % presets.length];
+  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 420;
+  const x = cv.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 1200, 420);
+  g.addColorStop(0, b); g.addColorStop(0.55, c); g.addColorStop(1, b);
+  x.fillStyle = g; x.fillRect(0, 0, 1200, 420);
+  const rg = x.createRadialGradient(900, 80, 10, 900, 80, 520);
+  rg.addColorStop(0, a + 'cc'); rg.addColorStop(1, 'transparent');
+  x.fillStyle = rg; x.fillRect(0, 0, 1200, 420);
+  x.strokeStyle = a + '33'; x.lineWidth = 2;
+  for (let k = 0; k < 10; k++) { x.beginPath(); x.moveTo(k * 140 - 100, 420); x.lineTo(k * 140 + 120, 0); x.stroke(); }
+  return cv.toDataURL('image/jpeg', 0.72);
+}
+function pfActionBar() {
+  const cover = document.getElementById('pfCover');
+  const profView = document.getElementById('view-profile');
+  if (!cover || !profView || document.getElementById('pfActs')) return;
+  const bar = document.createElement('div');
+  bar.id = 'pfActs'; bar.className = 'pf-acts';
+  bar.innerHTML = '<button class="btn sm" data-a="av">🎨 Avatar</button><button class="btn sm" data-a="cover">🖼️ Cover</button><button class="btn sm" data-a="story">🃏 Kartu story</button><button class="btn sm" data-a="lb">🏆 Papan lokal</button>';
+  cover.parentNode.insertBefore(bar, cover.nextSibling);
+  bar.querySelector('[data-a="av"]').onclick = () => {
+    P.avStyle = ((P.avStyle == null ? 0 : P.avStyle) + 1) % AV_STYLES.length;
+    P.av = makeAvatar(P.name, P.avStyle);
+    try { saveP(); } catch {}
+    if (typeof renderUser === 'function') renderUser();
+    toast('Avatar baru dipasang ✨');
+  };
+  bar.querySelector('[data-a="cover"]').onclick = () => {
+    P.coverIdx = ((P.coverIdx == null ? -1 : P.coverIdx) + 1) % 6;
+    P.cover = makeCover(P.coverIdx);
+    try { saveP(); } catch {}
+    if (typeof renderUser === 'function') renderUser();
+    toast('Cover diganti 🎨');
+  };
+  bar.querySelector('[data-a="story"]').onclick = storyCard;
+  bar.querySelector('[data-a="lb"]').onclick = leaderboard;
+}
+function modalShell(id, html) {
+  let m = document.getElementById(id);
+  if (m) m.remove();
+  m = document.createElement('div');
+  m.id = id; m.className = 'wr-modal show';
+  m.innerHTML = '<div class="wr-modal-card">' + html + '<button class="wr-modal-x" type="button">✕</button></div>';
+  document.body.appendChild(m);
+  m.querySelector('.wr-modal-x').onclick = () => m.remove();
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  return m;
+}
+function storyCard() {
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
+  const x = cv.getContext('2d');
+  const liar = typeof lvlInfo === 'function' ? lvlInfo(P.xp || 0) : { l: 1 };
+  const acc = (S && S.accent) || '#c9f74a';
+  const g = x.createLinearGradient(0, 0, 1080, 1920);
+  g.addColorStop(0, '#05070a'); g.addColorStop(0.55, '#0b1220'); g.addColorStop(1, '#05070a');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  const rg = x.createRadialGradient(860, 260, 20, 860, 260, 760);
+  rg.addColorStop(0, acc + '55'); rg.addColorStop(1, 'transparent');
+  x.fillStyle = rg; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = '#ffffff10'; x.strokeStyle = '#ffffff18'; x.lineWidth = 3;
+  const card = (cx, cy, w, h) => { x.beginPath(); x.roundRect(cx, cy, w, h, 48); x.fill(); x.stroke(); };
+  card(80, 620, 920, 1120);
+  const ini = (P.name || 'Tamu').trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'T';
+  const ag = x.createLinearGradient(440, 300, 640, 520); ag.addColorStop(0, acc); ag.addColorStop(1, '#0b1220');
+  x.fillStyle = ag; x.beginPath(); x.arc(540, 420, 130, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#05070a'; x.font = '700 110px Georgia, serif'; x.textAlign = 'center'; x.fillText(ini, 540, 462);
+  x.fillStyle = '#fff'; x.font = '700 76px Georgia, serif'; x.fillText((P.name || 'Tamu').slice(0, 16), 540, 720);
+  x.fillStyle = acc; x.font = '600 40px system-ui, sans-serif'; x.fillText('@' + (P.handle || 'tamu') + ' · Lv ' + liar.l + ' ' + (typeof rankOf === 'function' ? rankOf(liar.l) : ''), 540, 790);
+  const stats = [['XP', (P.xp || 0).toLocaleString('id-ID')], ['Streak', (P.streak || 0) + ' hari'], ['Pakai tool', (P.runs || 0) + '×'], ['Favorit', String((P.favs || []).length)]];
+  stats.forEach((s, i) => {
+    const cx = 170 + (i % 2) * 380, cy = 900 + Math.floor(i / 2) * 210;
+    x.fillStyle = '#ffffff10'; x.beginPath(); x.roundRect(cx, cy, 350, 170, 30); x.fill();
+    x.fillStyle = '#9aa4b2'; x.font = '600 30px system-ui, sans-serif'; x.textAlign = 'left'; x.fillText(s[0], cx + 34, cy + 62);
+    x.fillStyle = '#fff'; x.font = '700 58px system-ui, sans-serif'; x.fillText(s[1], cx + 34, cy + 132);
+  });
+  x.textAlign = 'center'; x.fillStyle = '#9aa4b2'; x.font = '600 34px system-ui, sans-serif'; x.fillText("🐴 Whor'Rives — warung tool online", 540, 1540);
+  x.fillStyle = '#ffffff22'; x.beginPath(); x.roundRect(80, 1600, 920, 150, 36); x.fill();
+  x.fillStyle = '#fff'; x.font = '600 36px system-ui, sans-serif'; x.fillText('161+ tool gratis, jalan di browser', 540, 1660);
+  x.fillStyle = '#9aa4b2'; x.font = '400 28px system-ui, sans-serif'; x.fillText('whor-rives.vercel.app — bikin sendiri, gratis', 540, 1710);
+  const url = cv.toDataURL('image/png');
+  const m = modalShell('storyModal', '<h3>Kartu Story</h3><img src="' + url + '" alt="kartu story" style="width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#000">' +
+    '<div class="row gap" style="margin-top:12px"><a class="btn solid" download="whor-story.png" href="' + url + '">⬇ Unduh PNG</a><button class="btn" data-sh="1" type="button">↗ Bagikan</button></div>');
+  m.querySelector('[data-sh]').onclick = async () => {
+    try {
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], 'whor-story.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: 'Whor\'Rives' });
+      else toast('Share file nggak didukung di browser ini — unduh aja PNG-nya', 'warn');
+    } catch (e) { if (e.name !== 'AbortError') toast('Share gagal', 'err'); }
+  };
+}
+function boardRead() { try { return JSON.parse(localStorage.getItem('wr-board') || '[]'); } catch { return []; } }
+function boardUpsert() {
+  try {
+    const b = boardRead().filter(x => x.h !== (P.handle || 'tamu'));
+    b.push({ h: P.handle || 'tamu', n: P.name || 'Tamu', xp: P.xp || 0, lv: (typeof lvlInfo === 'function' ? lvlInfo(P.xp || 0).l : 1), runs: P.runs || 0, me: 0, ts: Date.now() });
+    const sorted = b.sort((a, c) => c.xp - a.xp).slice(0, 12);
+    sorted.forEach(x => x.me = x.h === (P.handle || 'tamu') ? 1 : 0);
+    localStorage.setItem('wr-board', JSON.stringify(sorted));
+  } catch {}
+}
+function leaderboard() {
+  boardUpsert();
+  const b = boardRead().sort((a, c) => c.xp - a.xp);
+  const rows = b.map((x, i) => '<div class="lb-row' + (x.me ? ' me' : '') + '"><span class="lb-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)) + '</span><div class="lb-who"><b>' + esc(x.n) + '</b><small>@' + esc(x.h) + ' · Lv ' + x.lv + ' · ' + x.runs + '× pakai tool</small></div><span class="lb-xp">' + (x.xp || 0).toLocaleString('id-ID') + ' XP</span></div>').join('');
+  modalShell('lbModal', '<h3>🏆 Papan Peringkat Lokal</h3><p class="dim">Disimpan di browser ini aja — profil yang pernah kamu buka bakal muncul di sini.</p>' + (rows || '<p class="dim">Belum ada profil lain.</p>'));
+}
+
+/* ---------- onboarding 3 langkah ---------- */
+function onboarding() {
+  if (localStorage.getItem('wr-onboard') === '1') return;
+  let step = 0, pick = [];
+  const popIds = TOOLS.slice(0, 40).filter(t => t.cat !== 'all').slice(0, 18);
+  const ov = document.createElement('div');
+  ov.id = 'onb'; ov.className = 'wr-modal show';
+  document.body.appendChild(ov);
+  const draw = () => {
+    if (step === 0) {
+      ov.innerHTML = '<div class="wr-modal-card onb-card"><span class="onb-step">Langkah 1 / 3</span><h3>Pilih warna aksen</h3><p class="dim">Bisa diganti kapan aja di Pengaturan.</p><div class="onb-acc">' + ACCENTS.slice(0, 6).map(c => '<button type="button" class="sw' + (c === S.accent ? ' on' : '') + '" data-c="' + c + '" style="--c:' + c + '"></button>').join('') + '</div><div class="row gap" style="margin-top:16px"><button class="btn solid" data-next="1" type="button">Lanjut →</button><button class="btn" data-skip="1" type="button">Lewati</button></div></div>';
+      ov.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.accent = b.dataset.c; if (typeof saveS === 'function') saveS(); if (typeof applyLook === 'function') applyLook(); ov.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); });
+      ov.querySelector('[data-next]').onclick = () => { step = 1; draw(); };
+      ov.querySelector('[data-skip]').onclick = finish;
+    } else if (step === 1) {
+      ov.innerHTML = '<div class="wr-modal-card onb-card"><span class="onb-step">Langkah 2 / 3</span><h3>Pin 3 tool favorit</h3><p class="dim">Biar sekali klik langsung kebuka dari beranda.</p><div class="onb-grid">' + popIds.map(t => '<button type="button" class="onb-tool' + (pick.includes(t.id) ? ' on' : '') + '" data-t="' + t.id + '"><i>' + t.icon + '</i>' + esc(t.name) + '</button>').join('') + '</div><div class="row gap" style="margin-top:16px"><button class="btn solid" data-next="1" type="button">Lanjut →</button><button class="btn" data-skip="1" type="button">Lewati</button></div></div>';
+      ov.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+        const id = b.dataset.t;
+        if (pick.includes(id)) pick = pick.filter(x => x !== id);
+        else { if (pick.length >= 3) { toast('Maksimal 3 pin, lepas salah satu dulu', 'warn'); return; } pick.push(id); }
+        b.classList.toggle('on');
+      });
+      ov.querySelector('[data-next]').onclick = () => { if (pick.length) { P.pins = pick.slice(); try { saveP(); } catch {} } step = 2; draw(); };
+      ov.querySelector('[data-skip]').onclick = finish;
+    } else {
+      ov.innerHTML = '<div class="wr-modal-card onb-card onb-done"><span class="onb-step">Langkah 3 / 3</span><h3>Siap dipakai 🎉</h3><p class="dim">Tekan <kbd>/</kbd> buat cari tool, <b>Ctrl/⌘+K</b> buat command palette, <b>?</b> buat daftar shortcut.<br>Dari HP: Share → Tambahkan ke Layar Utama buat mode app.</p><button class="btn solid" data-fin="1" type="button">Mulai jelajah</button></div>';
+      ov.querySelector('[data-fin]').onclick = finish;
+    }
+  };
+  function finish() { localStorage.setItem('wr-onboard', '1'); ov.remove(); if (typeof renderGrid === 'function') renderGrid(); }
+  draw();
+}
+
+/* ---------- sinkron profil + feedback ke server (kalau jalan di Vercel) ---------- */
+async function pullProfile() {
+  if (typeof apiReq !== 'function') return;
+  try {
+    const d = await apiReq('/api/profile');
+    const r = d && (d.user || d.profile || d);
+    if (!r) return;
+    let changed = false;
+    if ((r.xp || 0) > (P.xp || 0)) { P.xp = r.xp; changed = true; }
+    if ((r.streak || 0) > (P.streak || 0)) { P.streak = r.streak; changed = true; }
+    if ((r.runs || 0) > (P.runs || 0)) { P.runs = r.runs; changed = true; }
+    if (Array.isArray(r.favs) && r.favs.length > (P.favs || []).length) { P.favs = r.favs; changed = true; }
+    if (Array.isArray(r.posts) && !(P.posts || []).length && r.posts.length) { P.posts = r.posts; changed = true; }
+    if (changed) { try { saveP(); } catch {} if (typeof renderUser === 'function') renderUser(); if (typeof renderGrid === 'function') renderGrid(); }
+  } catch (e) { /* offline / belum login */ }
+}
+const fbBtn = document.getElementById('fbSend');
+if (fbBtn) fbBtn.addEventListener('click', () => {
+  if (typeof apiReq !== 'function') return;
+  const t = (document.getElementById('fbType') || {}).value || 'umum';
+  const m = ((document.getElementById('fbMsg') || {}).value || '').trim();
+  if (!m) return;
+  apiReq('/api/feedback', { method: 'POST', body: JSON.stringify({ type: t, msg: m, page: location.hash || '#tools', ua: navigator.userAgent.slice(0, 120) }) }).then(() => {
+    const b = document.getElementById('fbSend'); if (b) { const old = b.textContent; b.textContent = '✓ Terkirim ke server'; setTimeout(() => b.textContent = old, 2200); }
+  }).catch(() => {});
+});
+
+/* ---------- gabung extra-tools + tool baru v5 ---------- */
+(window.WR_EXTRA || []).forEach(t => { if (!TOOLS.some(x => x.id === t.id)) TOOLS.push(t); });
+
+
+/* swatch berbayar level */
+function paintSwatches5() {
+  const sw = $('#swatches');
+  if (!sw) return;
+  const lv = typeof lvlInfo === 'function' ? lvlInfo(P.xp || 0).l : 1;
+  sw.innerHTML = ACCENTS.map(c => {
+    const need = LVLOCK[c] || 1;
+    const lock = lv < need;
+    return '<button type="button" class="swatch' + (c.toLowerCase() === S.accent.toLowerCase() ? ' on' : '') + (lock ? ' lock' : '') + '" data-acc="' + c + '" ' + (lock ? 'disabled' : '') + ' style="background:' + c + '" aria-label="Aksen ' + c + '">' + (lock ? '<span>Lv ' + need + '</span>' : '') + '</button>';
+  }).join('');
+}
+const _ssu5b = syncSettingUI;
+syncSettingUI = function () { _ssu5b(); paintSwatches5(); };
+
 boot();
+setTimeout(() => {
+
+/* ---------- init v5 (dipanggil setelah boot) ---------- */
+try {
+  const oldSaveP = saveP;
+  saveP = function () { oldSaveP(); boardUpsert(); };
+} catch (e) {}
+try { pfActionBar(); onboarding(); } catch (e) { console.warn('v5 init', e); }
+try { buildCats(); renderUser(); renderGrid(); renderTop(); paintSwatches5(); } catch (e) { console.warn('v5 render', e); }
+try { pullProfile(); } catch (e) {}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+let ipBtn = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ipBtn = e; toast('Bisa di-install jadi app — buka Pengaturan ya'); });
+window.W5 = W5;
+
+}, 60);
 })();

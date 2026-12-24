@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Feedback — Whor'Rives</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#05070a;--bg2:#0b1220;--line:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#c9f74a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif;padding:20px}
+h1{font-size:18px;margin:0 0 14px}.bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+input,select,button{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+button{background:var(--accent);color:#0a0f05;font-weight:700;cursor:pointer;border:0}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card .meta{font-size:11.5px;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#16221a;color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px}
+.empty{color:var(--muted);padding:20px;text-align:center}
+</style></head><body>
+<h1>📬 Admin Feedback</h1>
+<div class="bar">
+  <input id="key" type="password" placeholder="ADMIN_KEY" autocomplete="off">
+  <select id="type"><option value="">Semua tipe</option><option value="bug">Bug</option><option value="ide">Ide</option><option value="pujian">Pujian</option><option value="umum">Umum</option></select>
+  <button id="load">Muat</button>
+</div>
+<div id="out" class="empty">Masukkan ADMIN_KEY terus klik Muat.</div>
+<script>
+const out=document.getElementById('out'),keyEl=document.getElementById('key');
+keyEl.value=sessionStorage.getItem('wr-admin')||'';
+document.getElementById('load').onclick=load;keyEl.addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+async function load(){
+  const k=keyEl.value.trim();if(!k){out.textContent='Isi ADMIN_KEY dulu.';return}
+  sessionStorage.setItem('wr-admin',k);out.textContent='Memuat...';
+  try{
+    const r=await fetch('/api/feedback?limit=100&key='+encodeURIComponent(k),{headers:{'x-admin-key':k}});
+    const d=await r.json();
+    if(!r.ok){out.textContent='Error: '+(d.error||r.status);return}
+    const t=document.getElementById('type').value;
+    const items=(d.items||[]).filter(x=>!t||x.type===t);
+    if(!items.length){out.innerHTML='<div class="empty">Belum ada feedback'+(t?' untuk tipe ini':'')+'.</div>';return}
+    out.innerHTML=items.map(x=>'<div class="card"><div class="meta"><span class="tag">'+esc(x.type)+'</span><span>'+new Date(x.ts).toLocaleString('id-ID')+'</span><span>'+esc(x.page||'')+'</span></div><div>'+esc(x.msg)+'</div></div>').join('');
+  }catch(e){out.textContent='Gagal: '+e.message}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+</script></body></html>

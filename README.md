@@ -1,67 +1,165 @@
-# Whor'Rives
+# 🛒 Whor'Rives
 
-Toolbox + profil gamifikasi dalam satu halaman. **161 tool**, katalog anime/musik untuk fav, sistem akun/level/streak, dan tampilan gaya media. Semua berjalan di browser; tidak ada API key.
-
-**Live:** https://whor-rives.vercel.app/
-
-## Fitur
-
-- **161 tool** di 10 kategori: teks, gambar, web, data, seru, AI, unduhan, dev, hiburan, produktif. Banyak yang jalan penuh di browser (kata, JSON, gambar, timer, dst.), sisanya memanggil API publik keyless.
-- **Profil sosial-lite**: bio, profil picture (upload dari HP, dipotong 256×256), follower/teman/like, tambah teman lewat username, status + like/hapus — semuanya tersimpan di database server (Vercel KV), lintas device.
-- **XP, level, dan tier**: tiap tool berhasil memberi XP (media/file 12, lain 6). Level naik otomatis, maksimal **9.999.999**, dengan tier dan border/nameplate bergerak. Streak harian memberi bonus di hari ke-3/7/30.
-- **Fav anime & musik**: cari via AniList/anime dan iTunes/musik, simpan di profil, hapus kapan saja.
-- **Downloader**: pratinjau besar (video bisa diputar, audio bisa diputar, gambar besar) sebelum menyimpan.
-- **Tampilan**: splash screen, tema terang/gelap, aksen violet/cyan, animasi halaman/kartu, tab responsif (tidak menutupi tombol di HP).
-- **Akun dev (lokal)**: `zundev` / `zunsensei23` → level maksimal 9.999.999, badge akun dev. Akun dev hanya di browser, bukan di DB server.
-- **Backend**: Vercel Functions (`api/`) + Vercel KV/Upstash (`lib/kv.js`) untuk auth, profil, teman, status/like, XP, fav, dan streak. Sesi pakai cookie `HttpOnly`; password di-hash scrypt di server.
-
-## Struktur repo
+> **Warung tool online.** Buka lapak, pesan tool apa aja, bayar pakai niat. Gak perlu install, gak perlu daftar, gak perlu API key.
 
 ```
-index.html      markup halaman (header, hero, tabs, view Tentang/Pengaturan/Profil)
-styles.css      seluruh CSS (tema, komponen, animasi, responsif; gaya flat editorial)
-app.js          logika frontend: 161 tool, render, akun (server + fallback lokal), XP/level/streak, fav, profil
-api/auth.js     register/login/logout/me (Vercel Function)
-api/profile.js  GET/PATCH profil (bio, PP, teman, posts/like, XP, fav)
-api/health.js   cek KV terpasang
-lib/kv.js       pembungkus Upstash REST/KV
-lib/auth.js     scrypt + token + sanitasi user
-package.json    type module + script dev
-README.md
+   ╔══════════════════════════════════════════╗
+   ║               WHOR'RIVES                 ║
+   ║          "Serba bisa, gak ribet"         ║
+   ╠══════════════════════════════════════════╣
+   ║  No. 001                       MEJA 01   ║
+   ║  --------------------------------------  ║
+   ║  1x  Konversi & Hitung        GRATIS     ║
+   ║  1x  Gambar & QR              GRATIS     ║
+   ║  1x  Teks & Dokumen           GRATIS     ║
+   ║  1x  Downloader               GRATIS     ║
+   ║  1x  Iseng-iseng              GRATIS     ║
+   ║  --------------------------------------  ║
+   ║  TOTAL                         Rp 0       ║
+   ║  BAYAR                         NKHLAS     ║
+   ╚══════════════════════════════════════════╝
 ```
 
-Tidak ada build step. Vercel menjadikan `index.html`, `styles.css`, dan `app.js` sebagai static.
+Bukan startup. Bukan SaaS. Ini **warung**: satu halaman, **174 tool**, 12 kategori, 104 di antaranya jalan **100% di browser** — offline pun bisa. Sisanya cuma butuh internet buat ngambil data (kurs, cuaca, Wikipedia, dll).
 
-## Jalankan lokal
+Live: **https://whor-rives.vercel.app**
+
+---
+
+## 🍜 Menu hari ini
+
+| Kategori | Jumlah | Contoh isi |
+|---|---:|---|
+| 📝 Teks | 26 | Markdown → HTML, TTS, TTS→MP3, hitung kata, sandi, morse |
+| 🖼️ Gambar | 26 | Kompres, resize, QR, avatar, OCR, konversi format |
+| 🌐 Web | 15 | Kurs, cuaca, Wikipedia, cek IP, quote, kripto |
+| 📊 Data | 26 | CSV → Excel, JSON rapi, gzip+base64, tabel |
+| 🎲 Seru | 23 | Dadu, coin flip, pilih random, zodiak, tebak-tebakan |
+| 🤖 AI | 5 | Prompt library, ringkas, dsb. |
+| 📥 Download | 16 | TikTok, YouTube MP3, IG, X, dll. |
+| 🛠️ Dev | 18 | Base64, hash, UUID, regex, JSON, diff, timestamp |
+| 💼 Produktif | 12 | Tilang, pajak, waris, libur nasional, zakat |
+| 🎪 Hibur | 7 | Truth or dare, random ngobrol, dll. |
+| 🆕 Baru | 12 | 12 tool hasil update v5 (promptlib, qroff, bundel, …) |
+
+Daftar lengkap ada di dalam app — tekan **Ctrl+K**, ketik namanya, Enter. Atau buka `#t=<id-tool>` langsung dari URL.
+
+---
+
+## 🧾 Resep rahasia (cara pakai)
+
+1. Buka situsnya.
+2. Mau tool apa? **Klik** dari grid, atau **Ctrl+K** buat cari cepat (angka **1–9** buat lompat ke hasil teratas).
+3. Isi form di drawer bawah, tekan **Jalankan** (atau **Ctrl+Enter**).
+4. Hasil muncul di situ juga: salin, unduh, **Bagikan** (share sheet / WA / TG), atau QR.
+5. Mau lebih fokus? Tekan **f** (mode fokus), **/** buat cari, **Esc** buat tutup.
+
+### Yang bikin warung ini rame
+- **Feed ala sosmed** — kartu tool, statistik, level, streak, lencana, "tool paling rame".
+- **Profil + XP** — makin sering pakai makin naik level, accent warna kebuka pelan-pelan.
+- **Riwayat hasil** — hasil terakhir per tool nempel di drawer, gak perlu ngulang dari nol.
+- **PWA** — bisa di-install jadi app. Tool lokal tetap jalan offline.
+- **Drag & drop** — tarik file gambar ke halaman mana aja, langsung dibuka tool-nya.
+- **Bundel WA + QR** — isi nama, nomor, pesan, harga → jadi link `wa.me` + QR siap scan.
+- **Prompt Library** — 10 prompt siap pakai buat AI, tinggal salin.
+- **TTS 2 rasa** — baca di speaker (pilih suara & kecepatan) atau jadikan MP3 yang bisa diunduh (`/api/tts`).
+- **Sync profil** — login sekali, XP & profil ikut ke perangkat lain (via `/api/profile`).
+- **Alias pintar** — salah ketik nama tool tetap ketemu; pencarian toleran typo.
+
+---
+
+## 🧱 Dapurnya (arsitektur singkat)
+
+```
+index.html  ── shell UI (drawer, palette, view, PWA)
+styles.css  ── design system dark + accent lime
+app.js      ── bundle hasil build dari src/  (JANGAN edit manual)
+src/
+  core.js         ── registry tool, render, routing, settings, profil
+  extra-tools.js  ── 13 tool v5 (md2html, jsonfmt, csv2xls, ttsmp3, …)
+  features_a.js   ── share, riwayat, ripple, palette angka, statistik
+  features_b.js   ── focus mode, drag&drop, leaderboard lokal, sync profil
+  features_c.js   ── gabung tool v5 + swatch berlevel
+  features_d.js   ── init v5, service worker
+  build.mjs       ── gabungin src/* → app.js
+api/
+  auth.js         ── register/login + rate limit IP
+  profile.js      ── GET/PATCH profil (KV)
+  feedback.js     ── kirim/baca feedback (KV list)
+  tts.js          ── proxy teks → MP3 (tanpa API key)
+  health.js       ── cek status
+lib/
+  kv.js           ── REST KV ala Upstash (get/set/lpush/lrange)
+  auth.js         ── hash password, token
+sw.js             ── service worker network-first (wr-v5-4)
+vendor/qrcode.js  ── QR generator offline, gak perlu CDN
+tests/
+  smoke.mjs       ── Playwright: semua tool dibuka
+  live.mjs        ── cek promptlib, bundel
+```
+
+Tanpa framework, tanpa bundler berat — cuma Node buat build:
 
 ```bash
-cd whor-rives
-python3 -m http.server 8099
-# buka http://localhost:8099/
+node src/build.mjs      # gabung src/* → app.js
 ```
 
-Butuh HTTP (bukan `file://`) karena sebagian tool memakai fetch/API dan module script.
+### Backend (opsional)
+Warung tetap buka walau backend mati; tool lokal tetap jalan. Kalau mau profil, feedback, dan auth aktif:
+- Butuh penyimpanan KV kompatibel REST (Upstash/Vercel KV): isi env `KV_REST_API_URL` + `KV_REST_API_TOKEN` (atau varian `UPSTASH_*`).
+- `ADMIN_KEY` buat akses `admin.html` (lihat feedback).
+- Tanpa env itu, endpoint jawab `503` dengan pesan jelas — bukan error misterius.
 
-## Deploy Vercel
+---
 
-1. Push ke GitHub (`kyedeveloper/Whor-Rives`, branch `main`).
-2. Di Vercel, import repo; framework preset **Other**; output directory root.
-3. Setiap push ke `main` otomatis deploy.
+## 🧪 Papan skor
 
-Akun/dev dan data tersimpan di `localStorage` browser; tidak ada server untuk menyimpan data.
+Hasil `tests/smoke.mjs` terakhir:
 
-## Akun dan batasan
+```
+registry: 174 tool, 12 kategori, 24 kartu di grid
+buka semua tool: 174/174 lolos
+jalankan 12 tool sampling: 12 ngeluarin output
+palette Ctrl+K: kebuka (40 item)
+kategori Baru: 12 kartu
+profil: 7 tombol aksi, avatar ada
+tool lolos: 174/174 — gagal: 0
+```
 
-- Saat KV terpasang, daftar/masuk memakai server: password di-hash scrypt di server, sesi cookie `HttpOnly` (SameSite=Lax), data profil/teman/status/like/XP/fav disimpan di KV. Jadi lintas device dan login tetap sama.
-- Kalau KV belum terpasang/tidak terjangkau, app otomatis fallback ke akun lokal per browser (password di-hash SHA-256 di browser). Mode lokal tidak sinkron.
-- Akun dev `zundev` sengaja hanya lokal (demo) dan tidak ada di DB server.
-- Data akun lama yang dibuat di mode lokal belum otomatis migrasi ke DB. Buat akun baru (username unik) untuk pakai backend; bisa manual pindah fav/teman lewat UI.
-- Endpoints: `POST /api/auth?action=register|login|logout`, `GET /api/auth?action=me`, `GET|PATCH /api/profile`, `GET /api/health`. `/api/health` mengembalikan `{"kv":true}` saat DB siap.
+Cara jajan ulang:
 
-## API publik yang dipakai
+```bash
+npm i
+npx playwright@1.49.1 install chromium
+python3 -m http.server 8099 &      # atau: vercel dev
+node tests/smoke.mjs
+node tests/live.mjs
+```
 
-AniList (`graphql.anilist.co`) untuk katalog anime, iTunes Search API untuk lagu, plus berbagai API publik lain untuk tool (QR, cuaca, kurs, wiki, dsb.). Semua keyless.
+---
 
-## Catatan konten
+## 🚀 Nyalain & nyebar
 
-Proyek ini bukan layanan stream/baca konten berhak cipta. Fav anime/musik hanya metadata/katalog untuk disimpan dan dipamerkan; video/gambar unduhan lewat tool downloader mengikuti situs asal dan hak pakai miliknya.
+```bash
+# lokal
+python3 -m http.server 8099     # buka http://127.0.0.1:8099
+
+# production (Vercel)
+vercel --prod
+```
+
+---
+
+## 🧠 Catatan orang warung
+
+- **Offline dulu, online kalau perlu.** Tool lokal gak sentuh jaringan — aman buat data pribadi.
+- **Gak ada yang dikirim diam-diam.** Feedback cuma terkirim kalau kamu tekan tombolnya.
+- **Deep link aman dibagikan.** `#t=id` buat tool, `#c=kategori` buat kategori.
+- **Warung buka 24 jam.** Kalau ada resep yang kurang, kirim lewat feedback — atau tambahin sendiri di `src/`, lalu `node src/build.mjs`.
+
+---
+
+<p align="center">
+  <b>Whor'Rives</b> — dibikin pakai HTML, CSS, JS, dan keinginan biar gak buka 174 tab.<br>
+  <sub>Bintang lima kalau warungnya rame. Kritik saran: kolom feedback.</sub>
+</p>

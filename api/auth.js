@@ -4,6 +4,15 @@ import { get, set, del } from '../lib/kv.js';
 import { kvConfigured } from '../lib/kv.js';
 
 const COOKIE = 'wr_session';
+const _rl = new Map();
+function limited(ip, max = 10, win = 10 * 60 * 1000) {
+  const now = Date.now();
+  const e = _rl.get(ip) || { n: 0, t: now };
+  if (now - e.t > win) { e.n = 0; e.t = now; }
+  e.n++; _rl.set(ip, e);
+  if (_rl.size > 5000) { for (const [k, v] of _rl) if (now - v.t > win) _rl.delete(k); }
+  return e.n > max;
+}
 
 function readCookie(req) {
   const raw = req.headers.cookie || '';
@@ -25,6 +34,8 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'POST' && (action === 'register' || action === 'login')) {
+    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || 'unknown';
+    if (limited(ip)) { res.setHeader('retry-after', '600'); return res.status(429).json({ error: 'Kebanyakan percobaan. Coba lagi 10 menit lagi ya.' }); }
     const { username, password } = req.body || {};
     if (!username || !password) return res.status(400).json({ error: 'Username dan password wajib' });
     const k = String(username).trim().toLowerCase();
@@ -40,6 +51,7 @@ export default async function handler(req, res) {
         xp: 0, streak: 0, last: null, favs: [], runs: 0, createdAt: Date.now()
       };
       await set('u:' + k, user);
+      _rl.delete(ip);
       const t = newToken(); await set('s:' + t, k);
       res.setHeader('Set-Cookie', `${COOKIE}=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000; Secure`);
       return res.status(200).json({ user: publicUser(user) });
@@ -49,6 +61,7 @@ export default async function handler(req, res) {
     if (!user) return res.status(401).json({ error: 'Akun tidak ditemukan' });
     const ok = crypto.scryptSync(String(password), user.passSalt, 64).toString('hex') === user.passHash;
     if (!ok) return res.status(401).json({ error: 'Password salah' });
+    _rl.delete(ip);
     const t = newToken(); await set('s:' + t, k);
     res.setHeader('Set-Cookie', `${COOKIE}=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000; Secure`);
     return res.status(200).json({ user: publicUser(user) });
