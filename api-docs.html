@@ -73,7 +73,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display
     <div class="brand"><span class="mark">WR</span>Whor-Rives <span class="pill">API v1.3.0</span></div>
     <div class="row" style="gap:8px">
       <a class="pill" href="/">← Beranda</a>
-      <a class="pill" href="/admin.html">Admin</a>
+      <a class="pill" href="/admin">Admin</a>
     </div>
   </header>
 
@@ -104,7 +104,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display
   <div class="panel">
     <div class="two">
       <div><h3>Auth user</h3><p class="hint" style="margin-bottom:0">Daftar / login lewat <code>/api/auth?action=login</code> → dapat cookie <code>wr_session</code> (HttpOnly, SameSite=Lax). Kirim pakai <code>credentials: 'include'</code>.</p></div>
-      <div><h3>Auth admin</h3><p class="hint" style="margin-bottom:0">Panel admin pakai key, bukan user/password. Kirim header <code>x-admin-key</code> atau query <code>?key=</code>. Halaman panel: <a href="/admin.html">/admin.html</a>.</p></div>
+      <div><h3>Auth admin</h3><p class="hint" style="margin-bottom:0">Panel admin pakai key, bukan user/password. Kirim header <code>x-admin-key</code> atau query <code>?key=</code>. Halaman panel: <a href="/admin">/admin</a>.</p></div>
     </div>
     <div class="note"><span>◆</span><div><b>Batas aman:</b> input <code>/api/run</code> maksimal 60.000 karakter · feedback 6/menit per IP · percobaan admin 12/menit per IP. Data nggak disimpan buat <code>/api/run</code>.</div></div>
     <div class="row" style="margin-top:14px">
@@ -114,7 +114,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display
     <div class="out" id="metaOut" style="display:none"></div>
   </div>
 
-  <footer><span>Whor-Rives · API publik</span><span><a href="/">Beranda</a> · <a href="/admin.html">Admin</a></span></footer>
+  <footer><span>Whor-Rives · API publik</span><span><a href="/">Beranda</a> · <a href="/admin">Admin</a></span></footer>
 </div>
 <script>
 const $ = s => document.querySelector(s);

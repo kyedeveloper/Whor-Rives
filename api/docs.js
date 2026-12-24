@@ -49,7 +49,7 @@ export default async function handler(req, res) {
     version: '1.3.0',
     description: 'REST API publik untuk tool, utilitas teks, akun, feedback, dan info runtime.',
     baseUrl: BASE,
-    docs: BASE + '/api-docs.html',
+    docs: BASE + '/api-docs',
     formats: { json: '/api/docs', openapi: '/api/docs?format=openapi' },
     cors: '*',
     rateLimit: { feedback: '6/menit per IP', admin: '12/menit per IP' },

@@ -34,7 +34,7 @@
       "includeFiles": "tools.json"
     },
     "api/health.js": {
-      "includeFiles": "tools.json,package.json"
+      "includeFiles": "tools.json"
     }
   }
 }
