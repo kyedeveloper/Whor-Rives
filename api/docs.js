@@ -4,7 +4,7 @@ const BASE = 'https://whor-rives.vercel.app';
 
 export const ENDPOINTS = [
   { method: 'GET', path: '/api/health', desc: 'Status server, runtime, region, memori, versi, jumlah tool.', auth: false, example: '/api/health' },
-  { method: 'GET', path: '/api/tools', desc: 'Katalog 178 tool. Filter dengan cat, q, limit, offset.', auth: false, params: ['cat', 'q', 'limit', 'offset'], example: '/api/tools?cat=teks&limit=5' },
+  { method: 'GET', path: '/api/tools', desc: 'Katalog 184 tool. Filter dengan cat, q, limit, offset.', auth: false, params: ['cat', 'q', 'limit', 'offset'], example: '/api/tools?cat=teks&limit=5' },
   { method: 'GET', path: '/api/docs', desc: 'Dokumentasi API ini (JSON).', auth: false, example: '/api/docs' },
   { method: 'GET', path: '/api/run', desc: 'Jalankan operasi teks/data. Query: op, input, options.', auth: false, params: ['op', 'input', 'length', 'count'], example: '/api/run?op=base64&input=halo' },
   { method: 'POST', path: '/api/run', desc: 'Sama seperti GET, body JSON { op, input, options }.', auth: false, body: { op: 'sha256', input: 'halo' }, example: '/api/run' },
@@ -18,7 +18,14 @@ export const ENDPOINTS = [
   { method: 'GET', path: '/api/feedback?key=…', desc: 'Daftar feedback masuk.', auth: 'x-admin-key atau ?key=' },
   { method: 'POST', path: '/api/tts', desc: 'Proxy teks ke suara (MP3). Body { text, lang }.', auth: false },
   { method: 'GET', path: '/api/admin', desc: 'Status admin: configured, source, kv.', auth: false },
-  { method: 'POST', path: '/api/admin', desc: 'Admin: { action: setup | login | verify | rotate, key }', auth: 'key admin' }
+  { method: 'POST', path: '/api/admin', desc: 'Admin: { action: setup | login | verify | rotate, key }', auth: 'key admin' },
+  { method: 'POST', path: '/api/chat', desc: 'Chatbot AI customer service. Body { messages: [{ role, content }] }. Balasan { reply, source }.', auth: false, body: { messages: [{ role: 'user', content: 'halo' }] } },
+  { method: 'GET', path: '/api/social?k=stories', desc: 'Daftar story global (24 jam terakhir).', auth: false },
+  { method: 'POST', path: '/api/social?k=stories', desc: 'Posting story baru { text, color }.', auth: 'akun khusus' },
+  { method: 'GET', path: '/api/social?k=dm&with=username', desc: 'Ambil percakapan DM dengan satu user.', auth: 'cookie' },
+  { method: 'POST', path: '/api/social?k=dm', desc: 'Kirim DM { to, text }.', auth: 'cookie' },
+  { method: 'GET', path: '/api/social?k=scripts', desc: 'Daftar script bot yang dibagikan (metadata saja).', auth: false },
+  { method: 'POST', path: '/api/social?k=scripts', desc: 'Upload script: action init | chunk | commit (maks 15 MB, potongan 512 KB).', auth: 'akun khusus' }
 ];
 
 export default async function handler(req, res) {
@@ -50,6 +57,21 @@ export default async function handler(req, res) {
     description: 'REST API publik untuk tool, utilitas teks, akun, feedback, dan info runtime.',
     baseUrl: BASE,
     docs: BASE + '/api-docs',
+    credits: [
+      { name: 'ZunS3', role: 'pengembang' },
+      { name: 'Zakh', role: 'penyetor sc' }
+    ],
+    sources: [
+      { name: 'IkyyAPI', url: 'https://api.ikyyxd.my.id/docs/', use: 'Kisah Nabi, Niat Sholat, Info Meta Website, Cek Website, Pemendek Link, Durasi Video' },
+      { name: 'NexaDev API', url: 'https://api.nexadev.my.id', use: 'Downloader multi-platform' },
+      { name: 'AlQuran Cloud', url: 'https://alquran.cloud', use: 'Al-Quran' },
+      { name: 'Aladhan', url: 'https://aladhan.com', use: 'Jadwal sholat' },
+      { name: 'BMKG', url: 'https://www.bmkg.go.id', use: 'Gempa terkini' },
+      { name: 'Open-Meteo', url: 'https://open-meteo.com', use: 'Cuaca' },
+      { name: 'ipwho.is', url: 'https://ipwho.is', use: 'Info IP' },
+      { name: 'thum.io', url: 'https://thum.io', use: 'Screenshot web' },
+      { name: 'Openverse', url: 'https://openverse.org', use: 'Cari gambar bebas' }
+    ],
     formats: { json: '/api/docs', openapi: '/api/docs?format=openapi' },
     cors: '*',
     rateLimit: { feedback: '6/menit per IP', admin: '12/menit per IP' },

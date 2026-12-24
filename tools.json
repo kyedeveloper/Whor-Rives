@@ -888,6 +888,66 @@
    "fields": []
   },
   {
+   "id": "kisahnabi",
+   "name": "Kisah Nabi",
+   "cat": "seru",
+   "desc": "Kisah singkat 25 nabi: kelahiran, mukjizat, ringkasan.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "niatsholat",
+   "name": "Niat Sholat",
+   "cat": "seru",
+   "desc": "Niat sholat 5 waktu: Arab, latin, dan artinya.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "webmeta",
+   "name": "Info Meta Website",
+   "cat": "web",
+   "desc": "Ambil judul, deskripsi, gambar, favicon, dan nama situs dari sebuah URL.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "pingweb",
+   "name": "Cek Website",
+   "cat": "web",
+   "desc": "Cek status HTTP, IP server, dan waktu respons sebuah website.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "shortlink",
+   "name": "Pemendek Link",
+   "cat": "web",
+   "desc": "Ubah link panjang jadi link pendek TinyURL.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
+   "id": "videodur",
+   "name": "Durasi Video",
+   "cat": "web",
+   "desc": "Cek durasi, bitrate, dan ukuran file dari URL video langsung.",
+   "local": false,
+   "fields": [
+    "v"
+   ]
+  },
+  {
    "id": "aiimg",
    "name": "Bikin Gambar AI",
    "cat": "ai",

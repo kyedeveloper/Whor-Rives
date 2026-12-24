@@ -975,6 +975,12 @@ body.focusmode .main{padding-top:.6rem}
 .ab-marquee-track span::before { content: "·"; margin-right: 26px; color: var(--acc); }
 @keyframes abMarquee { to { transform: translateX(-50%); } }
 .ab-bottom { margin-top: 0; }
+.ab-credit { margin-top: 14px; }
+.ab-crs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 12px; }
+.ab-cr { border: 1px solid var(--line, rgba(255,255,255,.09)); background: var(--bg2, rgba(255,255,255,.03)); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.ab-cr b { font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 24px; letter-spacing: -.01em; }
+.ab-cr small { font-family: var(--mono, monospace); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute, #6d7388); }
+@media (max-width: 560px) { .ab-crs { grid-template-columns: 1fr; } }
 .about-view .pcard { animation: fadeUp .45s ease both; }
 @media (max-width: 900px) {
   .ab-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }

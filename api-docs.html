@@ -1,204 +1,694 @@
 <!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>API Docs — Whor-Rives</title>
-<meta name="description" content="REST API publik Whor-Rives: katalog tool, utilitas teks, akun, feedback, runtime.">
-<meta name="theme-color" content="#06080b">
-<link rel="icon" href="/icon-192.png">
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whor'Rives API — Dokumentasi REST</title>
+<meta name="description" content="Dokumentasi REST API Whor'Rives: 23 endpoint buat tool, operasi teks, akun, chatbot, dan komunitas. Lengkap dengan playground live.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c9f74a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%230a0b10'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06080b;--panel:#0d1219;--panel2:#111823;--line:#1d2735;--text:#eef2f6;--muted:#8b99ab;--accent:#c9f74a;--blue:#7dd3fc;--violet:#c4b5fd;--radius:16px;--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace}
+:root{--bg:#0a0b10;--bg2:#0e1017;--card:#14161e;--card2:#1a1d28;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--txt:#f2f3f7;--dim:#9aa0b4;--mute:#6d7388;--acc:#c9f74a;--acc-fg:#0a0b10;--good:#4ade80;--bad:#ff6b6b;--warn:#fbbf24;--vio:#8b7bff;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--shadow:0 24px 70px rgba(0,0,0,.55);--r:16px;--rs:10px;color-scheme:dark}
+html[data-theme="light"]{--bg:#f3f1ea;--bg2:#fbfaf6;--card:#fff;--card2:#f5f3ec;--line:rgba(18,20,28,.09);--line2:rgba(18,20,28,.16);--txt:#12141c;--dim:#565c70;--mute:#7c8296;--acc:#5f9b00;--acc-fg:#fff;--shadow:0 24px 60px rgba(20,22,35,.14);color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:radial-gradient(1100px 520px at 90% -5%,rgba(201,247,74,.10),transparent 60%),radial-gradient(800px 420px at 0% 10%,rgba(139,123,255,.08),transparent 60%),var(--bg);color:var(--text);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:22px 16px 70px}
-a{color:var(--accent);text-decoration:none}
-code,pre{font-family:var(--mono)}
-.wrap{max-width:1060px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
-.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:#0a0f05;font-family:var(--mono);font-size:12px;font-weight:800}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);background:rgba(13,18,25,.7)}
-.hero{padding:8px 0 30px;position:relative;overflow:hidden}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.eyebrow i{width:22px;height:1px;background:var(--accent);display:inline-block}
-h1{font-size:clamp(34px,7vw,62px);line-height:.98;letter-spacing:-.045em;margin:0 0 18px;font-weight:760;text-wrap:balance}
-h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--accent)}
-.sub{color:var(--muted);font-size:16px;max-width:58ch;margin:0 0 24px;text-wrap:pretty}
-.basebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px;max-width:560px}
-.basebox code{color:var(--accent);font-size:13.5px;flex:1;overflow-wrap:anywhere;min-width:0}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;transition:transform .15s,filter .15s,background .15s}
-button:active{transform:translateY(1px)}
-.btn{background:var(--accent);color:#0a0f05;font-weight:750;padding:10px 15px;font-size:13.5px}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
-.btn.ghost:hover{background:var(--panel2)}
-.btn.sm{padding:7px 11px;font-size:12.5px}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:40px 0 14px;display:flex;align-items:center;gap:12px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.ep{background:linear-gradient(180deg,var(--panel),rgba(13,18,25,.8));border:1px solid var(--line);border-radius:15px;padding:15px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;animation:rise .5s both}
-.ep:hover{border-color:#2a3a4f}
-.m{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px;letter-spacing:.04em}
-.m.GET{background:rgba(201,247,74,.12);color:var(--accent)}
-.m.POST{background:rgba(139,123,255,.15);color:var(--violet)}
-.ep .path{font-family:var(--mono);font-size:13.5px;color:var(--text);overflow-wrap:anywhere}
-.ep .desc{color:var(--muted);font-size:13px;margin-top:3px}
-.ep .auth{font-size:11px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
-.grid{display:grid;gap:10px}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.panel h3{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
-.panel p.hint{margin:0 0 14px;color:var(--muted);font-size:13px}
-label{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
-input,select,textarea{width:100%;font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;font-size:14px}
-textarea{font-family:var(--mono);font-size:13px;min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:rgba(201,247,74,.55);box-shadow:0 0 0 3px rgba(201,247,74,.12)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-.row>div{flex:1;min-width:150px}
-.out{margin-top:14px;background:#080c11;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;color:#cbd5e1;min-height:52px}
-.out .k{color:#9adcff}.out .s{color:#c9f74a}.out .n{color:#fbbf24}.out .b{color:#c4b5fd}
-.out.flash{animation:flash .5s}
-@keyframes flash{from{background:rgba(201,247,74,.12)}to{background:#080c11}}
-.ops{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.op-chip{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:all .15s}
-.op-chip:hover,.op-chip.on{border-color:rgba(201,247,74,.5);color:var(--accent)}
-.note{display:flex;gap:10px;align-items:flex-start;background:rgba(201,247,74,.06);border:1px solid rgba(201,247,74,.2);border-radius:13px;padding:13px 15px;font-size:13.5px;color:#dbe7c4;margin-top:14px}
-.note b{color:var(--accent)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:720px){.two{grid-template-columns:1fr}.ep{grid-template-columns:auto 1fr;gap:10px}.ep .ep-act{grid-column:1/-1}.ep .ep-act .btn{width:100%}body{padding:18px 13px 56px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 80% -10%,rgba(201,247,74,.09),transparent 60%),radial-gradient(700px 400px at 0% 30%,rgba(139,123,255,.07),transparent 60%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+svg{display:block}
+.ic{width:16px;height:16px;flex:none}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px}
+/* top */
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-style:normal;line-height:1}
+.brand small{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--dim);padding:2px 7px;border:1px solid var(--line2);border-radius:99px;letter-spacing:.04em}
+.tnav{display:flex;gap:4px;margin-left:12px}
+.tnav a{padding:7px 11px;border-radius:9px;font-size:13.5px;color:var(--dim);font-weight:600}
+.tnav a:hover{color:var(--txt);background:var(--card)}
+.tact{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line2);border-radius:10px;font-size:13px;font-weight:600;background:var(--card);transition:.15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.solid{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+.btn.solid:hover{filter:brightness(1.06);color:var(--acc-fg)}
+.btn.icb{padding:8px;width:36px;justify-content:center}
+/* hero */
+.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;border:1px solid var(--line2);border-radius:99px;font-size:12px;font-family:var(--mono);color:var(--dim);background:var(--card)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent)}
+.dot.ok{background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 22%,transparent)}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 22%,transparent)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,74px);line-height:.98;letter-spacing:-.02em;margin:18px 0 14px}
+h1 em{color:var(--acc);font-style:italic}
+.lead{color:var(--dim);max-width:560px;font-size:16px;margin:0}
+.basebox{margin-top:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:9px 9px 9px 14px;max-width:520px;font-family:var(--mono);font-size:13px}
+.basebox span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.basebox b{color:var(--acc);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:34px;font-weight:400;line-height:1;letter-spacing:-.02em}
+.stat small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 46px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.step i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--acc);letter-spacing:.1em}
+.step b{display:block;margin:6px 0 4px;font-size:14.5px}
+.step p{margin:0;font-size:13px;color:var(--dim)}
+/* layout */
+.shell{display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start;padding-bottom:50px}
+.side{position:sticky;top:86px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:11px;padding:9px 11px}
+.search input{flex:1;background:none;border:0;outline:0;font-size:13.5px;min-width:0}
+.search input::placeholder{color:var(--mute)}
+.search kbd{font-family:var(--mono);font-size:10px;color:var(--mute);border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.sgrp{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 4px;margin-top:4px}
+.snav{display:flex;flex-direction:column;gap:2px}
+.snav button{display:flex;align-items:center;gap:9px;text-align:left;padding:8px 10px;border-radius:9px;font-size:13.5px;color:var(--dim);font-weight:500}
+.snav button:hover{background:var(--card);color:var(--txt)}
+.snav button.on{background:var(--card2);color:var(--txt);box-shadow:inset 2px 0 0 var(--acc)}
+.snav button b{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--mute)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--dim)}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg button{padding:3px 9px;border-radius:6px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.seg button.on{background:var(--acc);color:var(--acc-fg)}
+/* endpoints */
+.main{min-width:0}
+.ehead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 14px}
+.ehead h2{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.02em;margin:0}
+.ehead p{margin:2px 0 0;font-size:13px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chip{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--dim);font-weight:600}
+.chip:hover{border-color:var(--line2);color:var(--txt)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+.chip.get{color:var(--good)}.chip.post{color:var(--warn)}.chip.get.on,.chip.post.on{color:var(--acc-fg)}
+.egrp{margin-bottom:26px}
+.egrp h3{display:flex;align-items:center;gap:10px;font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:0 0 10px}
+.egrp h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.ep{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:12px;padding:13px 15px;margin-bottom:8px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:.15s}
+.ep:hover{border-color:var(--line2);border-left-color:var(--acc);transform:translateX(2px)}
+.ep.get{border-left-color:color-mix(in srgb,var(--good) 60%,transparent)}
+.ep.post{border-left-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+.m{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;letter-spacing:.05em;min-width:48px;text-align:center;background:var(--card2);border:1px solid var(--line2)}
+.ep.get .m{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,transparent)}
+.ep.post .m{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.pth{font-family:var(--mono);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep p{margin:0;font-size:12.5px;color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.badge.lock{color:var(--vio);border-color:color-mix(in srgb,var(--vio) 40%,transparent)}
+.go{color:var(--mute);flex:none}
+.ep:hover .go{color:var(--acc)}
+/* ops */
+.sec{margin:8px 0 46px}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.02em;margin:0 0 4px}
+.sec p.sub{margin:0 0 16px;color:var(--dim);font-size:13.5px}
+.opgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}
+.op{display:flex;align-items:center;gap:9px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:.15s}
+.op:hover{border-color:var(--acc);background:var(--card2)}
+.op code{font-family:var(--mono);font-size:12px;color:var(--acc);font-weight:500}
+.op small{display:block;color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op div{min-width:0}
+.op .ic{color:var(--mute);margin-left:auto}
+/* credits */
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.crc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden}
+.crc:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--acc)}
+.crc small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.crc b{display:block;font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.01em;margin:3px 0 2px}
+.crc p{margin:0;font-size:13px;color:var(--dim)}
+.srcs{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.src{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.src:last-child{border-bottom:0}
+.src b{min-width:150px;font-weight:600}
+.src span{color:var(--dim);flex:1;font-size:12.5px}
+.src a{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.src a:hover{color:var(--acc)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.foot b{color:var(--dim);font-weight:600}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;padding:24px}
+.modal.on{display:flex;align-items:flex-start;justify-content:center}
+.mbg{position:absolute;inset:0;background:rgba(4,5,9,.72);backdrop-filter:blur(6px)}
+.mcard{position:relative;width:min(860px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow);animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.mtop{display:flex;align-items:center;gap:11px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:2}
+.mtop .pth{flex:1;font-size:14px}
+.mx{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);flex:none}
+.mx:hover{border-color:var(--bad);color:var(--bad)}
+.mbody{padding:18px}
+.mdesc{margin:0 0 6px;font-size:14px;color:var(--dim)}
+.mmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.frm{display:grid;gap:10px;margin-bottom:16px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11.5px;font-family:var(--mono);color:var(--dim);letter-spacing:.03em}
+.fld label em{color:var(--acc);font-style:normal}
+.fld small{font-size:11.5px;color:var(--mute)}
+.inp{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font-family:var(--mono);font-size:12.5px;outline:0;width:100%;resize:vertical}
+.inp:focus{border-color:var(--acc)}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.codetabs{display:flex;gap:4px;margin-bottom:0}
+.ctab{padding:7px 11px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;font-family:var(--mono);font-size:11px;color:var(--dim);background:var(--card)}
+.ctab.on{background:var(--card2);color:var(--acc);border-color:var(--line2)}
+.code{background:var(--card2);border:1px solid var(--line2);border-radius:0 12px 12px 12px;padding:13px 15px;font-family:var(--mono);font-size:12.2px;line-height:1.65;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:230px;margin:0 0 8px;position:relative}
+.codebtns{display:flex;gap:7px;align-items:center;margin-bottom:16px}
+.hint{font-size:11.5px;color:var(--mute);font-family:var(--mono)}
+.resp{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--card)}
+.rh{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;flex-wrap:wrap}
+.rh .st{font-weight:600}
+.st.s2{color:var(--good)}.st.s4{color:var(--warn)}.st.s5{color:var(--bad)}
+.rh .t{color:var(--mute);margin-left:auto}
+.rb{margin:0;padding:14px 15px;font-family:var(--mono);font-size:12.2px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;background:var(--card2)}
+.jk{color:#8ab4ff}.js{color:var(--good)}.jn{color:var(--warn)}.jb{color:var(--vio)}
+.empty{padding:20px;text-align:center;color:var(--mute);font-size:13px;font-family:var(--mono)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:200;background:var(--acc);color:var(--acc-fg);padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:920px){
+ .hero{grid-template-columns:1fr;gap:22px;padding-top:40px}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .steps{grid-template-columns:1fr}
+ .shell{grid-template-columns:1fr}
+ .side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;max-height:none;overflow:visible}
+ .search{flex:1 1 100%}
+ .snav{flex-direction:row;flex-wrap:wrap;gap:4px}
+ .snav button b{display:none}
+ .sgrp,.switch{display:none}
+ .tnav{display:none}
+ .cr{grid-template-columns:1fr}
+ .ep p{display:none}
+ .ep{flex-wrap:wrap}
+ .ep .pth{white-space:normal;word-break:break-all}
+}
+@media(max-width:560px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .wrap{padding:0 15px}
+ .modal{padding:0}
+ .mcard{max-height:100vh;border-radius:0;min-height:100vh}
+ .top .wrap{height:58px;gap:10px}
+ .brand small{display:none}
+ .top .btn span{display:none}
+ .top .btn{padding:8px}
+}
 </style>
-</head><body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><span class="mark">WR</span>Whor-Rives <span class="pill">API v1.3.0</span></div>
-    <div class="row" style="gap:8px">
-      <a class="pill" href="/">← Beranda</a>
-      <a class="pill" href="/admin">Admin</a>
-    </div>
-  </header>
+</head>
+<body>
 
-  <section class="hero">
-    <div class="eyebrow"><i></i>REST API publik</div>
-    <h1>Semua tool, satu <em>endpoint.</em></h1>
-    <p class="sub">Whor-Rives bisa dipakai dari mana aja: katalog tool, utilitas teks &amp; hash, akun, feedback, sampai info runtime server. Semua balikin JSON, bebas CORS.</p>
-    <div class="basebox"><code id="baseUrl">https://whor-rives.vercel.app</code><button class="btn ghost sm" id="copyBase">Copy</button></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><i>W</i>Whor'Rives <small>API v1.3</small></a>
+    <nav class="tnav">
+      <a href="#ikhtisar">Ikhtisar</a>
+      <a href="#endpoint">Endpoint</a>
+      <a href="#operasi">Operasi</a>
+      <a href="#sumber">Sumber</a>
+    </nav>
+    <div class="tact">
+      <button class="btn icb" id="themeBtn" type="button" aria-label="Ganti tema"></button>
+      <a class="btn solid" href="/" id="webLink"><span>Buka Web</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="ikhtisar">
+    <div>
+      <span class="pill"><span class="dot" id="hdot"></span><span id="htxt">ngecek API…</span></span>
+      <h1>REST API yang<br><em>simpel</em> buat dipakai.</h1>
+      <p class="lead">Semua yang lu perlu buat manggil Whor'Rives dari luar: katalog tool, operasi teks, akun, chatbot CS, sampai feed komunitas. Tanpa API key buat endpoint publik, CORS terbuka, respons JSON.</p>
+      <div class="basebox">
+        <span id="baseTxt">https://whor-rives.vercel.app</span>
+        <button class="btn" id="copyBase" type="button">Copy</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stEp">23</b><small>Endpoint</small></div>
+      <div class="stat"><b id="stOps">32</b><small>Operasi</small></div>
+      <div class="stat"><b id="stGrp">6</b><small>Grup</small></div>
+      <div class="stat"><b>CORS</b><small>Terbuka *</small></div>
+    </div>
   </section>
 
-  <h2>Playground</h2>
-  <div class="panel">
-    <h3>Coba <code>/api/run</code> langsung</h3>
-    <p class="hint">Pilih operasi, isi input, tekan Jalankan. Request asli dikirim ke <code>/api/run</code>.</p>
-    <div class="row">
-      <div style="flex:0 1 190px"><label for="op">Operasi</label><select id="op"></select></div>
-      <div><label for="opInput">Input</label><input id="opInput" value="Whor-Rives" placeholder="Teks yang mau diproses"></div>
-      <div style="flex:0 0 auto"><button class="btn" id="runBtn">Jalankan →</button></div>
+  <section class="steps">
+    <div class="step"><i>01</i><b>Copy base URL</b><p>Semua path relatif ke <code>https://whor-rives.vercel.app</code>. Format respons selalu JSON.</p></div>
+    <div class="step"><i>02</i><b>Pilih endpoint</b><p>Publik bisa langsung ditembak. Yang ada ikon gembok butuh cookie sesi atau header admin.</p></div>
+    <div class="step"><i>03</i><b>Coba dari sini</b><p>Klik endpoint, isi parameter, pilih bahasa, lalu kirim. Request jalan langsung dari browser lu.</p></div>
+  </section>
+
+  <div class="shell">
+
+    <aside class="side">
+      <div class="search">
+        <i id="sic"></i>
+        <input id="q" type="search" placeholder="Cari endpoint atau path…" autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="sgrp">Grup</div>
+      <div class="snav" id="gnav"></div>
+      <div class="switch">
+        <span>Format</span>
+        <div class="seg" id="segFmt">
+          <button type="button" data-f="json" class="on">JSON</button>
+          <button type="button" data-f="yaml">YAML</button>
+        </div>
+      </div>
+      <div class="switch">
+        <span>Referensi</span>
+        <a class="btn" href="/api/docs" target="_blank" rel="noopener">OpenAPI</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="ehead" id="endpoint">
+        <div>
+          <h2>Referensi Endpoint</h2>
+          <p id="ecount">23 endpoint · klik buat buka playground</p>
+        </div>
+      </div>
+      <div class="chips" id="mchips">
+        <button type="button" class="chip on" data-m="all">Semua</button>
+        <button type="button" class="chip get" data-m="GET">GET</button>
+        <button type="button" class="chip post" data-m="POST">POST</button>
+      </div>
+      <div id="elist"></div>
+
+      <section class="sec" id="operasi">
+        <h2>Operasi Teks &amp; Data</h2>
+        <p class="sub">Satu endpoint <code>/api/run</code>, banyak operasi. Klik salah satu buat langsung buka playground-nya.</p>
+        <div class="opgrid" id="oplist"></div>
+      </section>
+
+      <section class="sec" id="sumber">
+        <h2>Sumber &amp; Kredit</h2>
+        <p class="sub">Tool di web ini berdiri di atas API publik yang baik hati. Semua kredit buat mereka dan orang-orang di bawah.</p>
+        <div class="cr">
+          <div class="crc"><small>Pengembang</small><b>ZunS3</b><p>Yang ngembangin Whor'Rives dari nol sampai jadi warung tool.</p></div>
+          <div class="crc"><small>Penyetor Script</small><b>Zakh</b><p>Yang nyetorin script buat fitur Script Bot di Whor'Rives.</p></div>
+        </div>
+        <div class="srcs" id="srclist"></div>
+      </section>
     </div>
-    <div class="ops" id="ops"></div>
-    <div class="out" id="runOut">// hasil muncul di sini</div>
   </div>
 
-  <h2>Endpoint</h2>
-  <div class="grid" id="eps"><div class="panel" style="color:var(--muted)">Memuat dokumentasi…</div></div>
+  <footer class="foot">
+    <div><b>Whor'Rives API</b> · REST v1.3 · respons JSON · CORS terbuka</div>
+    <div>Kredit: ZunS3 (pengembang) · Zakh (penyetor sc) · <a href="/api/docs" target="_blank" rel="noopener">/api/docs</a></div>
+  </footer>
+</main>
 
-  <h2>Catatan</h2>
-  <div class="panel">
-    <div class="two">
-      <div><h3>Auth user</h3><p class="hint" style="margin-bottom:0">Daftar / login lewat <code>/api/auth?action=login</code> → dapat cookie <code>wr_session</code> (HttpOnly, SameSite=Lax). Kirim pakai <code>credentials: 'include'</code>.</p></div>
-      <div><h3>Auth admin</h3><p class="hint" style="margin-bottom:0">Panel admin pakai key, bukan user/password. Kirim header <code>x-admin-key</code> atau query <code>?key=</code>. Halaman panel: <a href="/admin">/admin</a>.</p></div>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="mbg" id="mbg"></div>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mtop">
+      <span class="m" id="mMethod">GET</span>
+      <code class="pth" id="mTitle">/api/health</code>
+      <button class="mx" id="mClose" type="button" aria-label="Tutup"></button>
     </div>
-    <div class="note"><span>◆</span><div><b>Batas aman:</b> input <code>/api/run</code> maksimal 60.000 karakter · feedback 6/menit per IP · percobaan admin 12/menit per IP. Data nggak disimpan buat <code>/api/run</code>.</div></div>
-    <div class="row" style="margin-top:14px">
-      <button class="btn ghost sm" id="openapiBtn">Lihat OpenAPI JSON</button>
-      <button class="btn ghost sm" id="docsBtn">Lihat /api/docs JSON</button>
+    <div class="mbody">
+      <p class="mdesc" id="mDesc"></p>
+      <div class="mmeta" id="mMeta"></div>
+
+      <div class="frm" id="mForm"></div>
+
+      <div class="codetabs" id="mTabs"></div>
+      <pre class="code" id="mCode"></pre>
+      <div class="codebtns">
+        <button class="btn" id="copyCode" type="button">Copy kode</button>
+        <button class="btn solid" id="sendReq" type="button">Kirim Request</button>
+        <span class="hint" id="mHint"></span>
+      </div>
+
+      <div class="resp" id="mRespBox" hidden>
+        <div class="rh">
+          <span class="st" id="rStatus">200</span>
+          <span class="t" id="rTime"></span>
+          <button class="btn" id="copyResp" type="button">Copy</button>
+        </div>
+        <pre class="rb" id="mResp"></pre>
+      </div>
     </div>
-    <div class="out" id="metaOut" style="display:none"></div>
   </div>
-
-  <footer><span>Whor-Rives · API publik</span><span><a href="/">Beranda</a> · <a href="/admin">Admin</a></span></footer>
 </div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const base = location.protocol.startsWith('http') ? location.origin : 'https://whor-rives.vercel.app';
-$('#baseUrl').textContent = base;
+/* ============================================================
+   Whor'Rives API Docs — halaman referensi + playground
+   ============================================================ */
+(() => {
+  const $ = s => document.querySelector(s);
+  const ORIGIN = (location.protocol === 'http:' || location.protocol === 'https:') ? location.origin : 'https://whor-rives.vercel.app';
+  const BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') && location.port && location.port !== '8099' ? ORIGIN : ORIGIN;
 
-function hl(obj) {
-  let s = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
-  s = esc(s);
-  return s.replace(/(&quot;.*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g, (m, str, colon, bool, num) => {
-    if (str) return '<span class="' + (colon ? 'k' : 's') + '">' + str + '</span>' + (colon || '');
-    if (bool) return '<span class="b">' + bool + '</span>';
-    if (num) return '<span class="n">' + num + '</span>';
-    return m;
-  });
-}
-function showOut(el, data, raw) {
-  el.style.display = 'block';
-  el.innerHTML = raw ? esc(data) : hl(data);
-  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-}
+  const ICO = {
+    logo: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 10 3-7 3 7 3-10"/><path d="M18 7h3"/></svg>',
+    search: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/></svg>',
+    close: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    arrow: '<svg class="ic go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    play: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>',
+    lock: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
+    moon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.9 6.9 0 0 0 10.4 10.4z"/></svg>',
+    sun: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>'
+  };
 
-$('#copyBase').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(base); $('#copyBase').textContent = 'Tersalin ✓'; }
-  catch (e) { $('#copyBase').textContent = base; }
-  setTimeout(() => { $('#copyBase').textContent = 'Copy'; }, 1600);
-});
+  /* ---------- katalog endpoint (schema playground) ---------- */
+  const GROUPS = [
+    { id: 'sistem', name: 'Sistem' },
+    { id: 'tool', name: 'Tool & Utilitas' },
+    { id: 'akun', name: 'Akun' },
+    { id: 'komunitas', name: 'Komunitas' },
+    { id: 'media', name: 'Media' },
+    { id: 'admin', name: 'Admin' }
+  ];
 
-let OPS = [];
-async function loadDocs() {
-  let d;
-  try { d = await (await fetch('/api/docs')).json(); }
-  catch (e) { $('#eps').innerHTML = '<div class="panel">Gagal memuat dokumentasi API.</div>'; return; }
-  OPS = d.ops || [];
-  const sel = $('#op');
-  sel.innerHTML = OPS.map(o => '<option value="' + esc(o.op) + '">' + esc(o.op) + ' — ' + esc(o.desc) + '</option>').join('');
-  $('#ops').innerHTML = OPS.slice(0, 16).map(o => '<button class="op-chip" data-op="' + esc(o.op) + '">' + esc(o.op) + '</button>').join('');
-  const eps = d.endpoints || [];
-  $('#eps').innerHTML = eps.map((e, i) => '<article class="ep" style="animation-delay:' + Math.min(i * 40, 400) + 'ms">'
-    + '<span class="m ' + esc(e.method) + '">' + esc(e.method) + '</span>'
-    + '<div><div class="path">' + esc(e.path) + '</div><div class="desc">' + esc(e.desc) + '</div>'
-    + '<div class="auth">' + (e.auth ? 'auth: ' + esc(e.auth) : 'tanpa auth') + (e.example ? ' · contoh: ' + esc(e.example) : '') + '</div></div>'
-    + '<div class="ep-act"><button class="btn ghost sm" data-try="' + esc(e.method) + '|' + esc(e.example || '') + '">Coba</button></div></article>').join('');
-}
+  const EP = [
+    { m: 'GET', p: '/api/health', g: 'sistem', d: 'Status server, runtime, region, memori, versi, dan jumlah tool.', example: '/api/health' },
+    { m: 'GET', p: '/api/docs', g: 'sistem', d: 'Dokumentasi ini dalam bentuk JSON. Tambah ?format=openapi buat skema OpenAPI 3.0.', q: [{ n: 'format', ph: 'openapi', desc: 'Isi "openapi" buat skema OpenAPI.', opt: true }], example: '/api/docs' },
+    { m: 'GET', p: '/api/tools', g: 'tool', d: 'Katalog 184 tool. Filter dengan kategori, pencarian, limit, dan offset.', q: [
+      { n: 'cat', ph: 'teks', desc: 'Kategori: teks, gambar, web, data, seru, ai, dl, dev, produktif, hibur.' },
+      { n: 'q', ph: 'base64', desc: 'Cari nama atau deskripsi tool.' },
+      { n: 'limit', ph: '20', desc: 'Jumlah baris (default 50, maks 200).' },
+      { n: 'offset', ph: '0', desc: 'Mulai dari baris ke-N.' }
+    ], example: '/api/tools?cat=teks&limit=5' },
+    { m: 'GET', p: '/api/run', g: 'tool', d: 'Jalankan satu operasi teks/data lewat query string.', q: [
+      { n: 'op', ph: 'base64', req: true, desc: 'Nama operasi, lihat daftar di bagian Operasi.' },
+      { n: 'input', ph: 'halo dunia', req: true, desc: 'Teks yang mau diolah (maks 60.000 karakter).' },
+      { n: 'length', ph: '16', desc: 'Khusus op password: panjang hasil.' },
+      { n: 'count', ph: '3', desc: 'Khusus op generate: jumlah hasil.' }
+    ], example: '/api/run?op=base64&input=halo' },
+    { m: 'POST', p: '/api/run', g: 'tool', d: 'Sama seperti GET, tapi input lewat body JSON. Cocok buat teks panjang.', b: { op: 'sha256', input: 'halo' }, bodyRaw: true, example: '/api/run' },
+    { m: 'POST', p: '/api/auth?action=register', g: 'akun', d: 'Daftar akun baru. Username 3–20 karakter, password minimal 6. Sesi disimpan di cookie HttpOnly.', q: [{ n: 'action', v: 'register', desc: 'Aksi: register | login | logout.' }], b: { username: 'nama_kamu', password: 'rahasia123' }, example: null },
+    { m: 'POST', p: '/api/auth?action=login', g: 'akun', d: 'Masuk ke akun yang sudah ada, set cookie sesi.', q: [{ n: 'action', v: 'login', desc: 'Aksi: login.' }], b: { username: 'nama_kamu', password: 'rahasia123' } },
+    { m: 'POST', p: '/api/auth?action=logout', g: 'akun', d: 'Keluar dan hapus sesi.', q: [{ n: 'action', v: 'logout', desc: 'Aksi: logout.' }], auth: 'cookie' },
+    { m: 'GET', p: '/api/auth?action=me', g: 'akun', d: 'Profil user yang sedang login, dibaca dari cookie sesi.', q: [{ n: 'action', v: 'me', desc: 'Aksi: me.' }], auth: 'cookie' },
+    { m: 'GET', p: '/api/profile', g: 'akun', d: 'Ambil profil (level, xp, streak, favorit, aktivitas).', q: [{ n: 'username', ph: 'nama_kamu', desc: 'Username yang mau dilihat.' }] },
+    { m: 'POST', p: '/api/profile', g: 'akun', d: 'Simpan progres profil: xp, streak, favorit, pin, pengaturan.', b: { xp: 120, streak: 3, favs: ['base64'], pins: ['base64'] }, auth: 'cookie opsional' },
+    { m: 'POST', p: '/api/feedback', g: 'komunitas', d: 'Kirim feedback atau laporan bug. Rate limit 6 request per menit per IP.', b: { type: 'bug', msg: 'Tombolnya kurang responsif', page: 'index' } },
+    { m: 'GET', p: '/api/feedback', g: 'komunitas', d: 'Daftar feedback yang masuk. Butuh header x-admin-key atau query ?key=.', q: [{ n: 'key', ph: 'ADMIN_KEY', desc: 'Kunci admin (atau pakai header x-admin-key).' }], auth: 'key admin' },
+    { m: 'POST', p: '/api/chat', g: 'komunitas', d: 'Chatbot AI customer service. Kirim riwayat percakapan, dibalas { reply, source }.', b: { messages: [{ role: 'user', content: 'halo, ada tool apa aja?' }] }, bodyRaw: true },
+    { m: 'GET', p: '/api/social?k=stories', g: 'komunitas', d: 'Daftar story global yang masih aktif (24 jam terakhir).', q: [{ n: 'k', v: 'stories', desc: 'Jenis feed: stories | dm | scripts.' }] },
+    { m: 'POST', p: '/api/social?k=stories', g: 'komunitas', d: 'Posting story baru. Butuh login akun khusus.', q: [{ n: 'k', v: 'stories', desc: 'Jenis feed: stories.' }], b: { text: 'Halo semua', color: 'lime' }, auth: 'akun khusus' },
+    { m: 'GET', p: '/api/social?k=dm', g: 'komunitas', d: 'Ambil percakapan DM dengan satu user.', q: [{ n: 'k', v: 'dm', desc: 'Jenis feed: dm.' }, { n: 'with', ph: 'username', req: true, desc: 'Lawan bicara.' }], auth: 'cookie' },
+    { m: 'POST', p: '/api/social?k=dm', g: 'komunitas', d: 'Kirim DM ke user lain.', q: [{ n: 'k', v: 'dm', desc: 'Jenis feed: dm.' }], b: { to: 'username', text: 'halo juga' }, auth: 'cookie' },
+    { m: 'GET', p: '/api/social?k=scripts', g: 'komunitas', d: 'Daftar script bot yang dibagikan komunitas (metadata saja, isi file diambil per potongan).', q: [{ n: 'k', v: 'scripts', desc: 'Jenis feed: scripts.' }] },
+    { m: 'POST', p: '/api/social?k=scripts', g: 'komunitas', d: 'Upload script bot bertahap: action init → chunk (512 KB per potongan) → commit. Maks 15 MB per file, kuota 80 MB.', q: [{ n: 'k', v: 'scripts', desc: 'Jenis feed: scripts.' }], b: { action: 'init', name: 'Bot Helper', cat: 'telegram', size: 12345, filename: 'index.js' }, bodyRaw: true, auth: 'akun khusus' },
+    { m: 'POST', p: '/api/tts', g: 'media', d: 'Ubah teks jadi suara. Balasannya file audio MP3 langsung.', b: { text: 'Halo dari Whor Rives', lang: 'id' }, bodyRaw: true },
+    { m: 'GET', p: '/api/admin', g: 'admin', d: 'Cek status panel admin: apakah kunci sudah disetel, sumbernya dari mana, status KV.' },
+    { m: 'POST', p: '/api/admin', g: 'admin', d: 'Aksi admin: setup | login | verify | rotate. Wajib sertakan kunci admin.', b: { action: 'verify', key: 'ADMIN_KEY' }, bodyRaw: true, auth: 'key admin' }
+  ];
 
-$('#ops').addEventListener('click', e => {
-  const b = e.target.closest('[data-op]'); if (!b) return;
-  $('#op').value = b.dataset.op;
-  document.querySelectorAll('.op-chip').forEach(x => x.classList.toggle('on', x === b));
-});
+  const SOURCES = [
+    { n: 'IkyyAPI', u: 'https://api.ikyyxd.my.id/docs/', d: 'Kisah Nabi, Niat Sholat, Info Meta Website, Cek Website, Pemendek Link, Durasi Video' },
+    { n: 'NexaDev API', u: 'https://api.nexadev.my.id', d: 'Downloader multi-platform (TikTok, IG, FB, Spotify, YouTube, dll.)' },
+    { n: 'AlQuran Cloud', u: 'https://alquran.cloud', d: 'Al-Quran Arab + terjemahan' },
+    { n: 'Aladhan', u: 'https://aladhan.com', d: 'Jadwal sholat harian' },
+    { n: 'BMKG', u: 'https://www.bmkg.go.id', d: 'Gempa terkini' },
+    { n: 'Open-Meteo', u: 'https://open-meteo.com', d: 'Cuaca & prakiraan' },
+    { n: 'ipwho.is', u: 'https://ipwho.is', d: 'Info IP & geolokasi' },
+    { n: 'thum.io', u: 'https://thum.io', d: 'Screenshot halaman web' },
+    { n: 'Openverse', u: 'https://openverse.org', d: 'Pencarian gambar bebas pakai' }
+  ];
 
-async function runOp() {
-  const op = $('#op').value, input = $('#opInput').value;
-  const out = $('#runOut'); out.textContent = '// menjalankan…';
-  try {
-    const r = await fetch('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, input }) });
-    showOut(out, await r.json());
-  } catch (e) { showOut(out, '// error: ' + e.message, true); }
-}
-$('#runBtn').addEventListener('click', runOp);
-$('#opInput').addEventListener('keydown', e => { if (e.key === 'Enter') runOp(); });
+  let OPS = [];
+  let state = { g: 'all', m: 'all', q: '', fmt: 'json', cur: null, tab: 'curl' };
 
-$('#eps').addEventListener('click', async e => {
-  const b = e.target.closest('[data-try]'); if (!b) return;
-  const [method, path] = b.dataset.try.split('|');
-  if (method !== 'GET') return;
-  b.textContent = '…';
-  try {
-    const r = await fetch(path.startsWith('/') ? path : '/' + path);
-    const d = await r.json();
-    $('#metaOut').style.display = 'block'; showOut($('#metaOut'), d);
-    $('#metaOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  } catch (err) { showOut($('#metaOut'), '// error: ' + err.message, true); }
-  b.textContent = 'Coba';
-});
+  /* ---------- util ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1600); }
+  async function copy(txt, label) {
+    try { await navigator.clipboard.writeText(txt); toast((label || 'Teks') + ' dicopy'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast((label || 'Teks') + ' dicopy'); } catch (e2) { toast('Gagal copy'); }
+      ta.remove();
+    }
+  }
+  function fmtSize(n) { return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB'; }
 
-$('#openapiBtn').addEventListener('click', async () => {
-  try { showOut($('#metaOut'), await (await fetch('/api/docs?format=openapi')).json()); } catch (e) {}
-});
-$('#docsBtn').addEventListener('click', async () => {
-  try { showOut($('#metaOut'), await (await fetch('/api/docs')).json()); } catch (e) {}
-});
+  /* ---------- theme ---------- */
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    $('#themeBtn').innerHTML = t === 'dark' ? ICO.moon : ICO.sun;
+    try { localStorage.setItem('wr-docs-theme', t); } catch (e) {}
+  }
 
-loadDocs();
+  /* ---------- group nav ---------- */
+  function renderNav() {
+    const counts = {};
+    EP.forEach(e => counts[e.g] = (counts[e.g] || 0) + 1);
+    let h = '<button type="button" data-g="all" class="' + (state.g === 'all' ? 'on' : '') + '">' + ICO.logo + '<span>Semua endpoint</span><b>' + EP.length + '</b></button>';
+    GROUPS.forEach(g => { h += '<button type="button" data-g="' + g.id + '" class="' + (state.g === g.id ? 'on' : '') + '">' + ICO.arrow + '<span>' + esc(g.name) + '</span><b>' + (counts[g.id] || 0) + '</b></button>'; });
+    $('#gnav').innerHTML = h;
+  }
+
+  /* ---------- endpoint list ---------- */
+  function renderList() {
+    const q = state.q.trim().toLowerCase();
+    const list = EP.filter(e => (state.g === 'all' || e.g === state.g) && (state.m === 'all' || e.m === state.m) && (!q || (e.p + ' ' + e.d).toLowerCase().includes(q)));
+    $('#ecount').textContent = list.length + ' dari ' + EP.length + ' endpoint · klik buat buka playground';
+    if (!list.length) { $('#elist').innerHTML = '<div class="empty">Gak ada endpoint yang cocok. Coba kata kunci lain.</div>'; return; }
+    let h = '';
+    GROUPS.forEach(g => {
+      const items = list.filter(e => e.g === g.id);
+      if (!items.length) return;
+      h += '<div class="egrp"><h3>' + esc(g.name) + '</h3>';
+      items.forEach(e => {
+        h += '<div class="ep ' + e.m.toLowerCase() + '" data-p="' + esc(e.p) + '" data-m="' + e.m + '" tabindex="0" role="button">' +
+          '<span class="m">' + e.m + '</span><code class="pth">' + esc(e.p) + '</code><p>' + esc(e.d) + '</p>' +
+          (e.auth ? '<span class="badge lock">' + esc(e.auth) + '</span>' : '<span class="badge">publik</span>') +
+          ICO.arrow + '</div>';
+      });
+      h += '</div>';
+    });
+    $('#elist').innerHTML = h;
+  }
+
+  /* ---------- values -> URL / body ---------- */
+  function buildValues() {
+    const vals = {};
+    const e = state.cur;
+    (e.q || []).forEach((x, i) => { const el = $('#q_' + i); vals[x.n] = el ? el.value.trim() : (x.v || ''); });
+    const bEl = $('#mBody'); let body = null, bodyErr = '';
+    if (bEl && bEl.value.trim()) { try { body = JSON.parse(bEl.value); } catch (err) { bodyErr = err.message; } }
+    return { vals, body, bodyErr, raw: bEl ? bEl.value.trim() : '' };
+  }
+  function buildUrl() {
+    const e = state.cur, v = buildValues().vals;
+    const base = e.p.split('?')[0];
+    const qs = (e.q || []).filter(x => v[x.n]).map(x => encodeURIComponent(x.n) + '=' + encodeURIComponent(v[x.n])).join('&');
+    return BASE + base + (qs ? '?' + qs : '');
+  }
+  function genCode() {
+    const e = state.cur, { body, raw } = buildValues();
+    const url = buildUrl();
+    const hasBody = !!$('#mBody');
+    const pretty = body ? JSON.stringify(body, null, 2) : (raw || '');
+    if (state.tab === 'curl') {
+      let c = "curl -X " + e.m + " '" + url + "'";
+      if (hasBody) { c += " \\\n  -H 'content-type: application/json' \\\n  -d '" + JSON.stringify(body || raw) + "'"; }
+      return c;
+    }
+    if (state.tab === 'js') {
+      let c = "const res = await fetch('" + url + "', {\n  method: '" + e.m + "'";
+      if (hasBody) c += ",\n  headers: { 'content-type': 'application/json' },\n  body: JSON.stringify(" + (pretty || '{}') + ")";
+      c += "\n});\nconst data = await res.json();\nconsole.log(data);";
+      return c;
+    }
+    if (state.tab === 'py') {
+      let c = "import requests\n\nr = requests." + e.m.toLowerCase() + "('" + url + "'";
+      if (hasBody) c += ", json=" + (pretty || '{}');
+      c += ")\nprint(r.status_code, r.json())";
+      return c;
+    }
+    if (state.tab === 'php') {
+      let c = "<?php\n$ch = curl_init('" + url + "');\ncurl_setopt($ch, CURLOPT_RETURNTRANSFER, true);";
+      if (hasBody) c += "\ncurl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);\ncurl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(" + (pretty || '{}') + "));";
+      c += "\n$res = curl_exec($ch);\ncurl_close($ch);\necho $res;";
+      return c;
+    }
+    return '';
+  }
+  function refreshCode() { const c = $('#mCode'); if (c) c.textContent = genCode(); }
+
+  /* ---------- modal ---------- */
+  function openModal(path, method, presetOp) {
+    const e = EP.find(x => x.p === path && (!method || x.m === method)) || EP.find(x => x.p === path);
+    if (!e) return;
+    state.cur = e; state.tab = 'curl';
+    $('#mMethod').textContent = e.m;
+    $('#mMethod').className = 'm ' + e.m.toLowerCase();
+    $('#mTitle').textContent = e.p;
+    $('#mDesc').textContent = e.d;
+    const meta = [];
+    meta.push('<span class="badge">' + e.m + '</span>');
+    meta.push('<span class="badge' + (e.auth ? ' lock' : '') + '">' + (e.auth ? 'auth: ' + esc(e.auth) : 'publik, tanpa key') + '</span>');
+    if (e.q && e.q.length) meta.push('<span class="badge">' + e.q.length + ' parameter</span>');
+    if (e.b) meta.push('<span class="badge">body JSON</span>');
+    $('#mMeta').innerHTML = meta.join('');
+
+    let fh = '';
+    (e.q || []).forEach((x, i) => {
+      const val = x.v != null ? x.v : '';
+      fh += '<div class="fld"><label for="q_' + i + '">' + esc(x.n) + (x.req ? ' <em>*</em>' : '') + (x.opt ? ' <em style="color:var(--mute)">opsional</em>' : '') + '</label>' +
+        '<input class="inp" id="q_' + i + '" data-q="' + i + '" type="text" placeholder="' + esc(x.ph || '') + '" value="' + esc(val) + '"' + (x.v ? ' readonly' : '') + '>' +
+        (x.desc ? '<small>' + esc(x.desc) + '</small>' : '') + '</div>';
+    });
+    if (e.b) {
+      let btxt = JSON.stringify(e.b, null, 2);
+      fh += '<div class="fld"><label for="mBody">body (JSON)</label><textarea class="inp" id="mBody" rows="' + Math.min(12, btxt.split('\n').length + 1) + '" spellcheck="false">' + esc(btxt) + '</textarea><small>Edit sesuai kebutuhan. Dikirim sebagai application/json.</small></div>';
+    }
+    if (!fh) fh = '<div class="fld"><small>Endpoint ini gak butuh parameter. Langsung kirim aja.</small></div>';
+    $('#mForm').innerHTML = fh;
+
+    if (presetOp) {
+      const inp = document.querySelector('#mForm [data-q="0"]');
+      if (inp) { inp.value = presetOp; inp.readOnly = false; }
+    }
+
+    const tabs = [['curl', 'cURL'], ['js', 'JavaScript'], ['py', 'Python'], ['php', 'PHP']];
+    $('#mTabs').innerHTML = tabs.map(t => '<button type="button" class="ctab' + (t[0] === state.tab ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>').join('');
+    $('#mHint').textContent = 'base: ' + BASE.replace(/^https?:\/\//, '');
+    $('#mRespBox').hidden = true;
+    $('#modal').classList.add('on'); $('#modal').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    refreshCode();
+    if (!e.q && !e.b) setTimeout(() => { const b = $('#sendReq'); if (b) b.focus(); }, 60);
+  }
+  function closeModal() { $('#modal').classList.remove('on'); $('#modal').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+
+  function colorJSON(txt) {
+    return esc(txt)
+      .replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(?:\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+        let cls = 'jn';
+        if (/^"/.test(m)) cls = /:$/.test(m) ? 'jk' : 'js';
+        else if (/^(true|false)$/.test(m)) cls = 'jb';
+        else if (/^null$/.test(m)) cls = 'jb';
+        return '<span class="' + cls + '">' + m + '</span>';
+      });
+  }
+
+  async function sendReq() {
+    const e = state.cur, { body, bodyErr, raw } = buildValues();
+    if (bodyErr && $('#mBody')) { toast('Body JSON belum valid: ' + bodyErr); return; }
+    (e.q || []).forEach((x, i) => { const el = $('#q_' + i); if (x.req && el && !el.value.trim()) { el.focus(); el.style.borderColor = 'var(--bad)'; } });
+    const missing = (e.q || []).filter((x, i) => x.req && !($('#q_' + i) && $('#q_' + i).value.trim()));
+    if (missing.length) { toast('Isi dulu parameter: ' + missing.map(x => x.n).join(', ')); return; }
+    const url = buildUrl();
+    const btn = $('#sendReq'), old = btn.textContent; btn.textContent = 'Mengirim…'; btn.disabled = true;
+    const box = $('#mRespBox'); box.hidden = false;
+    $('#mResp').innerHTML = '<span style="color:var(--mute)">Menunggu respons…</span>';
+    const t0 = performance.now();
+    try {
+      const opt = { method: e.m, headers: {} };
+      if (e.m !== 'GET' && $('#mBody')) { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body != null ? body : JSON.parse(raw || '{}')); }
+      const r = await fetch(url, opt);
+      const ms = Math.round(performance.now() - t0);
+      const ct = r.headers.get('content-type') || '';
+      let shown, rawLen;
+      if (ct.includes('application/json')) { const j = await r.json(); shown = JSON.stringify(j, null, 2); }
+      else if (ct.startsWith('audio/') || ct.startsWith('image/')) { const b = await r.blob(); shown = '[file ' + ct.split(';')[0] + ' · ' + fmtSize(b.size) + ']'; }
+      else { shown = await r.text(); }
+      rawLen = new Blob([shown]).size;
+      const st = $('#rStatus'); st.textContent = r.status + (r.statusText ? ' ' + r.statusText : ''); st.className = 'st ' + (r.status < 300 ? 's2' : r.status < 500 ? 's4' : 's5');
+      $('#rTime').textContent = ms + ' ms · ' + fmtSize(rawLen);
+      $('#mResp').innerHTML = ct.includes('application/json') || /^[\[{]/.test(shown.trim()) ? colorJSON(shown) : esc(shown);
+    } catch (err) {
+      $('#rStatus').textContent = 'Gagal'; $('#rStatus').className = 'st s5';
+      $('#rTime').textContent = Math.round(performance.now() - t0) + ' ms';
+      $('#mResp').innerHTML = '<span style="color:var(--bad)">' + esc(err.message || String(err)) + '</span>\n\nKemungkinan diblokir browser (CORS) atau koneksi putus. Endpoint publik Whor\'Rives sudah membuka CORS, jadi coba lagi atau cek URL-nya.';
+    }
+    btn.textContent = old; btn.disabled = false;
+  }
+
+  /* ---------- ops ---------- */
+  function renderOps() {
+    if (!OPS.length) { $('#oplist').innerHTML = '<div class="empty">Daftar operasi lagi gak kebaca.</div>'; return; }
+    $('#oplist').innerHTML = OPS.map(o => '<button type="button" class="op" data-op="' + esc(o.op) + '"><div><code>' + esc(o.op) + '</code><small>' + esc(o.desc) + '</small></div>' + ICO.play + '</button>').join('');
+  }
+
+  /* ---------- credits ---------- */
+  function renderSources() {
+    $('#srclist').innerHTML = SOURCES.map(s => {
+      let host = s.u; try { host = new URL(s.u).hostname.replace(/^www\./, ''); } catch (e) {}
+      return '<div class="src"><b>' + esc(s.n) + '</b><span>' + esc(s.d) + '</span><a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(host) + '</a></div>';
+    }).join('');
+  }
+
+  /* ---------- boot ---------- */
+  async function boot() {
+    $('#sic').innerHTML = ICO.search;
+    $('#mClose').innerHTML = ICO.close;
+    $('#webLink').href = '/';
+    let saved = 'dark'; try { saved = localStorage.getItem('wr-docs-theme') || 'dark'; } catch (e) {}
+    applyTheme(saved);
+    $('#baseTxt').innerHTML = '<b>' + esc(BASE.replace(/^https?:\/\//, '').split('/')[0]) + '</b>' + esc(location.origin === BASE ? '' : '');
+    $('#baseTxt').textContent = BASE;
+    $('#stEp').textContent = EP.length;
+    $('#stGrp').textContent = GROUPS.length;
+    renderNav(); renderList(); renderSources();
+
+    try {
+      const r = await fetch('/api/health');
+      const d = await r.json();
+      $('#hdot').className = 'dot ok';
+      $('#htxt').textContent = 'API online · v' + (d.version || '1.3') + ' · ' + (d.tools || 184) + ' tool';
+    } catch (e) {
+      $('#hdot').className = 'dot bad';
+      $('#htxt').textContent = 'API belum kebaca — coba refresh';
+    }
+    try {
+      const r = await fetch('/api/docs');
+      const d = await r.json();
+      if (Array.isArray(d.ops) && d.ops.length) { OPS = d.ops; $('#stOps').textContent = OPS.length; renderOps(); }
+      if (Array.isArray(d.endpoints)) $('#stEp').textContent = d.endpoints.length;
+    } catch (e) {}
+
+    /* events */
+    document.addEventListener('click', ev => {
+      const gb = ev.target.closest('#gnav button');
+      if (gb) { state.g = gb.dataset.g; renderNav(); renderList(); return; }
+      const mb = ev.target.closest('#mchips .chip');
+      if (mb) { state.m = mb.dataset.m; document.querySelectorAll('#mchips .chip').forEach(c => c.classList.toggle('on', c === mb)); renderList(); return; }
+      const row = ev.target.closest('.ep');
+      if (row) { openModal(row.dataset.p, row.dataset.m); return; }
+      const ob = ev.target.closest('.op');
+      if (ob) { openModal('/api/run', 'GET'); const inp = document.querySelector('#mForm [data-q="0"]'); if (inp) inp.value = ob.dataset.op; refreshCode(); return; }
+      const tb = ev.target.closest('#mTabs .ctab');
+      if (tb) { state.tab = tb.dataset.tab; document.querySelectorAll('#mTabs .ctab').forEach(c => c.classList.toggle('on', c === tb)); refreshCode(); return; }
+      const fb = ev.target.closest('#segFmt button');
+      if (fb) { state.fmt = fb.dataset.f; document.querySelectorAll('#segFmt button').forEach(b => b.classList.toggle('on', b === fb)); toast('Format ' + state.fmt.toUpperCase() + ' dicatat'); return; }
+      if (ev.target.closest('#mClose') || ev.target.id === 'mbg') { closeModal(); return; }
+    });
+    $('#mForm').addEventListener('input', refreshCode);
+    $('#sendReq').addEventListener('click', sendReq);
+    $('#copyBase').addEventListener('click', () => copy(BASE, 'Base URL'));
+    $('#copyCode').addEventListener('click', () => copy($('#mCode').textContent, 'Kode'));
+    $('#copyResp').addEventListener('click', () => copy($('#mResp').textContent, 'Respons'));
+    $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+    $('#q').addEventListener('input', ev => { state.q = ev.target.value; renderList(); });
+    $('#q').addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.target.value = ''; state.q = ''; renderList(); ev.target.blur(); } });
+    document.addEventListener('keydown', ev => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); $('#q').focus(); }
+      if (ev.key === 'Escape') closeModal();
+      if (ev.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('ep')) { openModal(document.activeElement.dataset.p, document.activeElement.dataset.m); }
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter' && $('#modal').classList.contains('on')) { ev.preventDefault(); sendReq(); }
+    });
+    window.addEventListener('hashchange', () => { if (!location.hash) return; });
+    const hash = location.hash.replace('#', '');
+    if (hash && hash !== 'endpoint' && hash !== 'operasi' && hash !== 'sumber' && hash !== 'ikhtisar') {
+      const f = EP.find(x => x.p.split('?')[0] === '/' + hash || x.p === '/' + hash);
+      if (f) setTimeout(() => openModal(f.p, f.m), 250);
+    }
+  }
+  boot();
+})();
 </script>
-</body></html>
+</body>
+</html>

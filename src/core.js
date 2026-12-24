@@ -721,6 +721,69 @@ tool('catfact', 'seru', 'Fakta Kucing', 'Fakta tentang kucing, random.', '🐈',
   async () => { const d = await J('https://catfact.ninja/fact'); return { type: 'text', text: d.fact }; });
 
 /* ============================================================
+   IkyyAPI (api.ikyyxd.my.id) — tools pilihan yang terverifikasi jalan
+   ============================================================ */
+const IKY = 'https://api.ikyyxd.my.id';
+const ikyUrl = v => { v = String(v || '').trim(); if (!v) throw new Error('URL-nya diisi dulu'); return (v.indexOf('http://') === 0 || v.indexOf('https://') === 0) ? v : 'https://' + v; };
+
+tool('kisahnabi', 'seru', 'Kisah Nabi', 'Kisah singkat 25 nabi: kelahiran, mukjizat, ringkasan.', '📜',
+  [{ k: 'v', type: 'select', label: 'Nabi', opts: [['adam', 'Adam'], ['nuh', 'Nuh'], ['ibrahim', 'Ibrahim'], ['musa', 'Musa'], ['isa', 'Isa'], ['muhammad', 'Muhammad']], def: 'adam' }],
+  async ({ v }) => {
+    const d = await J(IKY + '/islamic/kisahnabi?nabi=' + enc(v || 'adam'));
+    if (!d.status) throw new Error(d.message || 'Kisah tidak ditemukan');
+    const r = d.result || {};
+    let t = r.nama + '\n' + '─'.repeat(24) + '\nKelahiran : ' + (r.kelahiran || '-') + '\n\n' + (r.kisah || '');
+    if (Array.isArray(r.mukjizat) && r.mukjizat.length) t += '\n\nMukjizat:\n' + r.mukjizat.map(m => '• ' + m).join('\n');
+    return { type: 'text', text: t + '\n\nSumber: IkyyAPI' };
+  });
+
+tool('niatsholat', 'seru', 'Niat Sholat', 'Niat sholat 5 waktu: Arab, latin, dan artinya.', '🤲',
+  [{ k: 'v', type: 'select', label: 'Sholat', opts: [['subuh', 'Subuh'], ['dzuhur', 'Dzuhur'], ['ashar', 'Ashar'], ['maghrib', 'Maghrib'], ['isya', 'Isya']], def: 'subuh' }],
+  async ({ v }) => {
+    const d = await J(IKY + '/islamic/niatsholat?sholat=' + enc(v || 'subuh'));
+    if (!d.status) throw new Error(d.message || 'Niat tidak ditemukan');
+    const r = d.result || {};
+    return { type: 'html', html: '<div class="rich"><div class="tagline">Niat sholat ' + esc(v) + '</div><div class="arab">' + esc(r.arab || '') + '</div><p class="tr"><b>' + esc(r.latin || '') + '</b></p><p>' + esc(r.arti || '') + '</p><p class="dim">Sumber: IkyyAPI</p></div>' };
+  });
+
+tool('webmeta', 'web', 'Info Meta Website', 'Ambil judul, deskripsi, gambar, favicon, dan nama situs dari sebuah URL.', '🌐',
+  [{ k: 'v', type: 'text', label: 'URL', ph: 'https://example.com' }],
+  async ({ v }) => {
+    const d = await J(IKY + '/tools/webmeta?url=' + enc(ikyUrl(v)));
+    if (!d.status) throw new Error(d.message || 'Gagal ambil meta');
+    const r = d.result || {};
+    const rows = [['URL', r.url], ['Judul', r.title], ['Situs', r.site_name], ['Deskripsi', r.description], ['Gambar', r.image], ['Favicon', r.favicon && r.favicon.startsWith('data:') ? '(inline)' : r.favicon]];
+    return { type: 'text', text: rows.map(x => String(x[0]).padEnd(10) + ': ' + (x[1] || '-')).join('\n') + '\n\nSumber: IkyyAPI' };
+  });
+
+tool('pingweb', 'web', 'Cek Website', 'Cek status HTTP, IP server, dan waktu respons sebuah website.', '📡',
+  [{ k: 'v', type: 'text', label: 'URL', ph: 'https://example.com' }],
+  async ({ v }) => {
+    const d = await J(IKY + '/tools/pingweb?url=' + enc(ikyUrl(v)));
+    if (!d.status) throw new Error(d.message || 'Website tidak bisa dicek');
+    const h = d.http || {}, n = d.network || {};
+    return { type: 'text', text: 'Status    : ' + (h.status_code || '-') + ' ' + (h.status_text || '') + '\nRespons   : ' + (h.response_time_ms != null ? h.response_time_ms + ' ms' : '-') + '\nHost      : ' + (n.host || '-') + '\nIP        : ' + (n.ip || '-') + '\nFinal URL : ' + (d.final_url || d.target || '-') + '\n\nSumber: IkyyAPI' };
+  });
+
+tool('shortlink', 'web', 'Pemendek Link', 'Ubah link panjang jadi link pendek TinyURL.', '🔗',
+  [{ k: 'v', type: 'text', label: 'URL', ph: 'https://example.com/halaman-panjang' }],
+  async ({ v }) => {
+    const d = await J(IKY + '/tools/shortlink?url=' + enc(ikyUrl(v)));
+    if (!d.status) throw new Error(d.message || 'Gagal memendekkan link');
+    return { type: 'text', text: 'Asli : ' + (d.original || v) + '\nPendek: ' + (d.short || '-') + '\n\nSumber: IkyyAPI' };
+  });
+
+tool('videodur', 'web', 'Durasi Video', 'Cek durasi, bitrate, dan ukuran file dari URL video langsung.', '⏱️',
+  [{ k: 'v', type: 'text', label: 'URL video langsung', ph: 'https://contoh.com/video.mp4' }],
+  async ({ v }) => {
+    const d = await J(IKY + '/tools/video-duration?url=' + enc(ikyUrl(v)));
+    if (!d.status) throw new Error(d.message || 'Durasi tidak bisa dibaca');
+    const du = d.duration || {};
+    const fmtSize = n => !n ? '-' : (n > 1048576 ? (n / 1048576).toFixed(2) + ' MB' : (n / 1024).toFixed(1) + ' KB');
+    return { type: 'text', text: 'Durasi  : ' + (du.formatted || '-') + ' (' + (du.seconds ? du.seconds.toFixed(2) + ' detik' : '-') + ')\nBitrate : ' + (d.bitrate ? Math.round(d.bitrate / 1000) + ' kbps' : '-') + '\nUkuran  : ' + fmtSize(d.size) + '\n\nSumber: IkyyAPI' };
+  });
+
+/* ============================================================
    AI (gratis, keyless — kuota terbatas)
    ============================================================ */
 tool('aiimg', 'ai', 'Bikin Gambar AI', 'Generate gambar dari deskripsi, tanpa API key.', '🎨',

@@ -2,7 +2,7 @@
    Whor'Rives v5 — fitur lanjutan (tempel di akhir app.js)
    ========================================================= */
 const W5 = { replay: false };
-W5.NEW = ['md2html', 'jsonfmt', 'csv2xls', 'gzipb64', 'tilang', 'pajak', 'liburnas', 'waris', 'promptlib', 'ocr', 'qroff', 'bundel'];
+W5.NEW = ['kisahnabi', 'niatsholat', 'webmeta', 'pingweb', 'shortlink', 'videodur', 'md2html', 'jsonfmt', 'csv2xls', 'gzipb64', 'tilang', 'pajak', 'liburnas', 'waris', 'promptlib', 'ocr', 'qroff', 'bundel'];
 if (!CATS.some(c => c.id === 'baru')) CATS.push({ id: 'baru', name: 'Baru', icon: '✧' });
 ['#4ade80', '#22d3ee', '#f87171', '#e879f9', '#facc15', '#818cf8'].forEach(c => { if (!ACCENTS.includes(c)) ACCENTS.push(c); });
 const LVLOCK = { '#4ade80': 3, '#22d3ee': 5, '#f87171': 8, '#e879f9': 12, '#facc15': 18, '#818cf8': 25 };
