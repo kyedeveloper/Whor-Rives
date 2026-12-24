@@ -114,7 +114,7 @@ let sryState = { list: [], idx: 0, timer: null };
 
 async function loadStories() {
   try {
-    const r = await socJson('/api/stories');
+    const r = await socJson('/api/social?k=stories');
     if (!r.ok) return;
     const d = await r.json();
     sryState.list = Array.isArray(d.stories) ? d.stories : [];
@@ -167,7 +167,7 @@ async function srySubmit(f) {
   const btn = f.querySelector('button[type=submit]');
   if (btn) btn.disabled = true;
   try {
-    const r = await socJson('/api/stories', { method: 'POST', body: JSON.stringify({ action: 'add', text, bg: Number(f.dataset.bg) || 0 }) });
+    const r = await socJson('/api/social?k=stories', { method: 'POST', body: JSON.stringify({ action: 'add', text, bg: Number(f.dataset.bg) || 0 }) });
     if (!r.ok) { toast(await socErr(r), 'err'); return; }
     f.closest('.soc-ov').classList.remove('show');
     toast('Cerita lu udah tayang 24 jam');
@@ -219,7 +219,7 @@ async function markStorySeen() {
   if (s.seen) return;
   s.seen = true;
   try {
-    const r = await socJson('/api/stories', { method: 'POST', body: JSON.stringify({ action: 'view', id: s.id }) });
+    const r = await socJson('/api/social?k=stories', { method: 'POST', body: JSON.stringify({ action: 'view', id: s.id }) });
     if (r.ok) {
       const d = await r.json();
       if (typeof d.views === 'number') { s.views = d.views; const c = $('#sryViews'); if (c) c.textContent = d.views + ' dilihat'; }
@@ -248,7 +248,7 @@ async function sryDelete() {
   const s = (sryState.sorted || [])[sryState.idx]; if (!s) return;
   if (!confirm('Hapus cerita ini?')) return;
   try {
-    const r = await socJson('/api/stories', { method: 'POST', body: JSON.stringify({ action: 'delete', id: s.id }) });
+    const r = await socJson('/api/social?k=stories', { method: 'POST', body: JSON.stringify({ action: 'delete', id: s.id }) });
     if (!r.ok) { toast(await socErr(r), 'err'); return; }
     toast('Cerita dihapus');
     sryState.list = sryState.list.filter(x => x.id !== s.id);
@@ -406,7 +406,7 @@ async function dmFetch(url, opt) {
 async function dmRefreshBadge() {
   if (!sessionUser) { const b = $('#dmBadge'); if (b) b.hidden = true; return; }
   try {
-    const r = await dmFetch('/api/dm');
+    const r = await dmFetch('/api/social?k=dm');
     if (!r.ok) return;
     const d = await r.json();
     dmState.threads = Array.isArray(d.threads) ? d.threads : [];
@@ -474,7 +474,7 @@ function renderDMThreads() {
 async function dmFind(u) {
   const box = $('#dmBox');
   try {
-    const r = await dmFetch('/api/dm?find=' + encodeURIComponent(u));
+    const r = await dmFetch('/api/social?k=dm&find=' + encodeURIComponent(u));
     if (!r.ok) { toast(await socErr(r), 'err'); return; }
     const d = await r.json();
     const inp = $('#dmFindIn'); if (inp) inp.value = '';
@@ -494,7 +494,7 @@ async function openChat(u) {
 
 async function loadDMMessages(u, silent) {
   try {
-    const r = await dmFetch('/api/dm?with=' + encodeURIComponent(u));
+    const r = await dmFetch('/api/social?k=dm&with=' + encodeURIComponent(u));
     if (!r.ok) {
       if (!silent) { const host = $('#dmMsgs'); if (host) host.innerHTML = '<div class="dm-empty">' + esc(await socErr(r)) + '</div>'; }
       return;
@@ -539,7 +539,7 @@ async function dmSend() {
   dmState.sending = true;
   const btn = $('#dmForm button[type=submit]'); if (btn) btn.disabled = true;
   try {
-    const r = await dmFetch('/api/dm', { method: 'POST', body: JSON.stringify({ to: dmState.peer.username, text }) });
+    const r = await dmFetch('/api/social?k=dm', { method: 'POST', body: JSON.stringify({ to: dmState.peer.username, text }) });
     if (!r.ok) { toast(await socErr(r), 'err'); return; }
     const d = await r.json();
     inp.value = '';
@@ -569,7 +569,7 @@ function sbHeaders(extra) {
 }
 async function sbCheck() {
   try {
-    const r = await fetch('/api/scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'check' }) });
+    const r = await fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'check' }) });
     if (r.ok) { const d = await r.json(); sbState.owner = !!d.owner; }
     else sbState.owner = false;
   } catch (e) {}
@@ -603,7 +603,7 @@ async function sbLoad() {
   sbState.loading = true;
   if (!sbState.list.length) grid.innerHTML = '<div class="sbx-empty">Memuat script...</div>';
   try {
-    const r = await fetch('/api/scripts?cat=' + encodeURIComponent(sbState.cat), { credentials: 'same-origin' });
+    const r = await fetch('/api/social?k=scripts&cat=' + encodeURIComponent(sbState.cat), { credentials: 'same-origin' });
     if (!r.ok) { grid.innerHTML = '<div class="sbx-empty">' + esc(await socErr(r)) + '</div>'; return; }
     const d = await r.json();
     sbState.list = Array.isArray(d.scripts) ? d.scripts : [];
@@ -643,7 +643,7 @@ function renderSBList() {
 }
 
 async function sbGet(id) {
-  const r = await fetch('/api/scripts?id=' + encodeURIComponent(id), { credentials: 'same-origin' });
+  const r = await fetch('/api/social?k=scripts&id=' + encodeURIComponent(id), { credentials: 'same-origin' });
   if (!r.ok) throw new Error(await socErr(r));
   const d = await r.json();
   return d.script;
@@ -701,7 +701,7 @@ async function sbAction(act, id) {
       if (!sbState.owner) { sbOpenLogin(); return; }
       const s = (sbState.list || []).find(x => x.id === id);
       if (!confirm('Hapus script "' + ((s && s.name) || 'ini') + '"?')) return;
-      const r = await fetch('/api/scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'delete', id }) });
+      const r = await fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'delete', id }) });
       if (!r.ok) { toast(await socErr(r), 'err'); return; }
       toast('Script dihapus');
       sbState.list = [];
@@ -723,7 +723,7 @@ async function sbLogin(f) {
   const btn = f.querySelector('button[type=submit]');
   if (btn) btn.disabled = true;
   try {
-    const r = await fetch('/api/scripts', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'login', username: u, password: p }) });
+    const r = await fetch('/api/social?k=scripts', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'login', username: u, password: p }) });
     if (!r.ok) { toast(await socErr(r), 'err'); return; }
     const d = await r.json();
     sbSetToken(d.token || '');
@@ -741,7 +741,7 @@ async function sbLogin(f) {
 
 async function sbLogout() {
   try {
-    await fetch('/api/scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'logout' }) });
+    await fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'logout' }) });
   } catch (e) {}
   sbSetToken('');
   if (sessionUser && sessionUser.username.toLowerCase() === 'zunscript') {
@@ -790,7 +790,7 @@ function sbSave(f) {
   const btn = $('#sbSaveBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Nyimpen...'; }
   const done = () => { if (btn) { btn.disabled = false; btn.textContent = 'Simpan script'; } };
   const send = data => {
-    fetch('/api/scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'save', id: id || undefined, name, cat, desc, filename: (($('#sbFname') && $('#sbFname').value.trim()) || (file && file.name) || (sbState.editData && $('#sbFileHint').dataset.oldname) || 'script.txt'), data }) })
+    fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'save', id: id || undefined, name, cat, desc, filename: (($('#sbFname') && $('#sbFname').value.trim()) || (file && file.name) || (sbState.editData && $('#sbFileHint').dataset.oldname) || 'script.txt'), data }) })
       .then(async r => {
         if (!r.ok) { toast(await socErr(r), 'err'); done(); return; }
         await r.json();
