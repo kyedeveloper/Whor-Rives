@@ -403,8 +403,8 @@ tool('ip', 'web', 'Info IP', 'Lihat info IP publik lu sekarang juga.', '🌐', [
     return { type: 'text', text: row.map(r => r[0].padEnd(12) + ': ' + r[1]).join('\n') };
   });
 
-const WCODE = { 0: ['Cerah', '☀️'], 1: ['Cerah berawan', '🌤️'], 2: ['Berawan', '⛅'], 3: ['Mendung', '☁️'], 45: ['Berkabut', '🌫️'], 48: ['Kabut beku', '🌫️'], 51: ['Gerimis ringan', '🌦️'], 53: ['Gerimis', '🌦️'], 55: ['Gerimis lebat', '🌦️'], 61: ['Hujan ringan', '🌧️'], 63: ['Hujan sedang', '🌧️'], 65: ['Hujan lebat', '🌧️'], 71: ['Salju ringan', '🌨️'], 73: ['Salju', '🌨️'], 75: ['Salju lebat', '🌨️'], 80: ['Hujan lokal', '🌦️'], 81: ['Hujan lokal', '🌦️'], 82: ['Hujan deras', '⛈️'], 95: ['Badai petir', '⛈️'], 96: ['Badai + es', '⛈️'], 99: ['Badai + es', '⛈️'] };
-const wc = c => WCODE[c] || ['Cuaca ' + c, '🌡️'];
+const WCODE = { 0: ['Cerah', '○'], 1: ['Cerah berawan', '◔'], 2: ['Berawan', '◑'], 3: ['Mendung', '●'], 45: ['Berkabut', '≋'], 48: ['Kabut beku', '≋'], 51: ['Gerimis ringan', '≂'], 53: ['Gerimis', '≂'], 55: ['Gerimis lebat', '≂'], 61: ['Hujan ringan', '≡'], 63: ['Hujan sedang', '≡'], 65: ['Hujan lebat', '≡'], 71: ['Salju ringan', '✳'], 73: ['Salju', '✳'], 75: ['Salju lebat', '✳'], 80: ['Hujan lokal', '≂'], 81: ['Hujan lokal', '≂'], 82: ['Hujan deras', '◈'], 95: ['Badai petir', '◈'], 96: ['Badai + es', '◈'], 99: ['Badai + es', '◈'] };
+const wc = c => WCODE[c] || ['Cuaca ' + c, '◌'];
 const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 tool('cuaca', 'web', 'Cuaca & Prakiraan', 'Cek cuaca sekarang dan 4 hari ke depan buat kota mana pun.', '🌤️',
   [{ k: 'v', type: 'text', label: 'Kota', ph: 'Jakarta, Bandung, Surabaya…' }],
@@ -968,7 +968,7 @@ tool('mundur', 'produktif', 'Hitung Mundur Tanggal', 'Berapa lama lagi ke hari p
    ============================================================ */
 tool('undian', 'seru', 'Undian Nama', 'Pilih pemenang giveaway secara acak.', '🎁', [ta('Satu nama per baris…', 'Peserta'), num('n', 'Jumlah pemenang', '1', { def: '1' })], ({ v, n }) => { const a = [...new Set(v.split(/\n|,/).map(x => x.trim()).filter(Boolean))]; if (a.length < 2) throw new Error('Minimal dua peserta'); const w = shuffle([...a]).slice(0, Math.max(1, Math.min(a.length, +n || 1))); return { type: 'live', mount: el => { el.innerHTML = '<div class="clock win"></div>'; const c = $('.clock', el); let i = 0; const t = setInterval(() => { if (!el.isConnected) return clearInterval(t); c.textContent = a[rnd(a.length)]; if (++i > 16) { clearInterval(t); c.innerHTML = w.map(x => '🏆 ' + esc(x)).join('<br>'); c.classList.add('ring'); } }, 80); } }; }, LOC);
 tool('dadu', 'seru', 'Lempar Dadu', 'Satu sampai enam dadu sekaligus.', '🎲', [num('n', 'Jumlah dadu', '2', { def: '2' })], ({ n }) => { const a = Array.from({ length: Math.max(1, Math.min(6, +n || 1)) }, () => rnd(6)); return T.h('<div class="dice">' + a.map(x => '<span>' + '⚀⚁⚂⚃⚄⚅'[x] + '</span>').join('') + '</div><p style="text-align:center">Total: <b>' + a.reduce((s, x) => s + x + 1, 0) + '</b></p>'); }, LOC);
-tool('koin', 'seru', 'Lempar Koin', 'Angka atau gambar? Biar koin yang mutusin.', '🪙', [], () => { const r = rnd(2); return T.h('<div class="dice"><span>' + (r ? '🦅' : '💯') + '</span></div><h3 style="text-align:center">' + (r ? 'Gambar' : 'Angka') + '</h3>'); }, LOC);
+tool('koin', 'seru', 'Lempar Koin', 'Angka atau gambar? Biar koin yang mutusin.', '🪙', [], () => { const r = rnd(2); return T.h('<div class="dice"><span>' + (r ? '◈' : '◉') + '</span></div><h3 style="text-align:center">' + (r ? 'Gambar' : 'Angka') + '</h3>'); }, LOC);
 tool('acak', 'seru', 'Angka Acak', 'Angka random di rentang yang lu mau.', '🔢', [num('a', 'Dari', '1', { def: '1' }), num('b', 'Sampai', '100', { def: '100' })], ({ a, b }) => { a = Math.ceil(+a); b = Math.floor(+b); if (!(b >= a)) throw new Error('Rentangnya kebalik'); return T.h('<div class="clock ring">' + nf(a + rnd(b - a + 1)) + '</div>'); }, LOC);
 tool('bantupilih', 'seru', 'Bantu Pilih', 'Bingung? Tulis pilihannya, dipilihin.', '🤔', [ta('Nasi goreng\nMie ayam\nSeblak', 'Pilihan')], ({ v }) => { const a = v.split(/\n|,/).map(x => x.trim()).filter(Boolean); if (a.length < 2) throw new Error('Minimal dua pilihan'); return T.h('<div class="clock win ring">' + esc(a[rnd(a.length)]) + '</div>'); }, LOC);
 const aiStyle = (id, name, desc, icon, ph, style, w = 768, h = 768) => tool(id, 'ai', name, desc, icon, [ta(ph)], ({ v }) => ({ type: 'image', url: 'https://image.pollinations.ai/prompt/' + enc(v + ', ' + style) + '?width=' + w + '&height=' + h + '&nologo=true&seed=' + rnd(), caption: 'Pollinations · tunggu 5–20 detik' }));
@@ -1160,11 +1160,11 @@ function renderUser() {
   $('#pcHandle').textContent = '@' + (P.handle || 'tamu') + ' · Lv ' + L.l;
   $('#pcBar').style.width = L.pct + '%';
   $('#pcLv').textContent = 'Lv ' + L.l;
-  $('#pcFlame').textContent = '🔥' + (P.streak || 0);
+  $('#pcFlame').textContent = String(P.streak || 0);
   paintAv($('#pcAv'), P); paintAv($('#pcAvM'), P);
   const hFav = $('#hFav'); if (hFav) hFav.textContent = P.favs.length;
-  const hStreak = $('#hStreak'); if (hStreak) hStreak.textContent = '🔥 ' + (P.streak || 0);
-  if (cur) { const f = $('#drFav'), pn = $('#drPin'); if (f) f.textContent = P.favs.includes(cur.id) ? '★' : '☆'; if (pn) pn.textContent = P.pins.includes(cur.id) ? '📍' : '📌'; }
+  const hStreak = $('#hStreak'); if (hStreak) hStreak.textContent = String(P.streak || 0);
+  if (cur) { const f = $('#drFav'), pn = $('#drPin'); if (f) f.textContent = P.favs.includes(cur.id) ? '★' : '☆'; if (pn) pn.textContent = P.pins.includes(cur.id) ? '⊙' : '◇'; }
 }
 
 /* ---------- sidebar + stories ---------- */
@@ -1179,7 +1179,7 @@ function renderStories() {
   const L = lvlInfo(P.xp);
   const items = [
     { k: 'me', lbl: 'Lu', ic: P.av ? '<img src="' + esc(P.av) + '" alt="">' : esc(initialOf(P)), on: false, cls: 'me' },
-    { k: 'mode:pop', lbl: 'Populer', ic: '🔥', on: state.mode === 'pop' },
+    { k: 'mode:pop', lbl: 'Populer', ic: '▲', on: state.mode === 'pop' },
     { k: 'mode:pick', lbl: 'Pilihan', ic: '✦', on: state.mode === 'pick' },
     { k: 'mode:fav', lbl: 'Favorit', ic: '★', on: state.mode === 'fav' }
   ].concat(CATS.filter(c => c.id !== 'all').map(c => ({ k: 'cat:' + c.id, lbl: c.name, ic: c.icon, on: state.cat === c.id && state.mode === 'all' })));
@@ -1202,7 +1202,7 @@ function filtered() {
 function cardHTML(t) {
   const fav = P.favs.includes(t.id);
   return '<article class="card" data-id="' + t.id + '" tabindex="0" role="button" aria-label="' + esc(t.name) + '">' +
-    '<div class="card-top"><span class="card-ic">' + t.icon + '</span><button class="card-fav' + (fav ? ' on' : '') + '" type="button" data-fav="' + t.id + '" aria-label="Favorit" title="Favorit">' + (fav ? '★' : '☆') + '</button></div>' +
+    '<div class="card-top"><span class="card-ic">' + icOf(t) + '</span><button class="card-fav' + (fav ? ' on' : '') + '" type="button" data-fav="' + t.id + '" aria-label="Favorit" title="Favorit">' + (fav ? '★' : '☆') + '</button></div>' +
     '<h3>' + esc(t.name) + '</h3><p>' + esc(t.desc) + '</p>' +
     '<div class="card-foot"><span class="tag">' + esc(catName(t.cat)) + '</span>' + (t.local ? '<span class="tag loc">offline</span>' : '') + '<span class="go">Jalankan →</span></div></article>';
 }
@@ -1224,7 +1224,7 @@ function renderRecent() {
   const ids = read(RKEY, []).filter(id => TOOLS.some(t => t.id === id)).slice(0, 8);
   if (!ids.length) { wrap.hidden = true; row.innerHTML = ''; return; }
   wrap.hidden = false;
-  row.innerHTML = ids.map(id => { const t = TOOLS.find(x => x.id === id); return '<button class="r-chip" type="button" data-open="' + t.id + '"><span class="r-ic">' + t.icon + '</span><b>' + esc(t.name) + '</b></button>'; }).join('');
+  row.innerHTML = ids.map(id => { const t = TOOLS.find(x => x.id === id); return '<button class="r-chip" type="button" data-open="' + t.id + '"><span class="r-ic">' + icOf(t) + '</span><b>' + esc(t.name) + '</b></button>'; }).join('');
 }
 function renderWeek() {
   const host = $('#pfWeek'); if (!host) return;
@@ -1232,7 +1232,7 @@ function renderWeek() {
   for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ key: dayStr(d), lbl: 'SMTWKJ S'[d.getDay()], n: 0 }); }
   (P.acts || []).forEach(a => { const d = dayStr(new Date(a.t)); const f = days.find(x => x.key === d); if (f) f.n++; });
   const mx = Math.max(1, ...days.map(d => d.n)), tot = days.reduce((s, d) => s + d.n, 0);
-  host.innerHTML = '<div class="week-head"><span>📈 Aktivitas 7 hari</span><small>' + nf(tot) + ' aksi</small></div><div class="week-row">' +
+  host.innerHTML = '<div class="week-head"><span>↗ Aktivitas 7 hari</span><small>' + nf(tot) + ' aksi</small></div><div class="week-row">' +
     days.map((d, i) => '<div class="wd' + (i === 6 ? ' today' : '') + '" title="' + d.n + ' aksi"><i style="height:' + Math.max(6, Math.round(d.n / mx * 100)) + '%"></i><span>' + d.lbl + '</span></div>').join('') + '</div>';
 }
 function toggleFav(id) {
@@ -1247,7 +1247,7 @@ function toggleFav(id) {
 }
 function togglePin(id) {
   const i = P.pins.indexOf(id);
-  if (i < 0) { P.pins.unshift(id); toast('Disematkan ke profil 📌'); } else { P.pins.splice(i, 1); toast('Dilepas dari sematan'); }
+  if (i < 0) { P.pins.unshift(id); toast('Disematkan ke profil'); } else { P.pins.splice(i, 1); toast('Dilepas dari sematan'); }
   saveP(); renderUser(); renderProfile(); renderStories();
 }
 
@@ -1286,7 +1286,7 @@ function bindFields() {
 function openTool(id) {
   const t = TOOLS.find(x => x.id === id); if (!t) return;
   cur = t;
-  $('#drIcon').textContent = t.icon;
+  $('#drIcon').textContent = icOf(t);
   $('#drCat').textContent = catName(t.cat) + ' · ' + (t.local ? 'jalan di browser' : 'online');
   $('#drTitle').textContent = t.name;
   $('#drDesc').textContent = t.desc;
@@ -1298,7 +1298,7 @@ function openTool(id) {
   bindFields();
   const rels = TOOLS.filter(x => x.cat === t.cat && x.id !== t.id).slice(0, 8);
   const relBox = $('#drRel');
-  if (relBox) relBox.innerHTML = rels.length ? '<span class="rel-lbl">Tool sejenis</span><div class="rel-row">' + rels.map(x => '<button class="rel-chip" type="button" data-rel="' + x.id + '"><i>' + x.icon + '</i>' + esc(x.name) + '</button>').join('') + '</div>' : '';
+  if (relBox) relBox.innerHTML = rels.length ? '<span class="rel-lbl">Tool sejenis</span><div class="rel-row">' + rels.map(x => '<button class="rel-chip" type="button" data-rel="' + x.id + '"><i>' + icOf(x) + '</i>' + esc(x.name) + '</button>').join('') + '</div>' : '';
   renderUser();
   drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
   scrim.classList.add('show'); document.body.classList.add('dr-open');
@@ -1341,7 +1341,7 @@ function renderResult(res) {
     $('[data-copy]', drOut).onclick = () => copyText(res.url, 'URL disalin');
   } else if (res.type === 'file') {
     const u = URL.createObjectURL(res.blob);
-    drOut.innerHTML = note + '<div class="out-note" style="color:var(--txt);font-size:12px;letter-spacing:0;text-transform:none">' + esc(res.name) + ' · ' + bytes(res.blob.size) + '</div><div class="out-actions"><a class="btn solid" href="' + u + '" download="' + esc(res.name) + '">⬇ Unduh ' + esc(res.name) + '</a></div>';
+    drOut.innerHTML = note + '<div class="out-note" style="color:var(--txt);font-size:12px;letter-spacing:0;text-transform:none">' + esc(res.name) + ' · ' + bytes(res.blob.size) + '</div><div class="out-actions"><a class="btn solid" href="' + u + '" download="' + esc(res.name) + '">↓ Unduh ' + esc(res.name) + '</a></div>';
   } else if (res.type === 'html') {
     drOut.innerHTML = note + '<div class="rich">' + res.html + '</div>';
   } else if (res.type === 'live') {
@@ -1360,7 +1360,7 @@ function renderResult(res) {
       return '<div class="ri"><div><b>' + esc(x[0]) + '</b>' + (u ? '' : '<p>' + esc(x[1]) + '</p>') + '</div>' + (u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">Buka</a>' : '') + '</div>';
     }).join('') + '</div>';
   } else if (res.type === 'media') {
-    const icons = { video: '🎬', audio: '🎧', image: '🖼️', file: '📄' };
+    const icons = { video: '▶', audio: '♪', image: '▣', file: '▤' };
     const first = res.items.find(x => x.kind === 'video') || res.items.find(x => x.kind === 'audio') || res.items.find(x => x.kind === 'image');
     let stage = '';
     if (first) {
@@ -1369,7 +1369,7 @@ function renderResult(res) {
       else stage = '<div class="preview-stage"><img src="' + esc(first.url) + '" alt=""></div>';
     }
     const kindLabel = first ? (first.kind === 'video' ? 'video' : first.kind === 'audio' ? 'audio' : 'gambar') : 'file';
-    drOut.innerHTML = note + '<div class="preview-head"><div><div class="mt">' + esc(res.title || 'Pratinjau unduhan') + '</div><div class="ms">' + (res.sub ? esc(res.sub) + ' · ' : '') + res.items.length + ' pilihan file · klik Simpan untuk menyimpan</div></div>' + (first ? '<span class="pill">' + kindLabel + ' · preview</span>' : '') + '</div>' + stage + '<div class="preview-grid">' + res.items.map((it, i) => '<div class="item"><div class="ic">' + (icons[it.kind] || '📎') + '</div><div class="ix"><b>' + esc(it.label || it.name || 'File') + '</b><small>' + esc(it.name || '') + '</small></div><div class="row-actions" style="margin:0">' + (it.direct ? '<a class="btn" href="' + esc(it.url) + '" download="' + esc(it.name || 'file') + '" target="_blank" rel="noopener">Unduh</a>' : '<button class="btn" data-save="' + i + '">Simpan</button>') + '</div></div></div>').join('') + '</div>';
+    drOut.innerHTML = note + '<div class="preview-head"><div><div class="mt">' + esc(res.title || 'Pratinjau unduhan') + '</div><div class="ms">' + (res.sub ? esc(res.sub) + ' · ' : '') + res.items.length + ' pilihan file · klik Simpan untuk menyimpan</div></div>' + (first ? '<span class="pill">' + kindLabel + ' · preview</span>' : '') + '</div>' + stage + '<div class="preview-grid">' + res.items.map((it, i) => '<div class="item"><div class="ic">' + (icons[it.kind] || '▤') + '</div><div class="ix"><b>' + esc(it.label || it.name || 'File') + '</b><small>' + esc(it.name || '') + '</small></div><div class="row-actions" style="margin:0">' + (it.direct ? '<a class="btn" href="' + esc(it.url) + '" download="' + esc(it.name || 'file') + '" target="_blank" rel="noopener">Unduh</a>' : '<button class="btn" data-save="' + i + '">Simpan</button>') + '</div></div></div>').join('') + '</div>';
     $$('[data-save]', drOut).forEach(b => b.onclick = async () => {
       const it = res.items[+b.dataset.save];
       b.disabled = true; const old = b.textContent; b.textContent = '…';
@@ -1444,7 +1444,7 @@ function palRender() {
   palItems = TOOLS.filter(t => !q || (t.name + ' ' + t.desc + ' ' + catName(t.cat) + ' ' + t.id).toLowerCase().includes(q)).slice(0, 40);
   palIdx = Math.max(0, Math.min(palIdx, palItems.length - 1));
   palList.innerHTML = palItems.length ? palItems.map((t, i) =>
-    '<button class="pal-item' + (i === palIdx ? ' on' : '') + '" type="button" data-id="' + t.id + '"><span class="pi">' + t.icon + '</span><b>' + esc(t.name) + '</b><small>' + esc(catName(t.cat)) + '</small><kbd>↵</kbd></button>'
+    '<button class="pal-item' + (i === palIdx ? ' on' : '') + '" type="button" data-id="' + t.id + '"><span class="pi">' + icOf(t) + '</span><b>' + esc(t.name) + '</b><small>' + esc(catName(t.cat)) + '</small><kbd>↵</kbd></button>'
   ).join('') : '<div class="pal-none">Nggak ketemu bre. Coba kata lain.</div>';
 }
 function openPalette() {
@@ -1469,18 +1469,18 @@ function timeAgo(ts) {
   return new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 const BADGES = [
-  { id: 'start', ic: '👣', n: 'Langkah Pertama', d: 'Jalanin 1 tool', t: P => P.runs >= 1 },
-  { id: 'runs25', ic: '⚡', n: 'Rutinitas', d: '25 tool kepakai', t: P => P.runs >= 25 },
-  { id: 'runs100', ic: '🚀', n: 'Serbu Seratus', d: '100 tool kepakai', t: P => P.runs >= 100 },
-  { id: 'fav5', ic: '⭐', n: 'Kurator', d: '5 favorit disimpan', t: P => P.favs.length >= 5 },
-  { id: 'fav20', ic: '🗂️', n: 'Kolektor', d: '20 favorit disimpan', t: P => P.favs.length >= 20 },
-  { id: 'streak3', ic: '🔥', n: 'Panas 3 Hari', d: 'Streak 3 hari', t: P => P.streak >= 3 },
-  { id: 'streak7', ic: '🌋', n: 'Seminggu Full', d: 'Streak 7 hari', t: P => P.streak >= 7 },
-  { id: 'lv5', ic: '🏅', n: 'Naik Kelas', d: 'Sampai Lv 5', t: P => lvlInfo(P.xp).l >= 5 },
-  { id: 'lv12', ic: '👑', n: 'Jagoan Warung', d: 'Sampai Lv 12', t: P => lvlInfo(P.xp).l >= 12 },
-  { id: 'post1', ic: '📝', n: 'Mulai Ngoceh', d: 'Bikin 1 postingan', t: P => P.posts.length >= 1 },
-  { id: 'pin4', ic: '📌', n: 'Rapi', d: '4 tool disematkan', t: P => P.pins.length >= 4 },
-  { id: 'xp500', ic: '💎', n: 'Sultan XP', d: 'Kumpulin 500 XP', t: P => P.xp >= 500 }
+  { id: 'start', ic: '◇', n: 'Langkah Pertama', d: 'Jalanin 1 tool', t: P => P.runs >= 1 },
+  { id: 'runs25', ic: '▴', n: 'Rutinitas', d: '25 tool kepakai', t: P => P.runs >= 25 },
+  { id: 'runs100', ic: '▲', n: 'Serbu Seratus', d: '100 tool kepakai', t: P => P.runs >= 100 },
+  { id: 'fav5', ic: '★', n: 'Kurator', d: '5 favorit disimpan', t: P => P.favs.length >= 5 },
+  { id: 'fav20', ic: '▤', n: 'Kolektor', d: '20 favorit disimpan', t: P => P.favs.length >= 20 },
+  { id: 'streak3', ic: '◈', n: 'Panas 3 Hari', d: 'Streak 3 hari', t: P => P.streak >= 3 },
+  { id: 'streak7', ic: '◆', n: 'Seminggu Full', d: 'Streak 7 hari', t: P => P.streak >= 7 },
+  { id: 'lv5', ic: '♛', n: 'Naik Kelas', d: 'Sampai Lv 5', t: P => lvlInfo(P.xp).l >= 5 },
+  { id: 'lv12', ic: '♚', n: 'Jagoan Warung', d: 'Sampai Lv 12', t: P => lvlInfo(P.xp).l >= 12 },
+  { id: 'post1', ic: '✎', n: 'Mulai Ngoceh', d: 'Bikin 1 postingan', t: P => P.posts.length >= 1 },
+  { id: 'pin4', ic: '⊙', n: 'Rapi', d: '4 tool disematkan', t: P => P.pins.length >= 4 },
+  { id: 'xp500', ic: '◉', n: 'Sultan XP', d: 'Kumpulin 500 XP', t: P => P.xp >= 500 }
 ];
 function coverCSS() {
   const c = $('#pfCover');
@@ -1508,7 +1508,7 @@ function renderProfile() {
   bio.classList.toggle('empty', !P.bio);
   coverCSS();
   const stats = [
-    ['Tool dipakai', nf(P.runs)], ['Favorit', nf(P.favs.length)], ['Streak', '🔥 ' + (P.streak || 0)],
+    ['Tool dipakai', nf(P.runs)], ['Favorit', nf(P.favs.length)], ['Streak', String(P.streak || 0)],
     ['XP', nf(P.xp)], ['Postingan', nf(P.posts.length)], ['Sejak', new Date(P.joined || Date.now()).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })]
   ];
   $('#pfStats').innerHTML = stats.map(s => '<div class="pf-stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join('');
@@ -1521,7 +1521,7 @@ function renderProfile() {
   $$('#pfLinks button').forEach(b => b.classList.toggle('on', b.dataset.ptab === state.ptab));
   renderPfTab();
   const ab = $('#pfAccBtn');
-  if (ab) ab.textContent = sessionUser ? '👤 ' + sessionUser.username : 'Masuk';
+  if (ab) ab.textContent = sessionUser ? sessionUser.username : 'Masuk';
   const note = $('#accNote');
   if (note) note.textContent = sessionUser ? 'Sudah masuk sebagai @' + sessionUser.username + '. Profil bakal kesinkron ke server.' : 'Belum login. Profil cuma tersimpan di browser ini.';
   const lo = $('#accLogout'); if (lo) lo.hidden = !sessionUser;
@@ -1531,7 +1531,7 @@ function renderPfTab() {
   if (state.ptab === 'pins') {
     const pins = P.pins.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
     box.innerHTML = '<div class="pf-pins-head"><span class="muted">' + pins.length + ' tool disematkan</span><button class="btn ghost sm" type="button" data-pick-pin>+ Sematkan tool</button></div>' +
-      (pins.length ? '<div class="grid pins">' + pins.map(cardHTML).join('') + '</div>' : '<div class="empty"><div class="empty-ic">📌</div><b>Belum ada yang disematkan</b><p>Buka tool apa pun, terus pencet ikon 📌 di pojok drawer.</p><button class="btn solid" type="button" data-pick-pin>Pilih tool</button></div>');
+      (pins.length ? '<div class="grid pins">' + pins.map(cardHTML).join('') + '</div>' : '<div class="empty"><div class="empty-ic">⊙</div><b>Belum ada yang disematkan</b><p>Buka tool apa pun, terus pencet ikon 📌 di pojok drawer.</p><button class="btn solid" type="button" data-pick-pin>Pilih tool</button></div>');
   } else if (state.ptab === 'posts') {
     box.innerHTML = '<div class="pcard composer"><div class="comp-top">' + (P.av ? '<img class="comp-av" src="' + esc(P.av) + '" alt="">' : '<span class="comp-av">' + esc(initialOf(P)) + '</span>') +
       '<textarea id="postText" rows="2" maxlength="500" placeholder="Lagi ngapain, tool apa yang lagi ngangenin…"></textarea></div><div class="comp-bot"><span class="muted" id="postCount">0/500</span><button class="btn solid sm" type="button" id="postSend">Post</button></div></div>' +
@@ -1544,7 +1544,7 @@ function renderPfTab() {
     }).join('') + '</div>';
   } else {
     const acts = P.acts.length ? P.acts : [];
-    box.innerHTML = acts.length ? '<div class="acts">' + acts.map(a => '<div class="act"><i>' + (a.icon || '⚡') + '</i><span>' + esc(a.text) + '</span><small>' + timeAgo(a.t) + '</small></div>').join('') + '</div>' : '<div class="empty"><div class="empty-ic">⚡</div><b>Belum ada aktivitas</b><p>Jalanin tool dan aktivitas bakal muncul di sini.</p></div>';
+    box.innerHTML = acts.length ? '<div class="acts">' + acts.map(a => '<div class="act"><i>' + sym(a.icon || '⚡') + '</i><span>' + esc(a.text) + '</span><small>' + timeAgo(a.t) + '</small></div>').join('') + '</div>' : '<div class="empty"><div class="empty-ic">⚡</div><b>Belum ada aktivitas</b><p>Jalanin tool dan aktivitas bakal muncul di sini.</p></div>';
   }
   if (state.ptab === 'posts') {
     const ta = $('#postText'), cnt = $('#postCount');
@@ -1561,7 +1561,7 @@ function renderPfTab() {
     ta.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('#postSend').click(); } });
   }
   const pp = $('[data-pick-pin]', box);
-  $$('[data-pick-pin]', box).forEach(b => b.onclick = () => { openPalette(); toast('Pilih tool, terus pencet 📌 di drawer'); });
+  $$('[data-pick-pin]', box).forEach(b => b.onclick = () => { openPalette(); toast('Pilih tool, terus pencet ⊙ di drawer'); });
 }
 function queueSync() {
   if (!sessionUser) return;

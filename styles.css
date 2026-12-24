@@ -735,7 +735,7 @@ body[data-motion="off"] .rip{display:none}
 .pal-item.on .pal-num{background:var(--acc);color:#08110a;border-color:transparent}
 .pal-empty{padding:1.2rem;text-align:center;color:var(--dim);font-size:.9rem}
 .newb{font-style:normal}
-.card.is-new::after{content:"🆕";position:absolute;top:.55rem;right:.55rem;font-size:.8rem;background:#fff;border-radius:999px;padding:.05rem .3rem;line-height:1.3;box-shadow:0 2px 8px #0007;z-index:2}
+.card.is-new::after{content:"BARU";font-size:.55rem;letter-spacing:.08em;font-weight:700;position:absolute;top:.55rem;right:.55rem;font-size:.8rem;background:#fff;border-radius:999px;padding:.05rem .3rem;line-height:1.3;box-shadow:0 2px 8px #0007;z-index:2}
 .card{position:relative}
 .cat.is-new .c-ic{filter:drop-shadow(0 0 6px var(--acc))}
 
@@ -803,3 +803,15 @@ body.focusmode .main{padding-top:.6rem}
 .onb-done{padding:18px 6px;text-align:center}
 .hist-chip b{max-width:150px}
 @media (max-width:520px){.pl-item{padding:9px 10px}}
+
+/* ikon elemen (SVG garis + monogram) */
+.ic { width: 1.08em; height: 1.08em; display: inline-block; vertical-align: -0.17em; }
+.nav-btn i .ic, .nav-btn i svg { display: block; margin: 0 auto; }
+.card-ic, .dr-ic, .pi, .r-ic, .rel-chip i, .act i, .empty-ic {
+  font-family: var(--mono); font-weight: 600; letter-spacing: .02em; font-feature-settings: "ss01";
+}
+.card-ic { font-size: 13px; letter-spacing: .04em; }
+.dr-ic { font-size: 15px; letter-spacing: .04em; }
+.pi { font-size: 11.5px; letter-spacing: .03em; }
+.r-ic, .rel-chip i, .act i { font-size: 11px; }
+.card-ic .ic, .dr-ic .ic, .pi .ic { width: 18px; height: 18px; }

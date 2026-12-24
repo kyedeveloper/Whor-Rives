@@ -6,7 +6,7 @@
   const b = document.createElement('button');
   b.id = 'focusBtn'; b.type = 'button'; b.title = 'Mode fokus (F)';
   b.className = href ? href.className : 'ic-btn';
-  b.innerHTML = '🎯';
+  b.innerHTML = ICO.target;
   tb.insertBefore(b, href || null);
   const set = on => {
     document.body.classList.toggle('focusmode', on);
@@ -24,7 +24,7 @@
 /* ---------- drag & drop file ke mana aja ---------- */
 (function dnd() {
   const ov = document.createElement('div');
-  ov.id = 'dropOv'; ov.innerHTML = '<div class="drop-card"><b>🎯 Lepas di sini</b><small>Gambar → resize/kompres · .json → JSON rapi · .csv → Excel · .md/.txt → Markdown</small></div>';
+  ov.id = 'dropOv'; ov.innerHTML = '<div class="drop-card"><b>◎ Lepas di sini</b><small>Gambar → resize/kompres · .json → JSON rapi · .csv → Excel · .md/.txt → Markdown</small></div>';
   document.body.appendChild(ov);
   let depth = 0;
   window.addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')) { depth++; ov.classList.add('on'); } });
@@ -91,21 +91,21 @@ function pfActionBar() {
   if (!cover || !profView || document.getElementById('pfActs')) return;
   const bar = document.createElement('div');
   bar.id = 'pfActs'; bar.className = 'pf-acts';
-  bar.innerHTML = '<button class="btn sm" data-a="av">🎨 Avatar</button><button class="btn sm" data-a="cover">🖼️ Cover</button><button class="btn sm" data-a="story">🃏 Kartu story</button><button class="btn sm" data-a="lb">🏆 Papan lokal</button>';
+  bar.innerHTML = '<button class="btn sm" data-a="av">Avatar</button><button class="btn sm" data-a="cover">Cover</button><button class="btn sm" data-a="story">Kartu story</button><button class="btn sm" data-a="lb">🏆 Papan lokal</button>';
   cover.parentNode.insertBefore(bar, cover.nextSibling);
   bar.querySelector('[data-a="av"]').onclick = () => {
     P.avStyle = ((P.avStyle == null ? 0 : P.avStyle) + 1) % AV_STYLES.length;
     P.av = makeAvatar(P.name, P.avStyle);
     try { saveP(); } catch {}
     if (typeof renderUser === 'function') renderUser();
-    toast('Avatar baru dipasang ✨');
+    toast('Avatar baru dipasang');
   };
   bar.querySelector('[data-a="cover"]').onclick = () => {
     P.coverIdx = ((P.coverIdx == null ? -1 : P.coverIdx) + 1) % 6;
     P.cover = makeCover(P.coverIdx);
     try { saveP(); } catch {}
     if (typeof renderUser === 'function') renderUser();
-    toast('Cover diganti 🎨');
+    toast('Cover diganti');
   };
   bar.querySelector('[data-a="story"]').onclick = storyCard;
   bar.querySelector('[data-a="lb"]').onclick = leaderboard;
@@ -148,13 +148,13 @@ function storyCard() {
     x.fillStyle = '#9aa4b2'; x.font = '600 30px system-ui, sans-serif'; x.textAlign = 'left'; x.fillText(s[0], cx + 34, cy + 62);
     x.fillStyle = '#fff'; x.font = '700 58px system-ui, sans-serif'; x.fillText(s[1], cx + 34, cy + 132);
   });
-  x.textAlign = 'center'; x.fillStyle = '#9aa4b2'; x.font = '600 34px system-ui, sans-serif'; x.fillText("🐴 Whor'Rives — warung tool online", 540, 1540);
+  x.textAlign = 'center'; x.fillStyle = '#9aa4b2'; x.font = '600 34px system-ui, sans-serif'; x.fillText("Whor'Rives — warung tool online", 540, 1540);
   x.fillStyle = '#ffffff22'; x.beginPath(); x.roundRect(80, 1600, 920, 150, 36); x.fill();
   x.fillStyle = '#fff'; x.font = '600 36px system-ui, sans-serif'; x.fillText('161+ tool gratis, jalan di browser', 540, 1660);
   x.fillStyle = '#9aa4b2'; x.font = '400 28px system-ui, sans-serif'; x.fillText('whor-rives.vercel.app — bikin sendiri, gratis', 540, 1710);
   const url = cv.toDataURL('image/png');
   const m = modalShell('storyModal', '<h3>Kartu Story</h3><img src="' + url + '" alt="kartu story" style="width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#000">' +
-    '<div class="row gap" style="margin-top:12px"><a class="btn solid" download="whor-story.png" href="' + url + '">⬇ Unduh PNG</a><button class="btn" data-sh="1" type="button">↗ Bagikan</button></div>');
+    '<div class="row gap" style="margin-top:12px"><a class="btn solid" download="whor-story.png" href="' + url + '">↓ Unduh PNG</a><button class="btn" data-sh="1" type="button">↗ Bagikan</button></div>');
   m.querySelector('[data-sh]').onclick = async () => {
     try {
       const blob = await (await fetch(url)).blob();
@@ -177,8 +177,8 @@ function boardUpsert() {
 function leaderboard() {
   boardUpsert();
   const b = boardRead().sort((a, c) => c.xp - a.xp);
-  const rows = b.map((x, i) => '<div class="lb-row' + (x.me ? ' me' : '') + '"><span class="lb-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)) + '</span><div class="lb-who"><b>' + esc(x.n) + '</b><small>@' + esc(x.h) + ' · Lv ' + x.lv + ' · ' + x.runs + '× pakai tool</small></div><span class="lb-xp">' + (x.xp || 0).toLocaleString('id-ID') + ' XP</span></div>').join('');
-  modalShell('lbModal', '<h3>🏆 Papan Peringkat Lokal</h3><p class="dim">Disimpan di browser ini aja — profil yang pernah kamu buka bakal muncul di sini.</p>' + (rows || '<p class="dim">Belum ada profil lain.</p>'));
+  const rows = b.map((x, i) => '<div class="lb-row' + (x.me ? ' me' : '') + '"><span class="lb-rank">' + (i === 0 ? '01' : i === 1 ? '02' : i === 2 ? '03' : '#' + (i + 1)) + '</span><div class="lb-who"><b>' + esc(x.n) + '</b><small>@' + esc(x.h) + ' · Lv ' + x.lv + ' · ' + x.runs + '× pakai tool</small></div><span class="lb-xp">' + (x.xp || 0).toLocaleString('id-ID') + ' XP</span></div>').join('');
+  modalShell('lbModal', '<h3>' + ICO.trophy + ' Papan Peringkat Lokal</h3><p class="dim">Disimpan di browser ini aja — profil yang pernah kamu buka bakal muncul di sini.</p>' + (rows || '<p class="dim">Belum ada profil lain.</p>'));
 }
 
 /* ---------- onboarding 3 langkah ---------- */
@@ -206,7 +206,7 @@ function onboarding() {
       ov.querySelector('[data-next]').onclick = () => { if (pick.length) { P.pins = pick.slice(); try { saveP(); } catch {} } step = 2; draw(); };
       ov.querySelector('[data-skip]').onclick = finish;
     } else {
-      ov.innerHTML = '<div class="wr-modal-card onb-card onb-done"><span class="onb-step">Langkah 3 / 3</span><h3>Siap dipakai 🎉</h3><p class="dim">Tekan <kbd>/</kbd> buat cari tool, <b>Ctrl/⌘+K</b> buat command palette, <b>?</b> buat daftar shortcut.<br>Dari HP: Share → Tambahkan ke Layar Utama buat mode app.</p><button class="btn solid" data-fin="1" type="button">Mulai jelajah</button></div>';
+      ov.innerHTML = '<div class="wr-modal-card onb-card onb-done"><span class="onb-step">Langkah 3 / 3</span><h3>Siap dipakai</h3><p class="dim">Tekan <kbd>/</kbd> buat cari tool, <b>Ctrl/⌘+K</b> buat command palette, <b>?</b> buat daftar shortcut.<br>Dari HP: Share → Tambahkan ke Layar Utama buat mode app.</p><button class="btn solid" data-fin="1" type="button">Mulai jelajah</button></div>';
       ov.querySelector('[data-fin]').onclick = finish;
     }
   };

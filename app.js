@@ -1,3 +1,63 @@
+/* ============================================================
+   Whor'Rives — sistem ikon elemen: garis SVG + monogram
+   (tanpa emoji, biar rapi & elegan di semua perangkat)
+   ============================================================ */
+const _sv = d => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const ICO = {
+  home: _sv('<path d="M3.5 10.6 12 3.5l8.5 7.1V20a1 1 0 0 1-1 1h-4.6v-6.3H9.1V21H4.5a1 1 0 0 1-1-1z"/>'),
+  user: _sv('<circle cx="12" cy="8" r="3.5"/><path d="M4.6 20.2c.9-3.5 3.8-5.5 7.4-5.5s6.5 2 7.4 5.5"/>'),
+  sliders: _sv('<path d="M4 7h8M17.5 7H20M4 17h3M12.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.7" cy="17" r="2.2"/>'),
+  sparkle: _sv('<path d="M11 3.5l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'),
+  moon: _sv('<path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.9 6.9 0 0 0 10.4 10.4z"/>'),
+  sun: _sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>'),
+  search: _sv('<circle cx="11" cy="11" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/>'),
+  camera: _sv('<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.3"/>'),
+  pencil: _sv('<path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="m14.4 6.6 3 3"/>'),
+  pin: _sv('<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>'),
+  link: _sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>'),
+  layers: _sv('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.8 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'),
+  palette: _sv('<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-.7-.4-1.2-.4-1.8 0-.8.6-1.2 1.5-1.2H17a4 4 0 0 0 4-4c0-4.7-4-8-9-8z"/><circle cx="7.8" cy="11.2" r=".9"/><circle cx="10.4" cy="7.6" r=".9"/><circle cx="14.6" cy="7.8" r=".9"/><circle cx="16.9" cy="11.4" r=".9"/>'),
+  db: _sv('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'),
+  mail: _sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
+  lock: _sv('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+  trophy: _sv('<path d="M7 4h10v4.5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11"/><path d="M12 13.5V17M9 20.5h6"/>'),
+  activity: _sv('<path d="M3 12h4l2.5-6 5 12L17 12h4"/>'),
+  chart: _sv('<path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/>'),
+  image: _sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/>'),
+  file: _sv('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'),
+  shuffle: _sv('<path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.3 0 2.3-1 3.2-2.5M20 7h-3.5c-1.3 0-2.3 1-3.2 2.5"/><path d="m17.6 4.6 2.4 2.4-2.4 2.4M17.6 14.6 20 17l-2.4 2.4"/>'),
+  close: _sv('<path d="M6 6l12 12M18 6 6 18"/>'),
+  copy: _sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
+  download: _sv('<path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/>'),
+  upload: _sv('<path d="M12 16V5M7.5 9 12 4.5 16.5 9M5 20h14"/>'),
+  share: _sv('<path d="M14 4h5v5M19 4l-8 8"/><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'),
+  target: _sv('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
+  flame: _sv('<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2 2 2.5 0-3-1-5 1-8z"/>')
+};
+function hydrateIcons(root = document) {
+  root.querySelectorAll('[data-ico]').forEach(el => {
+    if (el.dataset.icoDone) return;
+    el.innerHTML = ICO[el.dataset.ico] || '';
+    el.dataset.icoDone = '1';
+  });
+}
+
+/* monogram 2 huruf dari nama tool — elegan, konsisten, tanpa emoji */
+const MONO_SKIP = new Set(['ke', 'dari', 'dan', 'di', 'yang', 'untuk', 'alat', 'kalkulator', 'generator', 'pembuat', 'cek', 'hitung', 'konversi', 'ubah', 'acak', 'tool', 'online', 'buat', 'bikin', 'daftar', 'info', 'simulasi', 'praktis', 'cepat', 'instan', 'teks', 'gambar', 'foto', 'file', 'angka', 'kata', 'huruf', 'nomor']);
+function monoOf(name) {
+  const words = String(name || '').replace(/[^A-Za-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+  if (!words.length) return 'WR';
+  const sig = words.filter(w => !MONO_SKIP.has(w.toLowerCase()));
+  const pick = (sig.length ? sig : words).slice(0, 2);
+  if (pick.length >= 2) return (pick[0][0] + pick[1][0]).toUpperCase();
+  const w = pick[0];
+  return (w.length === 1 ? w + w : w.slice(0, 2)).toUpperCase();
+}
+const icOf = t => monoOf(t && t.name);
+/* pengganti simbol bersih buat ikon aktivitas/lencana */
+const SYM = { '⚡': '▴', '📌': '⊙', '📝': '✎', '✉️': '✉', '★': '★', '🎨': '◐', '🖼️': '▣', '🃏': '▤', '👤': '○', '⬇': '↓', '🔥': '◈', '✨': '✦', '🎉': '✦', '🚀': '▲', '👣': '◇', '⭐': '★', '🗂️': '▤', '🌋': '◆', '🏅': '♛', '👑': '♚', '💎': '◈', '🎯': '◎', '🆕': '✧' };
+const sym = s => SYM[s] || s;
+
 
 /* ============================================================
    Whor'Rives — single-file toolbox
@@ -403,8 +463,8 @@ tool('ip', 'web', 'Info IP', 'Lihat info IP publik lu sekarang juga.', '🌐', [
     return { type: 'text', text: row.map(r => r[0].padEnd(12) + ': ' + r[1]).join('\n') };
   });
 
-const WCODE = { 0: ['Cerah', '☀️'], 1: ['Cerah berawan', '🌤️'], 2: ['Berawan', '⛅'], 3: ['Mendung', '☁️'], 45: ['Berkabut', '🌫️'], 48: ['Kabut beku', '🌫️'], 51: ['Gerimis ringan', '🌦️'], 53: ['Gerimis', '🌦️'], 55: ['Gerimis lebat', '🌦️'], 61: ['Hujan ringan', '🌧️'], 63: ['Hujan sedang', '🌧️'], 65: ['Hujan lebat', '🌧️'], 71: ['Salju ringan', '🌨️'], 73: ['Salju', '🌨️'], 75: ['Salju lebat', '🌨️'], 80: ['Hujan lokal', '🌦️'], 81: ['Hujan lokal', '🌦️'], 82: ['Hujan deras', '⛈️'], 95: ['Badai petir', '⛈️'], 96: ['Badai + es', '⛈️'], 99: ['Badai + es', '⛈️'] };
-const wc = c => WCODE[c] || ['Cuaca ' + c, '🌡️'];
+const WCODE = { 0: ['Cerah', '○'], 1: ['Cerah berawan', '◔'], 2: ['Berawan', '◑'], 3: ['Mendung', '●'], 45: ['Berkabut', '≋'], 48: ['Kabut beku', '≋'], 51: ['Gerimis ringan', '≂'], 53: ['Gerimis', '≂'], 55: ['Gerimis lebat', '≂'], 61: ['Hujan ringan', '≡'], 63: ['Hujan sedang', '≡'], 65: ['Hujan lebat', '≡'], 71: ['Salju ringan', '✳'], 73: ['Salju', '✳'], 75: ['Salju lebat', '✳'], 80: ['Hujan lokal', '≂'], 81: ['Hujan lokal', '≂'], 82: ['Hujan deras', '◈'], 95: ['Badai petir', '◈'], 96: ['Badai + es', '◈'], 99: ['Badai + es', '◈'] };
+const wc = c => WCODE[c] || ['Cuaca ' + c, '◌'];
 const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 tool('cuaca', 'web', 'Cuaca & Prakiraan', 'Cek cuaca sekarang dan 4 hari ke depan buat kota mana pun.', '🌤️',
   [{ k: 'v', type: 'text', label: 'Kota', ph: 'Jakarta, Bandung, Surabaya…' }],
@@ -968,7 +1028,7 @@ tool('mundur', 'produktif', 'Hitung Mundur Tanggal', 'Berapa lama lagi ke hari p
    ============================================================ */
 tool('undian', 'seru', 'Undian Nama', 'Pilih pemenang giveaway secara acak.', '🎁', [ta('Satu nama per baris…', 'Peserta'), num('n', 'Jumlah pemenang', '1', { def: '1' })], ({ v, n }) => { const a = [...new Set(v.split(/\n|,/).map(x => x.trim()).filter(Boolean))]; if (a.length < 2) throw new Error('Minimal dua peserta'); const w = shuffle([...a]).slice(0, Math.max(1, Math.min(a.length, +n || 1))); return { type: 'live', mount: el => { el.innerHTML = '<div class="clock win"></div>'; const c = $('.clock', el); let i = 0; const t = setInterval(() => { if (!el.isConnected) return clearInterval(t); c.textContent = a[rnd(a.length)]; if (++i > 16) { clearInterval(t); c.innerHTML = w.map(x => '🏆 ' + esc(x)).join('<br>'); c.classList.add('ring'); } }, 80); } }; }, LOC);
 tool('dadu', 'seru', 'Lempar Dadu', 'Satu sampai enam dadu sekaligus.', '🎲', [num('n', 'Jumlah dadu', '2', { def: '2' })], ({ n }) => { const a = Array.from({ length: Math.max(1, Math.min(6, +n || 1)) }, () => rnd(6)); return T.h('<div class="dice">' + a.map(x => '<span>' + '⚀⚁⚂⚃⚄⚅'[x] + '</span>').join('') + '</div><p style="text-align:center">Total: <b>' + a.reduce((s, x) => s + x + 1, 0) + '</b></p>'); }, LOC);
-tool('koin', 'seru', 'Lempar Koin', 'Angka atau gambar? Biar koin yang mutusin.', '🪙', [], () => { const r = rnd(2); return T.h('<div class="dice"><span>' + (r ? '🦅' : '💯') + '</span></div><h3 style="text-align:center">' + (r ? 'Gambar' : 'Angka') + '</h3>'); }, LOC);
+tool('koin', 'seru', 'Lempar Koin', 'Angka atau gambar? Biar koin yang mutusin.', '🪙', [], () => { const r = rnd(2); return T.h('<div class="dice"><span>' + (r ? '◈' : '◉') + '</span></div><h3 style="text-align:center">' + (r ? 'Gambar' : 'Angka') + '</h3>'); }, LOC);
 tool('acak', 'seru', 'Angka Acak', 'Angka random di rentang yang lu mau.', '🔢', [num('a', 'Dari', '1', { def: '1' }), num('b', 'Sampai', '100', { def: '100' })], ({ a, b }) => { a = Math.ceil(+a); b = Math.floor(+b); if (!(b >= a)) throw new Error('Rentangnya kebalik'); return T.h('<div class="clock ring">' + nf(a + rnd(b - a + 1)) + '</div>'); }, LOC);
 tool('bantupilih', 'seru', 'Bantu Pilih', 'Bingung? Tulis pilihannya, dipilihin.', '🤔', [ta('Nasi goreng\nMie ayam\nSeblak', 'Pilihan')], ({ v }) => { const a = v.split(/\n|,/).map(x => x.trim()).filter(Boolean); if (a.length < 2) throw new Error('Minimal dua pilihan'); return T.h('<div class="clock win ring">' + esc(a[rnd(a.length)]) + '</div>'); }, LOC);
 const aiStyle = (id, name, desc, icon, ph, style, w = 768, h = 768) => tool(id, 'ai', name, desc, icon, [ta(ph)], ({ v }) => ({ type: 'image', url: 'https://image.pollinations.ai/prompt/' + enc(v + ', ' + style) + '?width=' + w + '&height=' + h + '&nologo=true&seed=' + rnd(), caption: 'Pollinations · tunggu 5–20 detik' }));
@@ -1160,11 +1220,11 @@ function renderUser() {
   $('#pcHandle').textContent = '@' + (P.handle || 'tamu') + ' · Lv ' + L.l;
   $('#pcBar').style.width = L.pct + '%';
   $('#pcLv').textContent = 'Lv ' + L.l;
-  $('#pcFlame').textContent = '🔥' + (P.streak || 0);
+  $('#pcFlame').textContent = String(P.streak || 0);
   paintAv($('#pcAv'), P); paintAv($('#pcAvM'), P);
   const hFav = $('#hFav'); if (hFav) hFav.textContent = P.favs.length;
-  const hStreak = $('#hStreak'); if (hStreak) hStreak.textContent = '🔥 ' + (P.streak || 0);
-  if (cur) { const f = $('#drFav'), pn = $('#drPin'); if (f) f.textContent = P.favs.includes(cur.id) ? '★' : '☆'; if (pn) pn.textContent = P.pins.includes(cur.id) ? '📍' : '📌'; }
+  const hStreak = $('#hStreak'); if (hStreak) hStreak.textContent = String(P.streak || 0);
+  if (cur) { const f = $('#drFav'), pn = $('#drPin'); if (f) f.textContent = P.favs.includes(cur.id) ? '★' : '☆'; if (pn) pn.textContent = P.pins.includes(cur.id) ? '⊙' : '◇'; }
 }
 
 /* ---------- sidebar + stories ---------- */
@@ -1179,7 +1239,7 @@ function renderStories() {
   const L = lvlInfo(P.xp);
   const items = [
     { k: 'me', lbl: 'Lu', ic: P.av ? '<img src="' + esc(P.av) + '" alt="">' : esc(initialOf(P)), on: false, cls: 'me' },
-    { k: 'mode:pop', lbl: 'Populer', ic: '🔥', on: state.mode === 'pop' },
+    { k: 'mode:pop', lbl: 'Populer', ic: '▲', on: state.mode === 'pop' },
     { k: 'mode:pick', lbl: 'Pilihan', ic: '✦', on: state.mode === 'pick' },
     { k: 'mode:fav', lbl: 'Favorit', ic: '★', on: state.mode === 'fav' }
   ].concat(CATS.filter(c => c.id !== 'all').map(c => ({ k: 'cat:' + c.id, lbl: c.name, ic: c.icon, on: state.cat === c.id && state.mode === 'all' })));
@@ -1202,7 +1262,7 @@ function filtered() {
 function cardHTML(t) {
   const fav = P.favs.includes(t.id);
   return '<article class="card" data-id="' + t.id + '" tabindex="0" role="button" aria-label="' + esc(t.name) + '">' +
-    '<div class="card-top"><span class="card-ic">' + t.icon + '</span><button class="card-fav' + (fav ? ' on' : '') + '" type="button" data-fav="' + t.id + '" aria-label="Favorit" title="Favorit">' + (fav ? '★' : '☆') + '</button></div>' +
+    '<div class="card-top"><span class="card-ic">' + icOf(t) + '</span><button class="card-fav' + (fav ? ' on' : '') + '" type="button" data-fav="' + t.id + '" aria-label="Favorit" title="Favorit">' + (fav ? '★' : '☆') + '</button></div>' +
     '<h3>' + esc(t.name) + '</h3><p>' + esc(t.desc) + '</p>' +
     '<div class="card-foot"><span class="tag">' + esc(catName(t.cat)) + '</span>' + (t.local ? '<span class="tag loc">offline</span>' : '') + '<span class="go">Jalankan →</span></div></article>';
 }
@@ -1224,7 +1284,7 @@ function renderRecent() {
   const ids = read(RKEY, []).filter(id => TOOLS.some(t => t.id === id)).slice(0, 8);
   if (!ids.length) { wrap.hidden = true; row.innerHTML = ''; return; }
   wrap.hidden = false;
-  row.innerHTML = ids.map(id => { const t = TOOLS.find(x => x.id === id); return '<button class="r-chip" type="button" data-open="' + t.id + '"><span class="r-ic">' + t.icon + '</span><b>' + esc(t.name) + '</b></button>'; }).join('');
+  row.innerHTML = ids.map(id => { const t = TOOLS.find(x => x.id === id); return '<button class="r-chip" type="button" data-open="' + t.id + '"><span class="r-ic">' + icOf(t) + '</span><b>' + esc(t.name) + '</b></button>'; }).join('');
 }
 function renderWeek() {
   const host = $('#pfWeek'); if (!host) return;
@@ -1232,7 +1292,7 @@ function renderWeek() {
   for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ key: dayStr(d), lbl: 'SMTWKJ S'[d.getDay()], n: 0 }); }
   (P.acts || []).forEach(a => { const d = dayStr(new Date(a.t)); const f = days.find(x => x.key === d); if (f) f.n++; });
   const mx = Math.max(1, ...days.map(d => d.n)), tot = days.reduce((s, d) => s + d.n, 0);
-  host.innerHTML = '<div class="week-head"><span>📈 Aktivitas 7 hari</span><small>' + nf(tot) + ' aksi</small></div><div class="week-row">' +
+  host.innerHTML = '<div class="week-head"><span>↗ Aktivitas 7 hari</span><small>' + nf(tot) + ' aksi</small></div><div class="week-row">' +
     days.map((d, i) => '<div class="wd' + (i === 6 ? ' today' : '') + '" title="' + d.n + ' aksi"><i style="height:' + Math.max(6, Math.round(d.n / mx * 100)) + '%"></i><span>' + d.lbl + '</span></div>').join('') + '</div>';
 }
 function toggleFav(id) {
@@ -1247,7 +1307,7 @@ function toggleFav(id) {
 }
 function togglePin(id) {
   const i = P.pins.indexOf(id);
-  if (i < 0) { P.pins.unshift(id); toast('Disematkan ke profil 📌'); } else { P.pins.splice(i, 1); toast('Dilepas dari sematan'); }
+  if (i < 0) { P.pins.unshift(id); toast('Disematkan ke profil'); } else { P.pins.splice(i, 1); toast('Dilepas dari sematan'); }
   saveP(); renderUser(); renderProfile(); renderStories();
 }
 
@@ -1286,7 +1346,7 @@ function bindFields() {
 function openTool(id) {
   const t = TOOLS.find(x => x.id === id); if (!t) return;
   cur = t;
-  $('#drIcon').textContent = t.icon;
+  $('#drIcon').textContent = icOf(t);
   $('#drCat').textContent = catName(t.cat) + ' · ' + (t.local ? 'jalan di browser' : 'online');
   $('#drTitle').textContent = t.name;
   $('#drDesc').textContent = t.desc;
@@ -1298,7 +1358,7 @@ function openTool(id) {
   bindFields();
   const rels = TOOLS.filter(x => x.cat === t.cat && x.id !== t.id).slice(0, 8);
   const relBox = $('#drRel');
-  if (relBox) relBox.innerHTML = rels.length ? '<span class="rel-lbl">Tool sejenis</span><div class="rel-row">' + rels.map(x => '<button class="rel-chip" type="button" data-rel="' + x.id + '"><i>' + x.icon + '</i>' + esc(x.name) + '</button>').join('') + '</div>' : '';
+  if (relBox) relBox.innerHTML = rels.length ? '<span class="rel-lbl">Tool sejenis</span><div class="rel-row">' + rels.map(x => '<button class="rel-chip" type="button" data-rel="' + x.id + '"><i>' + icOf(x) + '</i>' + esc(x.name) + '</button>').join('') + '</div>' : '';
   renderUser();
   drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
   scrim.classList.add('show'); document.body.classList.add('dr-open');
@@ -1341,7 +1401,7 @@ function renderResult(res) {
     $('[data-copy]', drOut).onclick = () => copyText(res.url, 'URL disalin');
   } else if (res.type === 'file') {
     const u = URL.createObjectURL(res.blob);
-    drOut.innerHTML = note + '<div class="out-note" style="color:var(--txt);font-size:12px;letter-spacing:0;text-transform:none">' + esc(res.name) + ' · ' + bytes(res.blob.size) + '</div><div class="out-actions"><a class="btn solid" href="' + u + '" download="' + esc(res.name) + '">⬇ Unduh ' + esc(res.name) + '</a></div>';
+    drOut.innerHTML = note + '<div class="out-note" style="color:var(--txt);font-size:12px;letter-spacing:0;text-transform:none">' + esc(res.name) + ' · ' + bytes(res.blob.size) + '</div><div class="out-actions"><a class="btn solid" href="' + u + '" download="' + esc(res.name) + '">↓ Unduh ' + esc(res.name) + '</a></div>';
   } else if (res.type === 'html') {
     drOut.innerHTML = note + '<div class="rich">' + res.html + '</div>';
   } else if (res.type === 'live') {
@@ -1360,7 +1420,7 @@ function renderResult(res) {
       return '<div class="ri"><div><b>' + esc(x[0]) + '</b>' + (u ? '' : '<p>' + esc(x[1]) + '</p>') + '</div>' + (u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">Buka</a>' : '') + '</div>';
     }).join('') + '</div>';
   } else if (res.type === 'media') {
-    const icons = { video: '🎬', audio: '🎧', image: '🖼️', file: '📄' };
+    const icons = { video: '▶', audio: '♪', image: '▣', file: '▤' };
     const first = res.items.find(x => x.kind === 'video') || res.items.find(x => x.kind === 'audio') || res.items.find(x => x.kind === 'image');
     let stage = '';
     if (first) {
@@ -1369,7 +1429,7 @@ function renderResult(res) {
       else stage = '<div class="preview-stage"><img src="' + esc(first.url) + '" alt=""></div>';
     }
     const kindLabel = first ? (first.kind === 'video' ? 'video' : first.kind === 'audio' ? 'audio' : 'gambar') : 'file';
-    drOut.innerHTML = note + '<div class="preview-head"><div><div class="mt">' + esc(res.title || 'Pratinjau unduhan') + '</div><div class="ms">' + (res.sub ? esc(res.sub) + ' · ' : '') + res.items.length + ' pilihan file · klik Simpan untuk menyimpan</div></div>' + (first ? '<span class="pill">' + kindLabel + ' · preview</span>' : '') + '</div>' + stage + '<div class="preview-grid">' + res.items.map((it, i) => '<div class="item"><div class="ic">' + (icons[it.kind] || '📎') + '</div><div class="ix"><b>' + esc(it.label || it.name || 'File') + '</b><small>' + esc(it.name || '') + '</small></div><div class="row-actions" style="margin:0">' + (it.direct ? '<a class="btn" href="' + esc(it.url) + '" download="' + esc(it.name || 'file') + '" target="_blank" rel="noopener">Unduh</a>' : '<button class="btn" data-save="' + i + '">Simpan</button>') + '</div></div></div>').join('') + '</div>';
+    drOut.innerHTML = note + '<div class="preview-head"><div><div class="mt">' + esc(res.title || 'Pratinjau unduhan') + '</div><div class="ms">' + (res.sub ? esc(res.sub) + ' · ' : '') + res.items.length + ' pilihan file · klik Simpan untuk menyimpan</div></div>' + (first ? '<span class="pill">' + kindLabel + ' · preview</span>' : '') + '</div>' + stage + '<div class="preview-grid">' + res.items.map((it, i) => '<div class="item"><div class="ic">' + (icons[it.kind] || '▤') + '</div><div class="ix"><b>' + esc(it.label || it.name || 'File') + '</b><small>' + esc(it.name || '') + '</small></div><div class="row-actions" style="margin:0">' + (it.direct ? '<a class="btn" href="' + esc(it.url) + '" download="' + esc(it.name || 'file') + '" target="_blank" rel="noopener">Unduh</a>' : '<button class="btn" data-save="' + i + '">Simpan</button>') + '</div></div></div>').join('') + '</div>';
     $$('[data-save]', drOut).forEach(b => b.onclick = async () => {
       const it = res.items[+b.dataset.save];
       b.disabled = true; const old = b.textContent; b.textContent = '…';
@@ -1444,7 +1504,7 @@ function palRender() {
   palItems = TOOLS.filter(t => !q || (t.name + ' ' + t.desc + ' ' + catName(t.cat) + ' ' + t.id).toLowerCase().includes(q)).slice(0, 40);
   palIdx = Math.max(0, Math.min(palIdx, palItems.length - 1));
   palList.innerHTML = palItems.length ? palItems.map((t, i) =>
-    '<button class="pal-item' + (i === palIdx ? ' on' : '') + '" type="button" data-id="' + t.id + '"><span class="pi">' + t.icon + '</span><b>' + esc(t.name) + '</b><small>' + esc(catName(t.cat)) + '</small><kbd>↵</kbd></button>'
+    '<button class="pal-item' + (i === palIdx ? ' on' : '') + '" type="button" data-id="' + t.id + '"><span class="pi">' + icOf(t) + '</span><b>' + esc(t.name) + '</b><small>' + esc(catName(t.cat)) + '</small><kbd>↵</kbd></button>'
   ).join('') : '<div class="pal-none">Nggak ketemu bre. Coba kata lain.</div>';
 }
 function openPalette() {
@@ -1469,18 +1529,18 @@ function timeAgo(ts) {
   return new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 const BADGES = [
-  { id: 'start', ic: '👣', n: 'Langkah Pertama', d: 'Jalanin 1 tool', t: P => P.runs >= 1 },
-  { id: 'runs25', ic: '⚡', n: 'Rutinitas', d: '25 tool kepakai', t: P => P.runs >= 25 },
-  { id: 'runs100', ic: '🚀', n: 'Serbu Seratus', d: '100 tool kepakai', t: P => P.runs >= 100 },
-  { id: 'fav5', ic: '⭐', n: 'Kurator', d: '5 favorit disimpan', t: P => P.favs.length >= 5 },
-  { id: 'fav20', ic: '🗂️', n: 'Kolektor', d: '20 favorit disimpan', t: P => P.favs.length >= 20 },
-  { id: 'streak3', ic: '🔥', n: 'Panas 3 Hari', d: 'Streak 3 hari', t: P => P.streak >= 3 },
-  { id: 'streak7', ic: '🌋', n: 'Seminggu Full', d: 'Streak 7 hari', t: P => P.streak >= 7 },
-  { id: 'lv5', ic: '🏅', n: 'Naik Kelas', d: 'Sampai Lv 5', t: P => lvlInfo(P.xp).l >= 5 },
-  { id: 'lv12', ic: '👑', n: 'Jagoan Warung', d: 'Sampai Lv 12', t: P => lvlInfo(P.xp).l >= 12 },
-  { id: 'post1', ic: '📝', n: 'Mulai Ngoceh', d: 'Bikin 1 postingan', t: P => P.posts.length >= 1 },
-  { id: 'pin4', ic: '📌', n: 'Rapi', d: '4 tool disematkan', t: P => P.pins.length >= 4 },
-  { id: 'xp500', ic: '💎', n: 'Sultan XP', d: 'Kumpulin 500 XP', t: P => P.xp >= 500 }
+  { id: 'start', ic: '◇', n: 'Langkah Pertama', d: 'Jalanin 1 tool', t: P => P.runs >= 1 },
+  { id: 'runs25', ic: '▴', n: 'Rutinitas', d: '25 tool kepakai', t: P => P.runs >= 25 },
+  { id: 'runs100', ic: '▲', n: 'Serbu Seratus', d: '100 tool kepakai', t: P => P.runs >= 100 },
+  { id: 'fav5', ic: '★', n: 'Kurator', d: '5 favorit disimpan', t: P => P.favs.length >= 5 },
+  { id: 'fav20', ic: '▤', n: 'Kolektor', d: '20 favorit disimpan', t: P => P.favs.length >= 20 },
+  { id: 'streak3', ic: '◈', n: 'Panas 3 Hari', d: 'Streak 3 hari', t: P => P.streak >= 3 },
+  { id: 'streak7', ic: '◆', n: 'Seminggu Full', d: 'Streak 7 hari', t: P => P.streak >= 7 },
+  { id: 'lv5', ic: '♛', n: 'Naik Kelas', d: 'Sampai Lv 5', t: P => lvlInfo(P.xp).l >= 5 },
+  { id: 'lv12', ic: '♚', n: 'Jagoan Warung', d: 'Sampai Lv 12', t: P => lvlInfo(P.xp).l >= 12 },
+  { id: 'post1', ic: '✎', n: 'Mulai Ngoceh', d: 'Bikin 1 postingan', t: P => P.posts.length >= 1 },
+  { id: 'pin4', ic: '⊙', n: 'Rapi', d: '4 tool disematkan', t: P => P.pins.length >= 4 },
+  { id: 'xp500', ic: '◉', n: 'Sultan XP', d: 'Kumpulin 500 XP', t: P => P.xp >= 500 }
 ];
 function coverCSS() {
   const c = $('#pfCover');
@@ -1508,7 +1568,7 @@ function renderProfile() {
   bio.classList.toggle('empty', !P.bio);
   coverCSS();
   const stats = [
-    ['Tool dipakai', nf(P.runs)], ['Favorit', nf(P.favs.length)], ['Streak', '🔥 ' + (P.streak || 0)],
+    ['Tool dipakai', nf(P.runs)], ['Favorit', nf(P.favs.length)], ['Streak', String(P.streak || 0)],
     ['XP', nf(P.xp)], ['Postingan', nf(P.posts.length)], ['Sejak', new Date(P.joined || Date.now()).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })]
   ];
   $('#pfStats').innerHTML = stats.map(s => '<div class="pf-stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join('');
@@ -1521,7 +1581,7 @@ function renderProfile() {
   $$('#pfLinks button').forEach(b => b.classList.toggle('on', b.dataset.ptab === state.ptab));
   renderPfTab();
   const ab = $('#pfAccBtn');
-  if (ab) ab.textContent = sessionUser ? '👤 ' + sessionUser.username : 'Masuk';
+  if (ab) ab.textContent = sessionUser ? sessionUser.username : 'Masuk';
   const note = $('#accNote');
   if (note) note.textContent = sessionUser ? 'Sudah masuk sebagai @' + sessionUser.username + '. Profil bakal kesinkron ke server.' : 'Belum login. Profil cuma tersimpan di browser ini.';
   const lo = $('#accLogout'); if (lo) lo.hidden = !sessionUser;
@@ -1531,7 +1591,7 @@ function renderPfTab() {
   if (state.ptab === 'pins') {
     const pins = P.pins.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
     box.innerHTML = '<div class="pf-pins-head"><span class="muted">' + pins.length + ' tool disematkan</span><button class="btn ghost sm" type="button" data-pick-pin>+ Sematkan tool</button></div>' +
-      (pins.length ? '<div class="grid pins">' + pins.map(cardHTML).join('') + '</div>' : '<div class="empty"><div class="empty-ic">📌</div><b>Belum ada yang disematkan</b><p>Buka tool apa pun, terus pencet ikon 📌 di pojok drawer.</p><button class="btn solid" type="button" data-pick-pin>Pilih tool</button></div>');
+      (pins.length ? '<div class="grid pins">' + pins.map(cardHTML).join('') + '</div>' : '<div class="empty"><div class="empty-ic">⊙</div><b>Belum ada yang disematkan</b><p>Buka tool apa pun, terus pencet ikon 📌 di pojok drawer.</p><button class="btn solid" type="button" data-pick-pin>Pilih tool</button></div>');
   } else if (state.ptab === 'posts') {
     box.innerHTML = '<div class="pcard composer"><div class="comp-top">' + (P.av ? '<img class="comp-av" src="' + esc(P.av) + '" alt="">' : '<span class="comp-av">' + esc(initialOf(P)) + '</span>') +
       '<textarea id="postText" rows="2" maxlength="500" placeholder="Lagi ngapain, tool apa yang lagi ngangenin…"></textarea></div><div class="comp-bot"><span class="muted" id="postCount">0/500</span><button class="btn solid sm" type="button" id="postSend">Post</button></div></div>' +
@@ -1544,7 +1604,7 @@ function renderPfTab() {
     }).join('') + '</div>';
   } else {
     const acts = P.acts.length ? P.acts : [];
-    box.innerHTML = acts.length ? '<div class="acts">' + acts.map(a => '<div class="act"><i>' + (a.icon || '⚡') + '</i><span>' + esc(a.text) + '</span><small>' + timeAgo(a.t) + '</small></div>').join('') + '</div>' : '<div class="empty"><div class="empty-ic">⚡</div><b>Belum ada aktivitas</b><p>Jalanin tool dan aktivitas bakal muncul di sini.</p></div>';
+    box.innerHTML = acts.length ? '<div class="acts">' + acts.map(a => '<div class="act"><i>' + sym(a.icon || '⚡') + '</i><span>' + esc(a.text) + '</span><small>' + timeAgo(a.t) + '</small></div>').join('') + '</div>' : '<div class="empty"><div class="empty-ic">⚡</div><b>Belum ada aktivitas</b><p>Jalanin tool dan aktivitas bakal muncul di sini.</p></div>';
   }
   if (state.ptab === 'posts') {
     const ta = $('#postText'), cnt = $('#postCount');
@@ -1561,7 +1621,7 @@ function renderPfTab() {
     ta.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('#postSend').click(); } });
   }
   const pp = $('[data-pick-pin]', box);
-  $$('[data-pick-pin]', box).forEach(b => b.onclick = () => { openPalette(); toast('Pilih tool, terus pencet 📌 di drawer'); });
+  $$('[data-pick-pin]', box).forEach(b => b.onclick = () => { openPalette(); toast('Pilih tool, terus pencet ⊙ di drawer'); });
 }
 function queueSync() {
   if (!sessionUser) return;
@@ -2138,7 +2198,7 @@ function syncProfileRemote() { refreshSession(); }
       const rows = H.map(([m, d, n]) => { const dt = new Date(year, m - 1, d); const left = Math.ceil((dt - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000); return { dt, n, left }; });
       const next = rows.filter(r => r.left >= 0).sort((a, b) => a.left - b.left)[0];
       const list = rows.map(r => '• ' + HARI[r.dt.getDay()] + ', ' + r.dt.getDate() + ' ' + BLN[r.dt.getMonth()] + ' ' + year + ' — ' + r.n + (r.left >= 0 ? ' (' + r.left + ' hari lagi)' : ' (lewat)')).join('\n');
-      return { type: 'text', note: 'Libur keagamaan & cuti bersama (Idul Fitri, Nyepi, Imlek, dll) tanggalnya ikut kalender & SKB pemerintah — cek situs resmi biar nggak salah cuti.', text: (next ? '⏳ Libur tetap terdekat: ' + next.n + ' — ' + next.left + ' hari lagi\n\n' : '') + 'Libur nasional tanggal tetap ' + year + ':\n' + list };
+      return { type: 'text', note: 'Libur keagamaan & cuti bersama (Idul Fitri, Nyepi, Imlek, dll) tanggalnya ikut kalender & SKB pemerintah — cek situs resmi biar nggak salah cuti.', text: (next ? '▸ Libur tetap terdekat: ' + next.n + ' — ' + next.left + ' hari lagi\n\n' : '') + 'Libur nasional tanggal tetap ' + year + ':\n' + list };
     }
   });
 
@@ -2274,7 +2334,7 @@ function syncProfileRemote() { refreshSession(); }
         const nama = G('bdNama').value.trim() || 'Toko';
         const pesan = G('bdPesan').value.trim() || 'Halo, aku mau tanya-tanya dulu ya.';
         const harga = G('bdHarga').value.trim();
-        const text = 'Halo *' + nama + '* 👋\n' + pesan + (harga ? '\n\n💰 ' + harga : '');
+        const text = 'Halo *' + nama + '*\n' + pesan + (harga ? '\n\n' + harga : '');
         const link = 'https://wa.me/' + no + '?text=' + encodeURIComponent(text);
         try {
           await loadQrLib();
@@ -2315,7 +2375,7 @@ function syncProfileRemote() { refreshSession(); }
    ========================================================= */
 const W5 = { replay: false };
 W5.NEW = ['md2html', 'jsonfmt', 'csv2xls', 'gzipb64', 'tilang', 'pajak', 'liburnas', 'waris', 'promptlib', 'ocr', 'qroff', 'bundel'];
-if (!CATS.some(c => c.id === 'baru')) CATS.push({ id: 'baru', name: 'Baru', icon: '🆕' });
+if (!CATS.some(c => c.id === 'baru')) CATS.push({ id: 'baru', name: 'Baru', icon: '✧' });
 ['#4ade80', '#22d3ee', '#f87171', '#e879f9', '#facc15', '#818cf8'].forEach(c => { if (!ACCENTS.includes(c)) ACCENTS.push(c); });
 const LVLOCK = { '#4ade80': 3, '#22d3ee': 5, '#f87171': 8, '#e879f9': 12, '#facc15': 18, '#818cf8': 25 };
 const WKEY_ALIAS = {
@@ -2429,7 +2489,7 @@ function drawHist(t) {
   if (!list.length) { box.innerHTML = ''; return; }
   box.innerHTML = '<div class="hist-head"><span>Riwayat hasil</span><button class="linkbtn" type="button" id="histClr">Bersihkan</button></div><div class="hist-row">' +
     list.map((x, i) => {
-      const pv = x.type === 'text' ? (x.text || '').replace(/\s+/g, ' ').slice(0, 34) : x.type === 'html' ? 'HTML' : x.type === 'image' ? '🖼️ ' + (x.caption || 'gambar').slice(0, 24) : '📎 ' + (x.name || 'file');
+      const pv = x.type === 'text' ? (x.text || '').replace(/\s+/g, ' ').slice(0, 34) : x.type === 'html' ? 'HTML' : x.type === 'image' ? '▣ ' + (x.caption || 'gambar').slice(0, 24) : '▤ ' + (x.name || 'file');
       return '<button type="button" class="hist-chip" data-h="' + i + '"><b>' + esc(pv) + '</b><small>' + timeAgo(x.ts) + '</small></button>';
     }).join('') + '</div>';
   const clr = box.querySelector('#histClr');
@@ -2467,8 +2527,8 @@ function renderTop() {
   const top = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => ({ t: TOOLS.find(x => x.id === id), n })).filter(x => x.t);
   if (!top.length) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
   wrap.style.display = '';
-  wrap.innerHTML = '<div class="recent-head"><span>🔥 Paling rame kamu pakai</span></div><div class="recent-row">' +
-    top.map(x => '<button class="r-chip" type="button" data-top="' + x.t.id + '"><i>' + x.t.icon + '</i>' + esc(x.t.name) + ' <small>' + x.n + '×</small></button>').join('') + '</div>';
+  wrap.innerHTML = '<div class="recent-head"><span>▲ Paling rame kamu pakai</span></div><div class="recent-row">' +
+    top.map(x => '<button class="r-chip" type="button" data-top="' + x.t.id + '"><i>' + icOf(x.t) + '</i>' + esc(x.t.name) + ' <small>' + x.n + '×</small></button>').join('') + '</div>';
   wrap.querySelectorAll('[data-top]').forEach(b => b.onclick = () => openTool(b.dataset.top));
 }
 const _rr5orig = renderResult;
@@ -2533,7 +2593,7 @@ document.addEventListener('pointerdown', e => {
   const b = document.createElement('button');
   b.id = 'focusBtn'; b.type = 'button'; b.title = 'Mode fokus (F)';
   b.className = href ? href.className : 'ic-btn';
-  b.innerHTML = '🎯';
+  b.innerHTML = ICO.target;
   tb.insertBefore(b, href || null);
   const set = on => {
     document.body.classList.toggle('focusmode', on);
@@ -2551,7 +2611,7 @@ document.addEventListener('pointerdown', e => {
 /* ---------- drag & drop file ke mana aja ---------- */
 (function dnd() {
   const ov = document.createElement('div');
-  ov.id = 'dropOv'; ov.innerHTML = '<div class="drop-card"><b>🎯 Lepas di sini</b><small>Gambar → resize/kompres · .json → JSON rapi · .csv → Excel · .md/.txt → Markdown</small></div>';
+  ov.id = 'dropOv'; ov.innerHTML = '<div class="drop-card"><b>◎ Lepas di sini</b><small>Gambar → resize/kompres · .json → JSON rapi · .csv → Excel · .md/.txt → Markdown</small></div>';
   document.body.appendChild(ov);
   let depth = 0;
   window.addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')) { depth++; ov.classList.add('on'); } });
@@ -2618,21 +2678,21 @@ function pfActionBar() {
   if (!cover || !profView || document.getElementById('pfActs')) return;
   const bar = document.createElement('div');
   bar.id = 'pfActs'; bar.className = 'pf-acts';
-  bar.innerHTML = '<button class="btn sm" data-a="av">🎨 Avatar</button><button class="btn sm" data-a="cover">🖼️ Cover</button><button class="btn sm" data-a="story">🃏 Kartu story</button><button class="btn sm" data-a="lb">🏆 Papan lokal</button>';
+  bar.innerHTML = '<button class="btn sm" data-a="av">Avatar</button><button class="btn sm" data-a="cover">Cover</button><button class="btn sm" data-a="story">Kartu story</button><button class="btn sm" data-a="lb">🏆 Papan lokal</button>';
   cover.parentNode.insertBefore(bar, cover.nextSibling);
   bar.querySelector('[data-a="av"]').onclick = () => {
     P.avStyle = ((P.avStyle == null ? 0 : P.avStyle) + 1) % AV_STYLES.length;
     P.av = makeAvatar(P.name, P.avStyle);
     try { saveP(); } catch {}
     if (typeof renderUser === 'function') renderUser();
-    toast('Avatar baru dipasang ✨');
+    toast('Avatar baru dipasang');
   };
   bar.querySelector('[data-a="cover"]').onclick = () => {
     P.coverIdx = ((P.coverIdx == null ? -1 : P.coverIdx) + 1) % 6;
     P.cover = makeCover(P.coverIdx);
     try { saveP(); } catch {}
     if (typeof renderUser === 'function') renderUser();
-    toast('Cover diganti 🎨');
+    toast('Cover diganti');
   };
   bar.querySelector('[data-a="story"]').onclick = storyCard;
   bar.querySelector('[data-a="lb"]').onclick = leaderboard;
@@ -2675,13 +2735,13 @@ function storyCard() {
     x.fillStyle = '#9aa4b2'; x.font = '600 30px system-ui, sans-serif'; x.textAlign = 'left'; x.fillText(s[0], cx + 34, cy + 62);
     x.fillStyle = '#fff'; x.font = '700 58px system-ui, sans-serif'; x.fillText(s[1], cx + 34, cy + 132);
   });
-  x.textAlign = 'center'; x.fillStyle = '#9aa4b2'; x.font = '600 34px system-ui, sans-serif'; x.fillText("🐴 Whor'Rives — warung tool online", 540, 1540);
+  x.textAlign = 'center'; x.fillStyle = '#9aa4b2'; x.font = '600 34px system-ui, sans-serif'; x.fillText("Whor'Rives — warung tool online", 540, 1540);
   x.fillStyle = '#ffffff22'; x.beginPath(); x.roundRect(80, 1600, 920, 150, 36); x.fill();
   x.fillStyle = '#fff'; x.font = '600 36px system-ui, sans-serif'; x.fillText('161+ tool gratis, jalan di browser', 540, 1660);
   x.fillStyle = '#9aa4b2'; x.font = '400 28px system-ui, sans-serif'; x.fillText('whor-rives.vercel.app — bikin sendiri, gratis', 540, 1710);
   const url = cv.toDataURL('image/png');
   const m = modalShell('storyModal', '<h3>Kartu Story</h3><img src="' + url + '" alt="kartu story" style="width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#000">' +
-    '<div class="row gap" style="margin-top:12px"><a class="btn solid" download="whor-story.png" href="' + url + '">⬇ Unduh PNG</a><button class="btn" data-sh="1" type="button">↗ Bagikan</button></div>');
+    '<div class="row gap" style="margin-top:12px"><a class="btn solid" download="whor-story.png" href="' + url + '">↓ Unduh PNG</a><button class="btn" data-sh="1" type="button">↗ Bagikan</button></div>');
   m.querySelector('[data-sh]').onclick = async () => {
     try {
       const blob = await (await fetch(url)).blob();
@@ -2704,8 +2764,8 @@ function boardUpsert() {
 function leaderboard() {
   boardUpsert();
   const b = boardRead().sort((a, c) => c.xp - a.xp);
-  const rows = b.map((x, i) => '<div class="lb-row' + (x.me ? ' me' : '') + '"><span class="lb-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)) + '</span><div class="lb-who"><b>' + esc(x.n) + '</b><small>@' + esc(x.h) + ' · Lv ' + x.lv + ' · ' + x.runs + '× pakai tool</small></div><span class="lb-xp">' + (x.xp || 0).toLocaleString('id-ID') + ' XP</span></div>').join('');
-  modalShell('lbModal', '<h3>🏆 Papan Peringkat Lokal</h3><p class="dim">Disimpan di browser ini aja — profil yang pernah kamu buka bakal muncul di sini.</p>' + (rows || '<p class="dim">Belum ada profil lain.</p>'));
+  const rows = b.map((x, i) => '<div class="lb-row' + (x.me ? ' me' : '') + '"><span class="lb-rank">' + (i === 0 ? '01' : i === 1 ? '02' : i === 2 ? '03' : '#' + (i + 1)) + '</span><div class="lb-who"><b>' + esc(x.n) + '</b><small>@' + esc(x.h) + ' · Lv ' + x.lv + ' · ' + x.runs + '× pakai tool</small></div><span class="lb-xp">' + (x.xp || 0).toLocaleString('id-ID') + ' XP</span></div>').join('');
+  modalShell('lbModal', '<h3>' + ICO.trophy + ' Papan Peringkat Lokal</h3><p class="dim">Disimpan di browser ini aja — profil yang pernah kamu buka bakal muncul di sini.</p>' + (rows || '<p class="dim">Belum ada profil lain.</p>'));
 }
 
 /* ---------- onboarding 3 langkah ---------- */
@@ -2733,7 +2793,7 @@ function onboarding() {
       ov.querySelector('[data-next]').onclick = () => { if (pick.length) { P.pins = pick.slice(); try { saveP(); } catch {} } step = 2; draw(); };
       ov.querySelector('[data-skip]').onclick = finish;
     } else {
-      ov.innerHTML = '<div class="wr-modal-card onb-card onb-done"><span class="onb-step">Langkah 3 / 3</span><h3>Siap dipakai 🎉</h3><p class="dim">Tekan <kbd>/</kbd> buat cari tool, <b>Ctrl/⌘+K</b> buat command palette, <b>?</b> buat daftar shortcut.<br>Dari HP: Share → Tambahkan ke Layar Utama buat mode app.</p><button class="btn solid" data-fin="1" type="button">Mulai jelajah</button></div>';
+      ov.innerHTML = '<div class="wr-modal-card onb-card onb-done"><span class="onb-step">Langkah 3 / 3</span><h3>Siap dipakai</h3><p class="dim">Tekan <kbd>/</kbd> buat cari tool, <b>Ctrl/⌘+K</b> buat command palette, <b>?</b> buat daftar shortcut.<br>Dari HP: Share → Tambahkan ke Layar Utama buat mode app.</p><button class="btn solid" data-fin="1" type="button">Mulai jelajah</button></div>';
       ov.querySelector('[data-fin]').onclick = finish;
     }
   };
@@ -2805,4 +2865,5 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ipBtn 
 window.W5 = W5;
 
 }, 60);
+setTimeout(() => { try { hydrateIcons(); } catch (e) {} }, 0);
 })();

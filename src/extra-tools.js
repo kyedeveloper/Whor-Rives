@@ -195,7 +195,7 @@
       const rows = H.map(([m, d, n]) => { const dt = new Date(year, m - 1, d); const left = Math.ceil((dt - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000); return { dt, n, left }; });
       const next = rows.filter(r => r.left >= 0).sort((a, b) => a.left - b.left)[0];
       const list = rows.map(r => '• ' + HARI[r.dt.getDay()] + ', ' + r.dt.getDate() + ' ' + BLN[r.dt.getMonth()] + ' ' + year + ' — ' + r.n + (r.left >= 0 ? ' (' + r.left + ' hari lagi)' : ' (lewat)')).join('\n');
-      return { type: 'text', note: 'Libur keagamaan & cuti bersama (Idul Fitri, Nyepi, Imlek, dll) tanggalnya ikut kalender & SKB pemerintah — cek situs resmi biar nggak salah cuti.', text: (next ? '⏳ Libur tetap terdekat: ' + next.n + ' — ' + next.left + ' hari lagi\n\n' : '') + 'Libur nasional tanggal tetap ' + year + ':\n' + list };
+      return { type: 'text', note: 'Libur keagamaan & cuti bersama (Idul Fitri, Nyepi, Imlek, dll) tanggalnya ikut kalender & SKB pemerintah — cek situs resmi biar nggak salah cuti.', text: (next ? '▸ Libur tetap terdekat: ' + next.n + ' — ' + next.left + ' hari lagi\n\n' : '') + 'Libur nasional tanggal tetap ' + year + ':\n' + list };
     }
   });
 
@@ -331,7 +331,7 @@
         const nama = G('bdNama').value.trim() || 'Toko';
         const pesan = G('bdPesan').value.trim() || 'Halo, aku mau tanya-tanya dulu ya.';
         const harga = G('bdHarga').value.trim();
-        const text = 'Halo *' + nama + '* 👋\n' + pesan + (harga ? '\n\n💰 ' + harga : '');
+        const text = 'Halo *' + nama + '*\n' + pesan + (harga ? '\n\n' + harga : '');
         const link = 'https://wa.me/' + no + '?text=' + encodeURIComponent(text);
         try {
           await loadQrLib();

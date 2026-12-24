@@ -3,7 +3,7 @@
    ========================================================= */
 const W5 = { replay: false };
 W5.NEW = ['md2html', 'jsonfmt', 'csv2xls', 'gzipb64', 'tilang', 'pajak', 'liburnas', 'waris', 'promptlib', 'ocr', 'qroff', 'bundel'];
-if (!CATS.some(c => c.id === 'baru')) CATS.push({ id: 'baru', name: 'Baru', icon: '🆕' });
+if (!CATS.some(c => c.id === 'baru')) CATS.push({ id: 'baru', name: 'Baru', icon: '✧' });
 ['#4ade80', '#22d3ee', '#f87171', '#e879f9', '#facc15', '#818cf8'].forEach(c => { if (!ACCENTS.includes(c)) ACCENTS.push(c); });
 const LVLOCK = { '#4ade80': 3, '#22d3ee': 5, '#f87171': 8, '#e879f9': 12, '#facc15': 18, '#818cf8': 25 };
 const WKEY_ALIAS = {
@@ -117,7 +117,7 @@ function drawHist(t) {
   if (!list.length) { box.innerHTML = ''; return; }
   box.innerHTML = '<div class="hist-head"><span>Riwayat hasil</span><button class="linkbtn" type="button" id="histClr">Bersihkan</button></div><div class="hist-row">' +
     list.map((x, i) => {
-      const pv = x.type === 'text' ? (x.text || '').replace(/\s+/g, ' ').slice(0, 34) : x.type === 'html' ? 'HTML' : x.type === 'image' ? '🖼️ ' + (x.caption || 'gambar').slice(0, 24) : '📎 ' + (x.name || 'file');
+      const pv = x.type === 'text' ? (x.text || '').replace(/\s+/g, ' ').slice(0, 34) : x.type === 'html' ? 'HTML' : x.type === 'image' ? '▣ ' + (x.caption || 'gambar').slice(0, 24) : '▤ ' + (x.name || 'file');
       return '<button type="button" class="hist-chip" data-h="' + i + '"><b>' + esc(pv) + '</b><small>' + timeAgo(x.ts) + '</small></button>';
     }).join('') + '</div>';
   const clr = box.querySelector('#histClr');
@@ -155,8 +155,8 @@ function renderTop() {
   const top = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => ({ t: TOOLS.find(x => x.id === id), n })).filter(x => x.t);
   if (!top.length) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
   wrap.style.display = '';
-  wrap.innerHTML = '<div class="recent-head"><span>🔥 Paling rame kamu pakai</span></div><div class="recent-row">' +
-    top.map(x => '<button class="r-chip" type="button" data-top="' + x.t.id + '"><i>' + x.t.icon + '</i>' + esc(x.t.name) + ' <small>' + x.n + '×</small></button>').join('') + '</div>';
+  wrap.innerHTML = '<div class="recent-head"><span>▲ Paling rame kamu pakai</span></div><div class="recent-row">' +
+    top.map(x => '<button class="r-chip" type="button" data-top="' + x.t.id + '"><i>' + icOf(x.t) + '</i>' + esc(x.t.name) + ' <small>' + x.n + '×</small></button>').join('') + '</div>';
   wrap.querySelectorAll('[data-top]').forEach(b => b.onclick = () => openTool(b.dataset.top));
 }
 const _rr5orig = renderResult;
