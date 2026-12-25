@@ -1,0 +1,149 @@
+
+/* ============================================================
+   revamp v6 — motion, gate, video, pemanggilan, story bar
+   ============================================================ */
+
+/* ---------- gate login/daftar ---------- */
+.gate{transition:opacity .55s ease,visibility .55s ease,transform .55s cubic-bezier(.22,.8,.24,1)}
+.gate.off{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.015)}
+.gate.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
+.gate-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gate-note{margin-top:12px;font-size:11px;line-height:1.55;color:var(--mute);transition:color .2s}
+.gate-note.err{color:#ff9d9d !important}
+.gate-note.shake{animation:gateShake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes gateShake{10%,90%{transform:translateX(-1.5px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+.gate-submit{transition:transform .2s,filter .2s,opacity .2s}
+.gate-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.gate-submit:active{transform:scale(.98)}
+.gate-submit.busy{opacity:.72;pointer-events:none}
+.gate-submit.busy i{animation:rvSpin 1s linear infinite}
+@keyframes rvSpin{to{transform:rotate(360deg)}}
+.gate-tab{position:relative;z-index:2}
+.gate-input input:focus{outline:none}
+.gate-input:focus-within{border-color:rgba(201,247,74,.5);box-shadow:0 0 0 4px rgba(201,247,74,.09)}
+body.locked .shell,body.locked .main{filter:blur(2px)}
+#splash{transition:opacity .45s ease,visibility .45s}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ---------- video deck ---------- */
+.hv-stage video{object-fit:contain;background:#04050a;cursor:pointer}
+.hv-stage.paused .hv-big,.hv-stage .hv-big{transition:opacity .25s,transform .25s}
+.hv-big:hover{transform:translate(-50%,-50%) scale(1.08)}
+.hv-stage.playing .hv-shade{opacity:.25}
+.hv-controls{transition:opacity .3s,transform .3s}
+@media (hover:none){.hv-controls{opacity:1;transform:none}}
+.hv-progress input[type=range]{cursor:pointer}
+.hv-btn:hover{transform:scale(1.08)}
+.hv-btn:active{transform:scale(.94)}
+
+/* ---------- story bar ala ikyy ---------- */
+.story-bar{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 4px 12px;margin:2px 0 4px;scrollbar-width:none}
+.story-bar::-webkit-scrollbar{display:none}
+.sry-lbl{flex:none;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-right:4px}
+.sry-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--t1,#e9ecf1);font-family:var(--mono);font-size:10px;letter-spacing:.02em;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,color .18s}
+.sry-chip i{font-style:normal;font-size:9px;opacity:.55;transition:transform .2s}
+.sry-chip:hover{transform:translateY(-2px);border-color:rgba(201,247,74,.45);background:rgba(201,247,74,.08);color:var(--acc)}
+.sry-chip:hover i{transform:translate(1px,-1px);opacity:1}
+.sry-chip:active{transform:scale(.96)}
+.sry-rnd{border-color:rgba(201,247,74,.35);color:var(--acc)}
+html[data-theme="light"] .sry-chip{background:#fff;color:#171a14;border-color:rgba(20,24,16,.12)}
+
+#pfActs [data-a="cover"]{display:none}
+/* story bubbles extra life */
+.stories .story{transition:transform .2s}
+.stories .story:hover{transform:translateY(-3px)}
+.stories .story.on .st-ring{box-shadow:0 0 0 2px var(--acc),0 0 22px rgba(201,247,74,.25)}
+
+/* ---------- drawer pemanggilan ---------- */
+.dr-call{margin:12px 0 2px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(0,0,0,.22));overflow:hidden;position:relative}
+.dc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.dc-copy{border:1px solid var(--line2);background:rgba(15,18,24,.85);color:var(--acc);border-radius:8px;font-family:var(--mono);font-size:9px;padding:4px 9px;cursor:pointer;transition:background .18s,color .18s,transform .15s}
+.dc-copy:hover{background:var(--acc);color:#0a0c06}
+.dc-copy:active{transform:scale(.95)}
+.dc-code{margin:0;padding:11px 12px;font-family:var(--mono);font-size:10px;line-height:1.65;color:#cfe8b0;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto}
+.dc-note{display:block;padding:0 12px 10px;font-size:10px;line-height:1.5;color:var(--mute)}
+html[data-theme="light"] .dr-call{background:#faf8f2;border-color:rgba(20,24,16,.12)}
+html[data-theme="light"] .dc-code{color:#375a0c}
+html[data-theme="light"] .dc-copy{background:#fff;color:#375a0c}
+
+/* card call polish */
+.card-call .call-code{scrollbar-width:thin}
+.call-copy{transition:background .18s,color .18s,transform .15s}
+.call-copy.done,.dc-copy.done{background:var(--acc);color:#0a0c06}
+.card:hover .card-call{border-top-color:rgba(201,247,74,.28)}
+
+/* ---------- button / ripple ---------- */
+.rip{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:radial-gradient(circle,rgba(201,247,74,.35),rgba(201,247,74,0) 70%);animation:rvRip .6s ease-out forwards;z-index:0}
+@keyframes rvRip{to{transform:scale(2.4);opacity:0}}
+.btn,.fab,.nav-btn,.story,.chip,.hv-btn{position:relative}
+
+/* ---------- nav + cards ---------- */
+.nav-btn{transition:transform .18s,background .18s,color .18s}
+.nav-btn:hover{transform:translateX(2px)}
+.nav-btn.on{box-shadow:inset 2px 0 0 var(--acc)}
+#fabRandom:hover{transform:translateY(-3px) rotate(-8deg)}
+#fabTop:hover{transform:translateY(-3px)}
+
+/* ---------- profile ---------- */
+.pf-tab.pf-in{animation:pfIn .38s cubic-bezier(.22,.8,.24,1) both}
+@keyframes pfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pf-tab .pcard,.pf-tab .pf-post{cursor:default;transition:box-shadow .25s,border-color .25s,transform .25s}
+.pf-tab .pcard.expanded,.pf-tab .pf-post.expanded{box-shadow:0 0 0 1px rgba(201,247,74,.35),0 18px 46px rgba(0,0,0,.35);border-color:rgba(201,247,74,.35)}
+#pfLinks button{position:relative;transition:color .2s,background .2s}
+#pfLinks button.on{color:#0a0c06}
+#pfEdit:not([hidden]),#pfAcc:not([hidden]){animation:pfIn .32s cubic-bezier(.22,.8,.24,1) both}
+
+/* tilt */
+.tilt{transition:transform .35s cubic-bezier(.22,.8,.24,1),box-shadow .35s;will-change:transform;transform-style:preserve-3d}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(201,247,74,.09),transparent 60%);opacity:0;transition:opacity .25s}
+.tilt:hover::after{opacity:1}
+
+/* marquee glow */
+.ab-marquee span,.ab-marquee b{transition:color .2s}
+.marquee:hover{animation-play-state:paused}
+
+/* scrollbar */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(201,247,74,.35);background-clip:padding-box}
+html[data-theme="light"] ::-webkit-scrollbar-thumb{background:rgba(20,24,16,.2);background-clip:padding-box}
+
+/* selection */
+::selection{background:rgba(201,247,74,.3);color:inherit}
+
+/* focus */
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .rv-ready .rv{opacity:1 !important;transform:none !important}
+}
+
+
+/* tombol CS pindah ke kanan bawah biar gak nabrak footer sidebar */
+.cs-btn{left:auto!important;right:22px!important;bottom:84px!important}
+.pf-cover-tag{display:none!important}
+@media(max-width:900px){.cs-btn{right:14px!important;bottom:18px!important}}
+
+
+/* ---------- expandable profile cards ---------- */
+.pcard .pf-peek{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.22,.8,.24,1),opacity .3s,margin-top .3s;margin-top:0}
+.pcard.pf-open .pf-peek{grid-template-rows:1fr;opacity:1;margin-top:14px}
+.pf-peek-in{overflow:hidden;min-height:0}
+.pf-more{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-radius:13px;border:1px dashed var(--line2);background:rgba(255,255,255,.02);color:var(--mute);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.22s}
+.pf-more:hover{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line2));background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.pcard.pf-open .pf-more{color:var(--acc);border-style:solid;border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.pf-more b{font-size:13px;line-height:1;transition:transform .25s}
+.pf-kv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:12px;color:var(--mute)}
+.pf-kv b{color:var(--txt);font-weight:600}
+.pf-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--mute)}
+.pf-day-row{display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:10px;padding:5px 0;font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+.pf-day-row>i{height:5px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;display:block}
+.pf-day-row>i>b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 45%,#fff))}
+.pf-day-row>em{font-style:normal;color:var(--txt)}
+@media(max-width:640px){.pf-day-row{grid-template-columns:74px 1fr auto}.pf-more{font-size:9px}}
+
+/* profile bar sits below cover, only avatar overlaps */
+#view-profile .pf-bar{margin-top:0!important;align-items:flex-end}
+@media(max-width:560px){#view-profile .pf-bar{margin-top:0!important}}

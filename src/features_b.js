@@ -184,6 +184,8 @@ function leaderboard() {
 /* ---------- onboarding 3 langkah ---------- */
 function onboarding() {
   if (localStorage.getItem('wr-onboard') === '1') return;
+  /* gerbang login dulu: jangan pernah muncul di belakang layar terkunci */
+  if (document.body.classList.contains('locked') || !document.getElementById('gate').classList.contains('off')) { window.__wrOnboardPending = true; return; }
   let step = 0, pick = [];
   const popIds = TOOLS.slice(0, 40).filter(t => t.cat !== 'all').slice(0, 18);
   const ov = document.createElement('div');

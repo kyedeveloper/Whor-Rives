@@ -68,12 +68,26 @@ function socBind() {
     if (sbCat) { sbState.cat = sbCat.dataset.sbCat; sbLoad(); return; }
     const sbAct = t.closest('[data-sb-act]');
     if (sbAct) { sbAction(sbAct.dataset.sbAct, sbAct.dataset.id); return; }
+    const sbCard = t.closest('.sbx-card[data-sb-toggle]');
+    if (sbCard) {
+      const open = sbCard.classList.toggle('open');
+      sbCard.setAttribute('aria-expanded', String(open));
+      return;
+    }
     if (t.closest('#sbxLogin')) { sbState.owner ? sbLogout() : sbOpenLogin(); return; }
     if (t.closest('#sbxAdd')) { sbOpenForm(); return; }
+    if (t.closest('#sbxBackup')) { sbBackupAll(); return; }
     if (t.closest('#csBtn')) { toggleCS(); return; }
     if (t.closest('#csClose')) { toggleCS(false); return; }
     const sug = t.closest('[data-cs-sug]');
     if (sug) { csSend(sug.dataset.csSug); return; }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target instanceof Element ? e.target.closest('.sbx-card[data-sb-toggle]') : null;
+    if (!card || e.target.closest('[data-sb-act], button, a')) return;
+    e.preventDefault(); card.click();
   });
 
   document.addEventListener('submit', e => {
@@ -578,9 +592,10 @@ async function sbCheck() {
 }
 
 function sbAuthUI() {
-  const login = $('#sbxLogin'), add = $('#sbxAdd'), note = $('#sbxNote');
+  const login = $('#sbxLogin'), add = $('#sbxAdd'), note = $('#sbxNote'), backup = $('#sbxBackup');
   if (login) login.innerHTML = sbState.owner ? (SOC_ICO.lock + '<span>Logout akun khusus</span>') : (SOC_ICO.lock + '<span>Login akun khusus</span>');
   if (add) add.hidden = !sbState.owner;
+  if (backup) backup.hidden = !sbState.owner;
   if (note) {
     note.hidden = !sbState.owner;
     if (sbState.owner) note.innerHTML = SOC_ICO.lock + '<span>Aktif sebagai <b>zunscript</b>. Lu bisa upload, ubah, dan hapus script di sini.</span>';
@@ -629,11 +644,18 @@ function renderSBList() {
   grid.innerHTML = list.map(s => {
     const cat = s.cat || 'telegram';
     const ext = String(s.filename || '').split('.').pop().slice(0, 8).toUpperCase();
-    return '<article class="sbx-card">' +
-      '<div class="sbx-top"><span class="sbx-ico"><i data-ico="file"></i><b>' + esc(ext || 'FILE') + '</b></span><span class="sbx-cat ' + esc(cat) + '">' + esc(SBX_CAT_LABEL[cat] || cat) + '</span></div>' +
+    return '<article class="sbx-card" tabindex="0" role="button" aria-expanded="false" data-sb-toggle>' +
+      '<div class="sbx-top"><span class="sbx-ico"><i data-ico="file"></i><b>' + esc(ext || 'FILE') + '</b></span><span style="display:flex;align-items:center;gap:6px"><span class="sbx-cat ' + esc(cat) + '">' + esc(SBX_CAT_LABEL[cat] || cat) + '</span><button class="sbx-exp" type="button" data-sb-exp aria-label="Buka detail"><span>Detail</span><i>+</i></button></span></div>' +
       '<h3>' + esc(s.name) + '</h3>' +
       '<p>' + esc(s.desc || 'Belum ada deskripsi untuk script ini.') + '</p>' +
       '<div class="sbx-meta"><span>' + esc(s.filename || 'script') + '</span><i></i><span>' + socFmtSize(s.size) + '</span><i></i><span>' + socAgo(s.updated || s.ts) + '</span></div>' +
+      '<div class="sbx-more">' +
+      '<div class="sbx-more-row"><span>Versi</span><b>v' + esc(String(s.ver || 1)) + '</b></div>' +
+      '<div class="sbx-more-row"><span>Potongan</span><b>' + esc(String(s.chunks || 1)) + ' bagian</b></div>' +
+      '<div class="sbx-more-row"><span>Ukuran</span><b>' + esc(socFmtSize(s.size)) + '</b></div>' +
+      '<div class="sbx-more-row"><span>Terakhir update</span><b>' + esc(socAgo(s.updated || s.ts)) + '</b></div>' +
+      '<div class="sbx-more-note">Tersimpan aman di Whor\'Rives dan otomatis dibackup ke GitHub repo pemilik. Klik Unduh buat ambil file aslinya, atau Lihat buat intip isinya dulu.</div>' +
+      '</div>' +
       '<div class="sbx-foot"><button type="button" class="btn sm" data-sb-act="dl" data-id="' + esc(s.id) + '">' + SOC_ICO.down + '<span>Unduh</span></button>' +
       '<button type="button" class="btn ghost sm" data-sb-act="view" data-id="' + esc(s.id) + '">' + SOC_ICO.eye + '<span>Lihat</span></button>' +
       (sbState.owner ? '<button type="button" class="btn ghost sm icon-only" data-sb-act="edit" data-id="' + esc(s.id) + '" aria-label="Edit script">' + SOC_ICO.edit + '</button><button type="button" class="btn ghost sm icon-only danger" data-sb-act="del" data-id="' + esc(s.id) + '" aria-label="Hapus script">' + SOC_ICO.trash + '</button>' : '') +
@@ -789,6 +811,37 @@ async function sbLogout() {
   await sbLoad();
 }
 
+async function sbBackupAll() {
+  if (!sbState.owner) { sbOpenLogin(); return; }
+  const btn = $('#sbxBackup');
+  try {
+    if (!sbState.list.length || sbState.total !== sbState.list.length) {
+      const r = await fetch('/api/social?k=scripts', { credentials: 'same-origin' });
+      if (!r.ok) throw new Error(await socErr(r));
+      const d = await r.json();
+      sbState.list = Array.isArray(d.scripts) ? d.scripts : [];
+    }
+    const total = sbState.list.length;
+    if (!total) { toast('Belum ada script buat backup'); return; }
+    let ok = 0, fail = 0, last = '';
+    for (let i = 0; i < total; i++) {
+      if (btn) { btn.disabled = true; btn.textContent = 'Backup GitHub... ' + (i + 1) + '/' + total; }
+      try {
+        const r = await fetch('/api/social?k=scripts', { method: 'POST', headers: sbHeaders(), credentials: 'same-origin', body: JSON.stringify({ action: 'backup-one', id: sbState.list[i].id }) });
+        const d = r.ok ? await r.json() : {};
+        if (d.backup) ok++;
+        else { fail++; last = d.backupError || d.error || 'gagal backup'; }
+      } catch (e) { fail++; last = e.message || 'gagal backup'; }
+    }
+    if (btn) { btn.disabled = false; btn.textContent = 'Backup GitHub'; }
+    toast('Backup GitHub: ' + ok + ' berhasil, ' + fail + ' gagal' + (last ? ' — ' + last : ''));
+    if (ok) { sbState.list = []; await sbLoad(); }
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Backup GitHub'; }
+    toast('Gagal backup: ' + (e.message || e), 'err');
+  }
+}
+
 function sbOpenForm(s) {
   const ov = $('#sbFormOv'); if (!ov) return;
   const f = $('#sbForm'); if (!f) return;
@@ -855,8 +908,9 @@ function sbSave(f) {
         await call({ action: 'chunk', uploadId: init.uploadId, i, data: bufToB64(part) });
         if (btn) btn.textContent = 'Nyimpen... ' + Math.round(((i + 1) / total) * 100) + '%';
       }
-      await call({ action: 'commit', uploadId: init.uploadId });
-      await finish();
+      const d = await call({ action: 'commit', uploadId: init.uploadId });
+      await finish((d && d.backup) ? 'Script berhasil diupload + backup GitHub' : 'Script tersimpan, backup GitHub gagal — coba Backup GitHub');
+      return;
     } catch (e) {
       toast(e.message || 'Gagal nyimpen script', 'err');
       done();
