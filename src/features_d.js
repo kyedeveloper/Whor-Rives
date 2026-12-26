@@ -30,10 +30,10 @@ window.W5 = W5;
   };
   toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
   nav.addEventListener('click', e => {
-    if (e.target.closest('[data-view],[data-palette]')) setTimeout(() => setOpen(false), 90);
+    if (e.target.closest('[data-view],[data-palette]')) setOpen(false);
   });
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
-  if (more) more.addEventListener('click', e => { if (e.target.closest('button,a')) setTimeout(() => setOpen(false), 60); });
+  if (more) more.addEventListener('click', e => { if (e.target.closest('button,a')) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   // geser ke bawah = tutup dock
   let ly = 0;
