@@ -124,7 +124,12 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb{background:rgba(20,24,16,.2);
 /* tombol CS pindah ke kanan bawah biar gak nabrak footer sidebar */
 .cs-btn{left:auto!important;right:22px!important;bottom:84px!important}
 .pf-cover-tag{display:none!important}
-@media(max-width:900px){.cs-btn{right:14px!important;bottom:18px!important}}
+@media(max-width:900px){
+  .cs-btn{right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:46px;height:46px;padding:0!important;justify-content:center}
+  .cs-btn span{display:none}
+  .cs-panel{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+  .cs-panel{z-index:96}
+}
 
 
 /* ---------- expandable profile cards ---------- */
@@ -147,3 +152,17 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb{background:rgba(20,24,16,.2);
 /* profile bar sits below cover, only avatar overlaps */
 #view-profile .pf-bar{margin-top:0!important;align-items:flex-end}
 @media(max-width:560px){#view-profile .pf-bar{margin-top:0!important}}
+
+
+/* ---------- menu "Lagi" mobile: jangan hilangin label tab ---------- */
+.bnav.open .bn-item{width:auto!important}
+.bnav.open .bn-item span{height:auto!important;opacity:1!important;transform:none!important}
+#bnToggle{position:relative}
+.bn-more{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:61;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border-radius:20px;background:var(--card,#11141c);border:1px solid var(--line2,#262b38);box-shadow:0 20px 48px rgba(0,0,0,.55);animation:bnMoreIn .24s cubic-bezier(.2,.9,.3,1)}
+.bn-more[hidden]{display:none}
+.bn-more-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 13px;border-radius:14px;border:1px solid var(--line,#1c2130);background:rgba(255,255,255,.03);color:var(--txt,#eef1f6);font-family:var(--sans,system-ui);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;text-align:left}
+.bn-more-item:hover{border-color:var(--acc,#c9f74a);background:rgba(201,247,74,.08)}
+.bn-more-item i{display:inline-flex;color:var(--acc,#c9f74a);margin-bottom:4px}
+.bn-more-item i svg{width:19px;height:19px}
+.bn-more-item small{font-family:var(--mono,monospace);font-size:9px;color:var(--mute,#8f95a3);font-weight:500}
+@keyframes bnMoreIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}

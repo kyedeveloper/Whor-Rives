@@ -4221,8 +4221,10 @@ window.W5 = W5;
   const nav = document.getElementById('bnav');
   const toggle = document.getElementById('bnToggle');
   if (!nav || !toggle) return;
+  const more = document.getElementById('bnMore');
   const setOpen = o => {
     nav.classList.toggle('open', o);
+    if (more) more.hidden = !o;
     toggle.setAttribute('aria-expanded', o ? 'true' : 'false');
     if (!o) sync();
   };
