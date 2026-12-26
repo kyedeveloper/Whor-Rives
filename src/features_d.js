@@ -23,6 +23,7 @@ window.W5 = W5;
   const more = document.getElementById('bnMore');
   const setOpen = o => {
     nav.classList.toggle('open', o);
+    document.body.classList.toggle('bn-open', o);
     if (more) more.hidden = !o;
     toggle.setAttribute('aria-expanded', o ? 'true' : 'false');
     if (!o) sync();

@@ -166,3 +166,6 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb{background:rgba(20,24,16,.2);
 .bn-more-item i svg{width:19px;height:19px}
 .bn-more-item small{font-family:var(--mono,monospace);font-size:9px;color:var(--mute,#8f95a3);font-weight:500}
 @keyframes bnMoreIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+.bn-open .cs-btn{opacity:0!important;pointer-events:none!important}
+.bn-open .cs-panel{display:none!important}
