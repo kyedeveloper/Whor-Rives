@@ -33,6 +33,7 @@ window.W5 = W5;
     if (e.target.closest('[data-view],[data-palette]')) setTimeout(() => setOpen(false), 90);
   });
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
+  if (more) more.addEventListener('click', e => { if (e.target.closest('button,a')) setTimeout(() => setOpen(false), 60); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   // geser ke bawah = tutup dock
   let ly = 0;
